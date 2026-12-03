@@ -1,0 +1,6 @@
+{
+  "name": "nurturing-matrix",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
