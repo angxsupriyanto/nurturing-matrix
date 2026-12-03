@@ -23,16 +23,32 @@ export function pinOk(given) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+export class SetupError extends Error {
+  constructor(message, detail) { super(message); this.detail = detail; }
+}
+
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function supa(path, init = {}) {
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error("SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY belum diset");
-  const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/${path}`, {
+  if (!url || !key) throw new SetupError("Environment variable SUPABASE_URL atau SUPABASE_SERVICE_ROLE_KEY belum diisi di Vercel, atau belum di-redeploy setelah diisi.");
+  const base = url.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+  let res;
+  try {
+    res = await fetch(`${base}/rest/v1/${path}`, {
     ...init,
-    headers: { apikey: key, Authorization: `Bearer ${key}`, "content-type": "application/json", ...(init.headers || {}) },
-  });
-  if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
+      headers: { apikey: key.trim(), Authorization: `Bearer ${key.trim()}`, "content-type": "application/json", ...(init.headers || {}) },
+    });
+  } catch (e) {
+    throw new SetupError("Tidak bisa menghubungi Supabase. Periksa SUPABASE_URL (contoh: https://abcd.supabase.co).");
+  }
+  if (!res.ok) {
+    const detail = await res.text();
+    let hint = `Supabase menjawab ${res.status}.`;
+    if (res.status === 401 || res.status === 403) hint += " Kunci ditolak: pastikan SUPABASE_SERVICE_ROLE_KEY berisi service_role key (bukan anon key).";
+    else if (res.status === 404 || /relation .* does not exist|Could not find the table/i.test(detail)) hint += " Tabel ideas belum ada: jalankan supabase/schema.sql di SQL Editor.";
+    throw new SetupError(hint, detail);
+  }
   const text = await res.text();
   return text ? JSON.parse(text) : null;
 }

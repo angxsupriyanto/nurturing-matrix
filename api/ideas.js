@@ -1,4 +1,4 @@
-import { parseId, pinOk, sleep, supa, readBody } from "./_lib.js";
+import { parseId, pinOk, sleep, supa, readBody, SetupError } from "./_lib.js";
 
 const MAX = 4000;
 const clean = (v) => (typeof v === "string" ? v.slice(0, MAX) : "");
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     res.setHeader("allow", "GET, POST");
     return res.status(405).json({ error: "Method not allowed" });
   } catch (e) {
-    console.error(e);
-    return res.status(500).json({ error: "Server error" });
+    console.error(e, e.detail || "");
+    return res.status(500).json({ error: e instanceof SetupError ? e.message : "Server error" });
   }
 }

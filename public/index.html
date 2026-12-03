@@ -632,12 +632,19 @@
   var loadedOnce = false;
   function load() {
     return fetch("/api/ideas", { cache: "no-store" }).then(function (res) {
-      if (!res.ok) throw new Error("http " + res.status);
-      return res.json();
+      return res.text().then(function (t) {
+        var j = null; try { j = JSON.parse(t); } catch (e) {}
+        if (!res.ok || !Array.isArray(j)) {
+          var msg = j && j.error ? j.error : (res.status === 404 ? "Endpoint /api/ideas tidak ditemukan. Pastikan folder api ikut ter-deploy." : "Server menjawab " + res.status + ".");
+          throw new Error(msg);
+        }
+        return j;
+      });
     }).then(function (rows) {
       loadedOnce = true; setBanner(null); applyRows(rows);
-    }).catch(function () {
-      setBanner("bad", loadedOnce ? "Gagal memuat pembaruan. Yang tampil mungkin belum terbaru." : "Isian belum bisa dimuat. Coba muat ulang halaman.");
+    }).catch(function (e) {
+      var why = e && e.message && e.message !== "Failed to fetch" ? " (" + e.message + ")" : "";
+      setBanner("bad", (loadedOnce ? "Gagal memuat pembaruan. Yang tampil mungkin belum terbaru." : "Isian belum bisa dimuat.") + why);
     });
   }
   load();
