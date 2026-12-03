@@ -33,19 +33,29 @@ export async function supa(path, init = {}) {
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new SetupError("Environment variable SUPABASE_URL atau SUPABASE_SERVICE_ROLE_KEY belum diisi di Vercel, atau belum di-redeploy setelah diisi.");
   const base = url.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+  const k = key.trim();
   let res;
   try {
     res = await fetch(`${base}/rest/v1/${path}`, {
     ...init,
-      headers: { apikey: key.trim(), Authorization: `Bearer ${key.trim()}`, "content-type": "application/json", ...(init.headers || {}) },
+      headers: {
+        apikey: k,
+        // Kunci format baru (sb_secret_...) cukup lewat header apikey; kunci lama (JWT) juga lewat Authorization.
+        ...(k.startsWith("sb_") ? {} : { Authorization: `Bearer ${k}` }),
+        "content-type": "application/json",
+        ...(init.headers || {}),
+      },
     });
   } catch (e) {
     throw new SetupError("Tidak bisa menghubungi Supabase. Periksa SUPABASE_URL (contoh: https://abcd.supabase.co).");
   }
   if (!res.ok) {
     const detail = await res.text();
-    let hint = `Supabase menjawab ${res.status}.`;
-    if (res.status === 401 || res.status === 403) hint += " Kunci ditolak: pastikan SUPABASE_SERVICE_ROLE_KEY berisi service_role key (bukan anon key).";
+    let info = {}; try { info = JSON.parse(detail); } catch {}
+    const msg = String(info.message || info.msg || "").slice(0, 200);
+    let hint = `Supabase menjawab ${res.status}${info.code ? " [" + info.code + "]" : ""}${msg ? ": " + msg : ""}.`;
+    if (info.code === "42501" || /permission denied/i.test(msg)) hint += " Tabel belum diberi izin: jalankan bagian GRANT di supabase/schema.sql.";
+    else if (res.status === 401 || res.status === 403) hint += " Kunci ditolak: pastikan SUPABASE_SERVICE_ROLE_KEY berisi service_role / secret key (bukan anon / publishable key).";
     else if (res.status === 404 || /relation .* does not exist|Could not find the table/i.test(detail)) hint += " Tabel ideas belum ada: jalankan supabase/schema.sql di SQL Editor.";
     throw new SetupError(hint, detail);
   }

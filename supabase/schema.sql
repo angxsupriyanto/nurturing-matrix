@@ -16,3 +16,8 @@ create table if not exists public.ideas (
 -- Tabel hanya diakses lewat API Vercel (service role key).
 -- RLS aktif tanpa policy = anon key tidak bisa membaca atau menulis langsung.
 alter table public.ideas enable row level security;
+
+-- Izin untuk API server (service_role). Wajib di project Supabase baru,
+-- karena tabel baru tidak otomatis terbuka untuk Data API.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.ideas to service_role;
