@@ -27,6 +27,18 @@ export class SetupError extends Error {
   constructor(message, detail) { super(message); this.detail = detail; }
 }
 
+// Jenis kunci, tanpa membocorkan isinya.
+function keyKind(k) {
+  if (k.startsWith("sb_secret_")) return "secret";
+  if (k.startsWith("sb_publishable_")) return "publik";
+  try {
+    const role = JSON.parse(Buffer.from(k.split(".")[1], "base64url").toString()).role;
+    if (role === "service_role") return "service_role";
+    if (role === "anon" || role === "authenticated") return "publik";
+  } catch {}
+  return "tidak dikenal";
+}
+
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function supa(path, init = {}) {
@@ -54,7 +66,9 @@ export async function supa(path, init = {}) {
     let info = {}; try { info = JSON.parse(detail); } catch {}
     const msg = String(info.message || info.msg || "").slice(0, 200);
     let hint = `Supabase menjawab ${res.status}${info.code ? " [" + info.code + "]" : ""}${msg ? ": " + msg : ""}.`;
-    if (info.code === "42501" || /permission denied/i.test(msg)) hint += " Tabel belum diberi izin: jalankan bagian GRANT di supabase/schema.sql.";
+    const kind = keyKind(k);
+    if (kind === "publik") hint += " Kunci yang terpasang adalah kunci publik (anon / publishable). Ganti SUPABASE_SERVICE_ROLE_KEY dengan service_role / secret key, lalu Redeploy.";
+    else if (info.code === "42501" || /permission denied/i.test(msg)) hint += " Kunci sudah benar (" + kind + "), tapi tabel belum diberi izin: jalankan bagian GRANT di supabase/schema.sql.";
     else if (res.status === 401 || res.status === 403) hint += " Kunci ditolak: pastikan SUPABASE_SERVICE_ROLE_KEY berisi service_role / secret key (bukan anon / publishable key).";
     else if (res.status === 404 || /relation .* does not exist|Could not find the table/i.test(detail)) hint += " Tabel ideas belum ada: jalankan supabase/schema.sql di SQL Editor.";
     throw new SetupError(hint, detail);
