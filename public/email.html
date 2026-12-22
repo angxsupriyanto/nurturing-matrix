@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direktori Email Nurturing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Gaya mengikuti index.html (matriks): satu tampilan terang, navy, Inter. */
+  :root { --bg:#fff; --fg:#1b2a44; --muted:#5b6b85; --navy:#1b3461; --navy-fg:#fff; --blue-1:#c9ddf5; --cell:#eef3fa; --cell-2:#f6f9fd; --line:#dbe4f0; --input:#fff; --focus:#2f6fd6; --ok:#1f8a4c; --warn:#b4560a; --warn-bg:#fdf1e4; --bad:#c83434; --bad-bg:#fdecec; --red:#e1251b;
+    --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; color-scheme: light; }
+  * { box-sizing: border-box; min-width: 0; }
+  [hidden] { display: none !important; }
+  a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.45; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+  h1, h2, h3 { margin: 0; }
+  h1 { font-size: 24px; } h2 { font-size: 16px; }
+  .sub { color: var(--muted); margin: 4px 0 0; font-size: 13px; max-width: 70ch; }
+  .code { font-family: var(--font-code); }
+  a { color: var(--navy); }
+  .topline { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: start; }
+  .back { font-size: 13px; font-weight: 600; text-decoration: none; display: inline-block; margin-bottom: 6px; }
+  .banner { border-radius: 10px; padding: 10px 14px; font-size: 13px; background: var(--warn-bg); color: var(--warn); }
+  .banner[data-kind="bad"] { background: var(--bad-bg); color: var(--bad); }
+  .banner[data-kind="info"] { background: var(--cell); color: var(--muted); }
+  .btn { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; min-height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--cell-2); color: var(--fg); cursor: pointer; }
+  .btn.primary { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
+  .btn.red { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .editbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .editbar .state { font-size: 12px; color: var(--muted); }
+  input[type=text], input[type=url], input[type=password], select { font: inherit; font-size: 14px; color: var(--fg); background: var(--input); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+  .editbar input { width: auto; }
+  input[readonly], select:disabled { background: var(--cell); }
+  input[aria-invalid=true] { border-color: var(--bad); }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs button { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--cell-2); color: var(--fg); cursor: pointer; }
+  .tabs button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
+  .layout { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--cell-2); display: grid; gap: 8px; }
+  .card .label { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .chip { font-family: var(--font-code); font-size: 11px; font-weight: 600; color: var(--fg); background: var(--input); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  .tag { font-size: 11px; font-weight: 600; color: var(--ok); }
+  .card h3 { font-size: 15px; }
+  .card p { margin: 0; color: var(--muted); font-size: 13px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .seg button { font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--input); color: var(--fg); cursor: pointer; }
+  .seg button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
+  .side { display: grid; gap: 10px; }
+  .panel { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; }
+  .panel label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .hint { font-size: 12px; color: var(--muted); margin: 0; }
+  .view { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .vhead { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .vhead small { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 16px; font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--cell-2); }
+  .meta b { color: var(--fg); font-weight: 600; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+  .slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 0 16px 8px; }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px 12px; margin: 0; display: grid; gap: 6px; }
+  legend { font-weight: 600; padding: 0 6px; }
+  .apply { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 4px 16px 14px; }
+  .apply > div { flex: 1 1 240px; display: grid; gap: 4px; }
+  .save-state { font-size: 12px; color: var(--muted); }
+  .save-state[data-kind=bad] { color: var(--bad); } .save-state[data-kind=ok] { color: var(--ok); }
+  .stage-wrap { background: #f1f3f4; }
+  .stage-wrap[data-mode=mobile] { padding: 16px 0; }
+  .stage-wrap[data-mode=mobile] iframe { width: 375px; max-width: 100%; margin: 0 auto; border: 1px solid var(--line); border-radius: 18px; }
+  iframe { display: block; width: 100%; height: 1500px; border: 0; background: #f1f3f4; }
+  .subj { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); align-items: center; }
+  .subj label { font-size: 12px; font-weight: 600; color: var(--muted); grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; }
+  .subj .count[data-kind=warn] { color: var(--warn); }
+  .row-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .row-tools > :first-child { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .row-tools .inline { display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .row-tools select { width: auto; }
+  .mini { display: inline-flex; gap: 4px; }
+  .mini button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--input); color: var(--fg); cursor: pointer; }
+  .mini button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
+  .st { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; background: var(--cell); color: var(--muted); }
+  .st[data-s=siap] { background: #fff4d6; color: #8a5a00; }
+  .st[data-s=aktif] { background: #e3f3ea; color: var(--ok); }
+  .sts { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); align-items: center; }
+  .link-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .link-state { font-size: 12px; color: var(--warn); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topline">
+    <div>
+      <a class="back" href="index.html">← Matrix nurturing</a>
+      <h1>Direktori email nurturing</h1>
+      <p class="sub">Template email per kode topik matriks. Preview, salin HTML untuk Zoho Campaigns, atur link CTA untuk semua email, dan tambahkan gambar selebar teks. Pengaturan disimpan bersama tim; mengubahnya butuh PIN yang sama dengan matriks.</p>
+    </div>
+    <div class="editbar">
+      <span class="state" id="edit-state">Mode lihat</span>
+      <button class="btn" id="edit-open" type="button">Mode edit</button>
+      <form id="edit-form" class="editbar" hidden>
+        <input id="edit-name" type="text" placeholder="Nama Anda" aria-label="Nama Anda" autocomplete="name">
+        <input id="edit-pin" type="password" placeholder="PIN" aria-label="PIN edit" autocomplete="current-password">
+        <button class="btn primary" type="submit">Masuk</button>
+      </form>
+      <button class="btn" id="edit-close" type="button" hidden>Keluar mode edit</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" data-kind="info">Memuat pengaturan…</div>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Industri"></div>
+
+  <div class="layout">
+    <div class="side">
+      <section class="panel" aria-labelledby="lk">
+        <h2 id="lk">Link CTA</h2>
+        <p class="hint">Berlaku untuk semua 24 template setelah disimpan. UTM tiap email ditambahkan otomatis.</p>
+        <label for="l-asesmen">URL CTA 1 (asesmen)</label>
+        <input id="l-asesmen" type="url" inputmode="url" autocomplete="off">
+        <label for="l-penawaran">URL CTA 2 (penawaran harga)</label>
+        <input id="l-penawaran" type="url" inputmode="url" autocomplete="off">
+        <div class="link-actions">
+          <button class="btn primary" id="l-save" type="button" disabled>Simpan link</button>
+          <button class="btn" id="l-cancel" type="button" hidden>Batal</button>
+          <button class="btn" id="l-reset" type="button">Kembalikan link awal</button>
+        </div>
+        <span class="link-state" id="l-state" aria-live="polite"></span>
+      </section>
+      <div id="list" class="side" aria-label="Daftar template"></div>
+    </div>
+
+    <section class="view" aria-label="Preview email">
+      <div class="vhead">
+        <div><b id="ttl"></b><small id="fn"></small></div>
+        <div class="actions"><button class="btn" id="dl" type="button">Unduh HTML</button><button class="btn red" id="copy" type="button">Salin HTML</button></div>
+      </div>
+      <div class="subj">
+        <label for="subject"><span>Subject email</span><span class="count" id="subject-count"></span></label>
+        <input id="subject" type="text" maxlength="200" placeholder="Belum diisi. Tulis subject untuk template ini" autocomplete="off">
+        <button class="btn" id="copy-subject" type="button">Salin subject</button>
+      </div>
+      <div class="row-tools">
+        <div><label class="inline" for="status">Status <select id="status"><option value="draft">Draft</option><option value="siap">Siap</option><option value="aktif">Aktif di Zoho</option></select></label> <span class="save-state" id="save-state" aria-live="polite"></span></div>
+        <div class="mini" role="group" aria-label="Ukuran preview"><button type="button" data-mode="desktop" aria-pressed="true">Desktop</button><button type="button" data-mode="mobile" aria-pressed="false">Mobile</button></div>
+      </div>
+      <div class="meta"><span>Preview text: <b id="pv"></b></span><span>Ide di matriks: <b id="idea">–</b></span></div>
+      <details open>
+        <summary>Gambar selebar teks (520 px)</summary>
+        <div class="slots">
+          <fieldset><legend>Di bawah logo</legend>
+            <label for="top-url">URL gambar</label><input id="top-url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
+            <label for="top-alt">Teks alternatif</label><input id="top-alt" type="text" placeholder="Contoh: Dashboard McEasy">
+            <div><button class="btn" type="button" data-clear="top">Hapus gambar</button></div>
+          </fieldset>
+          <fieldset><legend>Di atas CTA</legend>
+            <label for="bottom-url">URL gambar</label><input id="bottom-url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
+            <label for="bottom-alt">Teks alternatif</label><input id="bottom-alt" type="text" placeholder="Contoh: Truk dengan GPS tracker">
+            <div><button class="btn" type="button" data-clear="bottom">Hapus gambar</button></div>
+          </fieldset>
+        </div>
+        <p class="hint" style="padding:0 16px 8px">PNG atau JPG selebar 1040 px, di hosting publik (media library mceasy.com atau Zoho). WebP tidak tampil di Outlook desktop.</p>
+        <div class="apply">
+          <div><label for="scope">Terapkan gambar template ini ke</label><select id="scope"></select></div>
+          <button class="btn primary" id="apply" type="button">Terapkan</button>
+        </div>
+      </details>
+      <div class="stage-wrap" id="stage" data-mode="desktop"><iframe id="frame" title="Preview email"></iframe></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = [{"code": "MQ-D-GPS-LOG", "cta": 1, "file": "MQ-D-GPS-LOG-cta1.html", "industri": "Logistik", "ind": "LOG", "series": "D", "hw": "GPS", "topic": "Admin melacak kiriman lewat telepon", "preview": "Satu telepon ke sopir terasa ringan, tetapi jika dikalikan dengan semua truk dalam sehari..."}, {"code": "MQ-D-GPS-LOG", "cta": 2, "file": "MQ-D-GPS-LOG-cta2.html", "industri": "Logistik", "ind": "LOG", "series": "D", "hw": "GPS", "topic": "Admin melacak kiriman lewat telepon", "preview": "Satu telepon ke sopir terasa ringan, tetapi jika dikalikan dengan semua truk dalam sehari..."}, {"code": "MQ-E-GPS-LOG", "cta": 1, "file": "MQ-E-GPS-LOG-cta1.html", "industri": "Logistik", "ind": "LOG", "series": "E", "hw": "GPS", "topic": "Cara kerja GPS tracker di truk", "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di truk Bapak/Ibu."}, {"code": "MQ-E-GPS-LOG", "cta": 2, "file": "MQ-E-GPS-LOG-cta2.html", "industri": "Logistik", "ind": "LOG", "series": "E", "hw": "GPS", "topic": "Cara kerja GPS tracker di truk", "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di truk Bapak/Ibu."}, {"code": "MQ-F-GPS-LOG", "cta": 1, "file": "MQ-F-GPS-LOG-cta1.html", "industri": "Logistik", "ind": "LOG", "series": "F", "hw": "GPS", "topic": "Studi kasus Chandra Ekajaya Logistik", "preview": "Contoh penerapan GPS tracker McEasy di Chandra Ekajaya Logistik."}, {"code": "MQ-F-GPS-LOG", "cta": 2, "file": "MQ-F-GPS-LOG-cta2.html", "industri": "Logistik", "ind": "LOG", "series": "F", "hw": "GPS", "topic": "Studi kasus Chandra Ekajaya Logistik", "preview": "Contoh penerapan GPS tracker McEasy di Chandra Ekajaya Logistik."}, {"code": "MQ-D-GPS-BUS", "cta": 1, "file": "MQ-D-GPS-BUS-cta1.html", "industri": "Transportasi", "ind": "BUS", "series": "D", "hw": "GPS", "topic": "Semua pihak menelepon sopir bus", "preview": "Agen, penumpang, dan tim operasional sama-sama butuh posisi bus."}, {"code": "MQ-D-GPS-BUS", "cta": 2, "file": "MQ-D-GPS-BUS-cta2.html", "industri": "Transportasi", "ind": "BUS", "series": "D", "hw": "GPS", "topic": "Semua pihak menelepon sopir bus", "preview": "Agen, penumpang, dan tim operasional sama-sama butuh posisi bus."}, {"code": "MQ-E-GPS-BUS", "cta": 1, "file": "MQ-E-GPS-BUS-cta1.html", "industri": "Transportasi", "ind": "BUS", "series": "E", "hw": "GPS", "topic": "Cara kerja GPS tracker di bus", "preview": "Gambaran GPS tracker McEasy setelah terpasang di armada bus."}, {"code": "MQ-E-GPS-BUS", "cta": 2, "file": "MQ-E-GPS-BUS-cta2.html", "industri": "Transportasi", "ind": "BUS", "series": "E", "hw": "GPS", "topic": "Cara kerja GPS tracker di bus", "preview": "Gambaran GPS tracker McEasy setelah terpasang di armada bus."}, {"code": "MQ-F-GPS-BUS", "cta": 1, "file": "MQ-F-GPS-BUS-cta1.html", "industri": "Transportasi", "ind": "BUS", "series": "F", "hw": "GPS", "topic": "Studi kasus PO Ladju", "preview": "Contoh penerapan fleet management McEasy di PO Ladju."}, {"code": "MQ-F-GPS-BUS", "cta": 2, "file": "MQ-F-GPS-BUS-cta2.html", "industri": "Transportasi", "ind": "BUS", "series": "F", "hw": "GPS", "topic": "Studi kasus PO Ladju", "preview": "Contoh penerapan fleet management McEasy di PO Ladju."}, {"code": "MQ-D-GPS-TMB", "cta": 1, "file": "MQ-D-GPS-TMB-cta1.html", "industri": "Tambang", "ind": "TMB", "series": "D", "hw": "GPS", "topic": "Tiga pertanyaan untuk armada tambang", "preview": "Berapa unit yang posisinya bisa Bapak/Ibu pastikan saat ini juga?"}, {"code": "MQ-D-GPS-TMB", "cta": 2, "file": "MQ-D-GPS-TMB-cta2.html", "industri": "Tambang", "ind": "TMB", "series": "D", "hw": "GPS", "topic": "Tiga pertanyaan untuk armada tambang", "preview": "Berapa unit yang posisinya bisa Bapak/Ibu pastikan saat ini juga?"}, {"code": "MQ-E-GPS-TMB", "cta": 1, "file": "MQ-E-GPS-TMB-cta1.html", "industri": "Tambang", "ind": "TMB", "series": "E", "hw": "GPS", "topic": "Cara kerja GPS tracker di unit tambang", "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di dump truck dan alat berat."}, {"code": "MQ-E-GPS-TMB", "cta": 2, "file": "MQ-E-GPS-TMB-cta2.html", "industri": "Tambang", "ind": "TMB", "series": "E", "hw": "GPS", "topic": "Cara kerja GPS tracker di unit tambang", "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di dump truck dan alat berat."}, {"code": "MQ-F-GPS-TMB", "cta": 1, "file": "MQ-F-GPS-TMB-cta1.html", "industri": "Tambang", "ind": "TMB", "series": "F", "hw": "GPS", "topic": "Studi kasus PT Rekso Ratan Indonesia", "preview": "Cerita dari pelanggan yang mengelola armada di banyak lokasi kerja."}, {"code": "MQ-F-GPS-TMB", "cta": 2, "file": "MQ-F-GPS-TMB-cta2.html", "industri": "Tambang", "ind": "TMB", "series": "F", "hw": "GPS", "topic": "Studi kasus PT Rekso Ratan Indonesia", "preview": "Cerita dari pelanggan yang mengelola armada di banyak lokasi kerja."}, {"code": "MQ-D-GPS-GEN", "cta": 1, "file": "MQ-D-GPS-GEN-cta1.html", "industri": "General", "ind": "GEN", "series": "D", "hw": "GPS", "topic": "Tiga tanda armada perlu GPS tracker", "preview": "Sebelum memilih GPS tracker, pastikan dulu masalah apa yang ingin diselesaikan."}, {"code": "MQ-D-GPS-GEN", "cta": 2, "file": "MQ-D-GPS-GEN-cta2.html", "industri": "General", "ind": "GEN", "series": "D", "hw": "GPS", "topic": "Tiga tanda armada perlu GPS tracker", "preview": "Sebelum memilih GPS tracker, pastikan dulu masalah apa yang ingin diselesaikan."}, {"code": "MQ-E-GPS-GEN", "cta": 1, "file": "MQ-E-GPS-GEN-cta1.html", "industri": "General", "ind": "GEN", "series": "E", "hw": "GPS", "topic": "Cara GPS tracker mengatasinya", "preview": "Cara GPS tracker McEasy membantu mengatasi tiga kondisi tersebut."}, {"code": "MQ-E-GPS-GEN", "cta": 2, "file": "MQ-E-GPS-GEN-cta2.html", "industri": "General", "ind": "GEN", "series": "E", "hw": "GPS", "topic": "Cara GPS tracker mengatasinya", "preview": "Cara GPS tracker McEasy membantu mengatasi tiga kondisi tersebut."}, {"code": "MQ-F-GPS-GEN", "cta": 1, "file": "MQ-F-GPS-GEN-cta1.html", "industri": "General", "ind": "GEN", "series": "F", "hw": "GPS", "topic": "Studi kasus CV Anugrah Mandiri", "preview": "Cerita CV Anugrah Mandiri, dari telepon satu per satu ke pemantauan real-time."}, {"code": "MQ-F-GPS-GEN", "cta": 2, "file": "MQ-F-GPS-GEN-cta2.html", "industri": "General", "ind": "GEN", "series": "F", "hw": "GPS", "topic": "Studi kasus CV Anugrah Mandiri", "preview": "Cerita CV Anugrah Mandiri, dari telepon satu per satu ke pemantauan real-time."}];
+  var IND = [["TMB", "Tambang"], ["LOG", "Logistik"], ["BUS", "Bus"], ["GEN", "General"]];
+  var DEF = { asesmen: "https://www.mceasy.com/asesmen/general/", penawaran: "https://www.mceasy.com/asesmen/general/quotation" };
+  var CTA_KEY = { 1: "asesmen", 2: "penawaran" };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var okUrl = function (u) { return /^https?:\/\/([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?([\/?#][^\s"'<>]*)?$/i.test(u); };
+  var STATUS = { draft: "Draft", siap: "Siap", aktif: "Aktif di Zoho" };
+
+  var tpl = {}, settings = {}, ideas = {};
+  var cur = { ind: "TMB", series: "D", cta: 1 };
+  var pin = "", myName = "", canWrite = false;
+
+  function find() { return DATA.find(function (e) { return e.ind === cur.ind && e.series === cur.series && e.cta === cur.cta; }) || DATA[0]; }
+  function tkey(e) { return e.code + "-cta" + e.cta; }
+  function imgOf(e) { return (settings["img:" + tkey(e)] || {}).value || {}; }
+  function links() { return (settings.links || {}).value || {}; }
+  function metaOf(e) { return (settings["meta:" + tkey(e)] || {}).value || {}; }
+  function statusOf(e) { return metaOf(e).status || "draft"; }
+  var linkDirty = false;
+
+  function setBanner(kind, text) { var b = $("banner"); if (!text) { b.hidden = true; return; } b.hidden = false; b.dataset.kind = kind; b.textContent = text; }
+  function setSave(kind, text) { var s = $("save-state"); s.dataset.kind = kind || ""; s.textContent = text || ""; }
+
+  function slotHtml(c) {
+    if (!c || !c.url) return "";
+    return '<img src="' + esc(c.url) + '" alt="' + esc(c.alt || "") + '" width="520" style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:8px;"><div style="height:24px;line-height:24px;font-size:0;">&nbsp;</div>';
+  }
+  function build(e) {
+    var h = tpl[e.file]; if (!h) return null;
+    var L = links();
+    ["asesmen", "penawaran"].forEach(function (k) {
+      var u = L[k];
+      if (u && okUrl(u) && u !== DEF[k]) h = h.split('href="' + DEF[k] + "?").join('href="' + esc(u) + (u.indexOf("?") >= 0 ? "&amp;" : "?"));
+    });
+    var subj = metaOf(e).subject;
+    if (subj) h = h.replace(/<title>[^<]*<\/title>/, "<title>" + esc(subj) + "</title>");
+    var im = imgOf(e);
+    return h.replace("%%IMG_TOP%%", slotHtml(im.top)).replace("%%IMG_BOTTOM%%", slotHtml(im.bottom));
+  }
+
+  // ---------- render ----------
+  function renderTabs() {
+    $("tabs").innerHTML = IND.map(function (i) { return '<button type="button" data-ind="' + i[0] + '" aria-pressed="' + (i[0] === cur.ind) + '">' + i[1] + ' · <span class="code">' + i[0] + "</span></button>"; }).join("");
+  }
+  function renderList() {
+    $("list").innerHTML = ["D", "E", "F"].map(function (s, idx) {
+      var e = DATA.find(function (x) { return x.ind === cur.ind && x.series === s; });
+      var imgs = [1, 2].filter(function (c) { var v = (settings["img:" + e.code + "-cta" + c] || {}).value || {}; return v.top || v.bottom; }).length;
+      return '<div class="card"><div class="label"><span class="chip">' + esc(e.code) + "</span>Seri " + s + " · W+" + (idx + 1) + (imgs ? '<span class="tag">' + imgs + " dengan gambar</span>" : "") + "</div>"
+        + "<h3>" + esc(e.topic) + "</h3><p>" + esc(e.preview) + "</p>"
+        + '<div class="sts">' + [1, 2].map(function (c) { var x = DATA.find(function (y) { return y.code === e.code && y.cta === c; }); var st = statusOf(x); return "CTA " + c + ' <span class="st" data-s="' + st + '">' + STATUS[st] + "</span>"; }).join(" ") + "</div>"
+        + '<div class="seg">' + [1, 2].map(function (c) { return '<button type="button" data-s="' + s + '" data-c="' + c + '" aria-pressed="' + (s === cur.series && c === cur.cta) + '">CTA ' + c + (c === 1 ? " · asesmen" : " · penawaran") + "</button>"; }).join("") + "</div></div>";
+    }).join("");
+  }
+  var frameTimer;
+  function renderPreview() {
+    var h = build(find()); if (h == null) return;
+    clearTimeout(frameTimer); frameTimer = setTimeout(function () { $("frame").srcdoc = h; }, 120);
+  }
+  function fillInputs() {
+    var L = links();
+    if (!linkDirty) ["asesmen", "penawaran"].forEach(function (k) { var el = $("l-" + k); el.value = L[k] || DEF[k]; el.removeAttribute("aria-invalid"); });
+    ["asesmen", "penawaran"].forEach(function (k) { $("l-" + k).readOnly = !canWrite; });
+    updateLinkButtons();
+    var mt = metaOf(find());
+    if (document.activeElement !== $("subject")) $("subject").value = mt.subject || "";
+    $("subject").readOnly = !canWrite; subjectCount();
+    $("status").value = mt.status || "draft"; $("status").disabled = !canWrite;
+    var im = imgOf(find());
+    ["top", "bottom"].forEach(function (s) {
+      var c = im[s] || {};
+      if (document.activeElement !== $(s + "-url")) $(s + "-url").value = c.url || "";
+      if (document.activeElement !== $(s + "-alt")) $(s + "-alt").value = c.alt || "";
+      $(s + "-url").readOnly = $(s + "-alt").readOnly = !canWrite;
+    });
+    $("scope").disabled = $("apply").disabled = $("l-reset").disabled = !canWrite;
+    document.querySelectorAll("[data-clear]").forEach(function (b) { b.disabled = !canWrite; });
+  }
+  function render() {
+    renderTabs(); renderList();
+    var e = find(), indLabel = IND.find(function (i) { return i[0] === e.ind; })[1];
+    $("ttl").textContent = e.code + " · CTA " + e.cta + (e.cta === 1 ? " (asesmen)" : " (penawaran)");
+    $("fn").textContent = "Email " + e.industri + " - " + e.hw + " - Seri " + e.series + " · " + e.file;
+    $("pv").textContent = e.preview;
+    var idea = ideas[e.code];
+    $("idea").textContent = idea && idea.text ? idea.text : "–";
+    $("scope").innerHTML = [["this", "Template ini saja"], ["ind", "Semua template " + indLabel + " · " + e.hw + " (6)"], ["hw", "Semua template " + e.hw + " (" + DATA.filter(function (x) { return x.hw === e.hw; }).length + ")"]]
+      .map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>"; }).join("");
+    fillInputs();
+    var hsh = "#" + tkey(e);
+    if (location.hash !== hsh) history.replaceState(null, "", hsh);
+    renderPreview();
+  }
+
+  // ---------- saving ----------
+  var timers = {}, pendingKeys = {};
+  function post(items) {
+    if (!canWrite) { setSave("bad", "Masuk mode edit untuk menyimpan."); return Promise.resolve(false); }
+    setSave("", "Menyimpan…");
+    return fetch("/api/email-settings", { method: "POST", headers: { "content-type": "application/json", "x-edit-pin": pin }, body: JSON.stringify({ items: items, by: myName }) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) {
+        if (res.ok) { setSave("ok", "Tersimpan"); return true; }
+        if (res.status === 401) { setReadOnly(); setSave("bad", "PIN tidak berlaku lagi. Masuk mode edit lagi."); return false; }
+        setSave("bad", j.error || ("Gagal menyimpan (" + res.status + ")")); return false;
+      }); })
+      .catch(function () { setSave("bad", "Gagal menyimpan. Periksa koneksi."); return false; });
+  }
+  function setLocal(key, value) {
+    var empty = !value || !Object.keys(value).length;
+    if (empty) delete settings[key]; else settings[key] = { value: value };
+  }
+  function queue(key, value) {
+    setLocal(key, value); pendingKeys[key] = value;
+    clearTimeout(timers[key]);
+    timers[key] = setTimeout(function () { var v = pendingKeys[key]; delete pendingKeys[key]; post([{ key: key, value: v || {} }]); }, 700);
+    renderList(); renderPreview();
+  }
+  function editSlot(slot, patch) {
+    var e = find(), key = "img:" + tkey(e);
+    var v = JSON.parse(JSON.stringify(imgOf(e)));
+    v[slot] = Object.assign({}, v[slot] || {}, patch);
+    if (!v[slot].url) delete v[slot];
+    queue(key, v);
+  }
+  ["top", "bottom"].forEach(function (s) {
+    $(s + "-url").addEventListener("input", function (ev) {
+      var v = ev.target.value.trim(); ev.target.setAttribute("aria-invalid", v && !okUrl(v) ? "true" : "false");
+      if (!v || okUrl(v)) editSlot(s, { url: v, alt: $(s + "-alt").value });
+    });
+    $(s + "-alt").addEventListener("input", function (ev) { if (okUrl($(s + "-url").value.trim())) editSlot(s, { url: $(s + "-url").value.trim(), alt: ev.target.value }); });
+  });
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-clear]"); if (!b || !canWrite) return;
+    var s = b.dataset.clear; $(s + "-url").value = ""; $(s + "-alt").value = ""; editSlot(s, { url: "" });
+  });
+  // Link CTA berlaku untuk 24 template, jadi tidak disimpan otomatis: harus Simpan + konfirmasi.
+  function linkDraft() {
+    var L = {};
+    ["asesmen", "penawaran"].forEach(function (k) { var v = $("l-" + k).value.trim(); if (v && v !== DEF[k]) L[k] = v; });
+    return L;
+  }
+  function linksValid() { return ["asesmen", "penawaran"].every(function (k) { var v = $("l-" + k).value.trim(); return !v || okUrl(v); }); }
+  function updateLinkButtons() {
+    var valid = linksValid();
+    $("l-save").disabled = !canWrite || !linkDirty || !valid;
+    $("l-cancel").hidden = !linkDirty;
+    $("l-reset").disabled = !canWrite;
+    $("l-state").textContent = linkDirty ? (valid ? "Belum disimpan. Preview masih memakai link lama." : "URL harus lengkap, misalnya https://www.mceasy.com/...") : "";
+  }
+  ["asesmen", "penawaran"].forEach(function (k) {
+    $("l-" + k).addEventListener("input", function (ev) {
+      var v = ev.target.value.trim(); ev.target.setAttribute("aria-invalid", v && !okUrl(v) ? "true" : "false");
+      linkDirty = JSON.stringify(linkDraft()) !== JSON.stringify(links()) || !linksValid();
+      updateLinkButtons();
+    });
+  });
+  function saveLinks(L, question) {
+    if (!window.confirm(question)) return;
+    var prev = settings.links;
+    setLocal("links", L);
+    post([{ key: "links", value: L }]).then(function (ok) {
+      if (ok) { linkDirty = false; $("l-state").textContent = ""; }
+      else { if (prev) settings.links = prev; else delete settings.links; }
+      fillInputs(); renderPreview();
+      if (ok) { $("l-state").textContent = "Tersimpan untuk 24 template."; setTimeout(function () { if (!linkDirty) $("l-state").textContent = ""; }, 2500); }
+    });
+  }
+  $("l-save").addEventListener("click", function () { if (linksValid()) saveLinks(linkDraft(), "Link CTA baru akan dipakai di semua 24 template, untuk semua anggota tim. Lanjutkan?"); });
+  $("l-cancel").addEventListener("click", function () { linkDirty = false; fillInputs(); });
+  $("l-reset").addEventListener("click", function () { saveLinks({}, "Kembalikan link CTA ke link awal untuk semua 24 template?"); });
+
+  // ---------- subject & status ----------
+  function subjectCount() {
+    var n = $("subject").value.length, c = $("subject-count");
+    c.textContent = n ? n + " karakter" + (n > 60 ? " · bisa terpotong di layar HP" : "") : "";
+    c.dataset.kind = n > 60 ? "warn" : "";
+  }
+  function editMeta(patch) {
+    var e = find(), v = Object.assign({}, metaOf(e), patch);
+    if (!v.subject) delete v.subject;
+    if (!v.status || v.status === "draft") delete v.status;
+    queue("meta:" + tkey(e), v);
+  }
+  $("subject").addEventListener("input", function () { subjectCount(); if (canWrite) editMeta({ subject: $("subject").value.replace(/[\r\n\t]+/g, " ").trim() }); });
+  $("status").addEventListener("change", function () { editMeta({ status: $("status").value }); });
+  $("copy-subject").addEventListener("click", function () {
+    var t = $("subject").value.trim(), btn = $("copy-subject");
+    var done = function (m) { btn.textContent = m; setTimeout(function () { btn.textContent = "Salin subject"; }, 1600); };
+    if (!t) { done("Subject kosong"); return; }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { done("Tersalin"); }, function () { done("Gagal menyalin"); }); else done("Gagal menyalin");
+  });
+
+  // ---------- desktop / mobile ----------
+  function fitFrame() { try { var d = $("frame").contentDocument; if (d) { $("frame").style.height = "200px"; $("frame").style.height = (d.documentElement.scrollHeight + 8) + "px"; } } catch (e) {} }
+  document.querySelectorAll(".mini button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".mini button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      $("stage").dataset.mode = b.dataset.mode;
+      try { localStorage.setItem("email-preview-mode", b.dataset.mode); } catch (e) {}
+      setTimeout(fitFrame, 50);
+    });
+  });
+  try { var pm = localStorage.getItem("email-preview-mode"); if (pm === "mobile") document.querySelector('.mini button[data-mode=mobile]').click(); } catch (e) {}
+  $("apply").addEventListener("click", function () {
+    var e = find(), src = imgOf(e), sc = $("scope").value;
+    var targets = DATA.filter(function (x) { return sc === "this" ? tkey(x) === tkey(e) : sc === "ind" ? (x.ind === e.ind && x.hw === e.hw) : x.hw === e.hw; });
+    var items = targets.map(function (x) { var k = "img:" + tkey(x); setLocal(k, JSON.parse(JSON.stringify(src))); return { key: k, value: src }; });
+    renderList();
+    post(items).then(function (ok) { if (ok) setSave("ok", "Diterapkan ke " + targets.length + " template"); });
+  });
+
+  // ---------- copy ----------
+  $("copy").addEventListener("click", function () {
+    var btn = $("copy"), h = build(find());
+    var done = function (t) { var old = "Salin HTML"; btn.textContent = t; setTimeout(function () { btn.textContent = old; }, 1600); };
+    if (!h) { done("Template belum termuat"); return; }
+    var fallback = function () { var ta = document.createElement("textarea"); ta.value = h; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); done(ok ? "HTML tersalin" : "Gagal menyalin"); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(h).then(function () { done("HTML tersalin"); }, fallback); else fallback();
+  });
+
+  $("dl").addEventListener("click", function () {
+    var e = find(), h = build(e), btn = $("dl");
+    if (!h) { btn.textContent = "Template belum termuat"; setTimeout(function () { btn.textContent = "Unduh HTML"; }, 1600); return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([h], { type: "text/html;charset=utf-8" }));
+    a.download = tkey(e) + ".html";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+
+  // ---------- navigation ----------
+  $("tabs").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; cur.ind = b.dataset.ind; render(); });
+  $("list").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-s]"); if (!b) return; cur.series = b.dataset.s; cur.cta = +b.dataset.c; render(); });
+  function fromHash() {
+    var m = location.hash.match(/^#MQ-([DEF])-GPS-(TMB|LOG|BUS|GEN)-cta([12])$/);
+    if (m) cur = { series: m[1], ind: m[2], cta: +m[3] };
+  }
+  window.addEventListener("hashchange", function () { fromHash(); render(); });
+  $("frame").addEventListener("load", fitFrame);
+
+  // ---------- load ----------
+  function getJson(url) { return fetch(url, { cache: "no-store" }).then(function (r) { return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} if (!r.ok) throw new Error(j && j.error ? j.error : "Server menjawab " + r.status); return j; }); }); }
+  function loadSettings() {
+    return getJson("/api/email-settings").then(function (rows) {
+      var next = {};
+      (rows || []).forEach(function (r) { next[r.key] = { value: r.value || {}, by: r.updated_by, at: r.updated_at }; });
+      Object.keys(pendingKeys).forEach(function (k) { var v = pendingKeys[k]; if (v && Object.keys(v).length) next[k] = { value: v }; else delete next[k]; });
+      settings = next; setBanner(null); renderList(); fillInputs(); renderPreview();
+    }).catch(function (e) {
+      setBanner("bad", "Pengaturan bersama belum bisa dimuat (" + e.message + "). Preview memakai link awal tanpa gambar.");
+    });
+  }
+  function loadIdeas() {
+    return getJson("/api/ideas").then(function (rows) { ideas = {}; (rows || []).forEach(function (r) { ideas[r.id] = r; }); var e = find(); $("idea").textContent = ideas[e.code] && ideas[e.code].text ? ideas[e.code].text : "–"; }).catch(function () {});
+  }
+  if (location.protocol === "file:") setBanner("bad", "Halaman ini perlu dibuka lewat situs (Vercel), bukan dari file di komputer.");
+  fromHash(); render();
+  Promise.all(DATA.map(function (e) { return fetch("email-templates/" + e.file).then(function (r) { if (!r.ok) throw new Error(); return r.text(); }).then(function (t) { tpl[e.file] = t; }).catch(function () {}); })).then(renderPreview);
+  loadSettings(); loadIdeas();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) loadSettings(); });
+
+  // ---------- edit mode (PIN sama dengan matriks) ----------
+  function store(k, v) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) {} }
+  function recall(k) { try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  try { $("edit-name").value = localStorage.getItem("nurturing-name") || ""; } catch (e) {}
+  function setReadOnly() { canWrite = false; $("edit-state").textContent = "Mode lihat"; $("edit-open").hidden = false; $("edit-close").hidden = true; $("edit-form").hidden = true; fillInputs(); }
+  function enterEdit(p, name) {
+    return fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin: p }) })
+      .then(function (r) { return r.ok; }).catch(function () { return false; })
+      .then(function (ok) {
+        if (!ok) return false;
+        pin = p; myName = name; canWrite = true; store("nurturing-pin", p);
+        try { localStorage.setItem("nurturing-name", name); } catch (e) {}
+        $("edit-state").textContent = "Mode edit" + (name ? " · " + name : "");
+        $("edit-form").hidden = true; $("edit-open").hidden = true; $("edit-close").hidden = false;
+        fillInputs(); return true;
+      });
+  }
+  $("edit-open").addEventListener("click", function () { $("edit-form").hidden = false; $("edit-open").hidden = true; $("edit-pin").focus(); });
+  $("edit-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = $("edit-name").value.trim().slice(0, 60);
+    $("edit-state").textContent = "Memeriksa PIN…";
+    enterEdit($("edit-pin").value, name).then(function (ok) { if (!ok) { $("edit-state").textContent = "PIN salah"; $("edit-pin").select(); } $("edit-pin").value = ""; });
+  });
+  $("edit-close").addEventListener("click", function () { pin = ""; store("nurturing-pin", ""); setReadOnly(); });
+  var saved = recall("nurturing-pin");
+  if (saved) enterEdit(saved, (function () { try { return localStorage.getItem("nurturing-name") || ""; } catch (e) { return ""; } })());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "nurturing-email-src",
+  "private": true,
+  "description": "Sumber template email. Terpisah dari root agar Vercel tidak memasang mjml saat deploy.",
+  "devDependencies": { "mjml": "5.4.1" }
+}
