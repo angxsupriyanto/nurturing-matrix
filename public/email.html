@@ -55,6 +55,7 @@
   .hint { font-size: 12px; color: var(--muted); margin: 0; }
   .view { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .vhead { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .vhead small { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 16px; font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--cell-2); }
   .meta b { color: var(--fg); font-weight: 600; }
@@ -111,7 +112,7 @@
     <section class="view" aria-label="Preview email">
       <div class="vhead">
         <div><b id="ttl"></b><small id="fn"></small></div>
-        <button class="btn red" id="copy" type="button">Salin HTML</button>
+        <div class="actions"><button class="btn" id="dl" type="button">Unduh HTML</button><button class="btn red" id="copy" type="button">Salin HTML</button></div>
       </div>
       <div class="meta"><span>Preview text: <b id="pv"></b></span><span>Ide di matriks: <b id="idea">–</b></span></div>
       <details open>
@@ -290,6 +291,16 @@
     if (!h) { done("Template belum termuat"); return; }
     var fallback = function () { var ta = document.createElement("textarea"); ta.value = h; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); done(ok ? "HTML tersalin" : "Gagal menyalin"); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(h).then(function () { done("HTML tersalin"); }, fallback); else fallback();
+  });
+
+  $("dl").addEventListener("click", function () {
+    var e = find(), h = build(e), btn = $("dl");
+    if (!h) { btn.textContent = "Template belum termuat"; setTimeout(function () { btn.textContent = "Unduh HTML"; }, 1600); return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([h], { type: "text/html;charset=utf-8" }));
+    a.download = tkey(e) + ".html";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   });
 
   // ---------- navigation ----------
