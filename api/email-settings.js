@@ -3,13 +3,23 @@ import { pinOk, sleep, supa, readBody, SetupError } from "./_lib.js";
 // Pengaturan direktori email yang dipakai bersama tim:
 //   "links"                      -> { asesmen, penawaran }   URL dasar tombol CTA 1 dan CTA 2
 //   "img:MQ-D-GPS-LOG-cta1"      -> { top: {url, alt}, bottom: {url, alt} }   gambar per template
-const KEY = /^(links|img:(NL|MQ)-[A-F]-(GPS|DSC|FUL|OBD|MDV|GEN)-(TMB|LOG|BUS|GEN)-cta[12])$/;
+//   "meta:MQ-D-GPS-LOG-cta1"     -> { subject, status }   status: draft | siap | aktif
+const KEY = /^(links|(img|meta):(NL|MQ)-[A-F]-(GPS|DSC|FUL|OBD|MDV|GEN)-(TMB|LOG|BUS|GEN)-cta[12])$/;
 const MAX_ITEMS = 100;
-const isUrl = (v) => typeof v === "string" && v.length <= 1000 && /^https?:\/\/[^\s"'<>]+$/i.test(v);
+const isUrl = (v) => typeof v === "string" && v.length <= 1000 && /^https?:\/\/([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?([\/?#][^\s"'<>]*)?$/i.test(v);
+const STATUS = ["draft", "siap", "aktif"];
 
 function cleanValue(key, v) {
   if (!v || typeof v !== "object" || Array.isArray(v)) return null;
   const out = {};
+  if (key.startsWith("meta:")) {
+    if (v.subject != null && typeof v.subject !== "string") return null;
+    if (v.status != null && !STATUS.includes(v.status)) return null;
+    const subject = (v.subject || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, 200);
+    if (subject) out.subject = subject;
+    if (v.status && v.status !== "draft") out.status = v.status;
+    return out;
+  }
   if (key === "links") {
     for (const k of ["asesmen", "penawaran"]) {
       if (v[k] == null || v[k] === "") continue;

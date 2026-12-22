@@ -27,7 +27,10 @@ Template email siap kirim untuk kode topik yang sudah ditulis (saat ini **MQ × 
 
 - Seri D = minggu 1 (kenali kebutuhan), E = minggu 2 (cara kerja), F = minggu 3 (studi kasus).
 - **CTA 1** ke form asesmen, **CTA 2** ke form penawaran harga. UTM otomatis: `utm_campaign=nurturing_mq_gps`, `utm_content={kode}-cta1|cta2|studi-kasus`.
-- **Salin HTML** menyalin HTML final untuk ditempel di Zoho Campaigns (editor HTML).
+- **Salin HTML** / **Unduh HTML**: HTML final untuk Zoho Campaigns (editor HTML). Nama file = kode topik.
+- **Subject** dan **status** (Draft / Siap / Aktif di Zoho) per template. Status tampil juga di tombol Email pada matriks (diambil dari varian CTA yang paling belum siap).
+- **Link CTA** baru berlaku setelah **Simpan** dan konfirmasi, karena dipakai di semua 24 template.
+- Preview bisa diganti **Desktop / Mobile** (375 px).
 - **Link CTA** dan **gambar selebar teks** (di bawah logo / di atas CTA) disimpan di Supabase, sama untuk seluruh tim. Mengubahnya butuh PIN yang sama dengan matriks.
 
 ### Setup sekali

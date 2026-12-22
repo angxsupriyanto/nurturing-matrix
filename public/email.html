@@ -68,7 +68,26 @@
   .apply > div { flex: 1 1 240px; display: grid; gap: 4px; }
   .save-state { font-size: 12px; color: var(--muted); }
   .save-state[data-kind=bad] { color: var(--bad); } .save-state[data-kind=ok] { color: var(--ok); }
+  .stage-wrap { background: #f1f3f4; }
+  .stage-wrap[data-mode=mobile] { padding: 16px 0; }
+  .stage-wrap[data-mode=mobile] iframe { width: 375px; max-width: 100%; margin: 0 auto; border: 1px solid var(--line); border-radius: 18px; }
   iframe { display: block; width: 100%; height: 1500px; border: 0; background: #f1f3f4; }
+  .subj { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); align-items: center; }
+  .subj label { font-size: 12px; font-weight: 600; color: var(--muted); grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; }
+  .subj .count[data-kind=warn] { color: var(--warn); }
+  .row-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .row-tools > :first-child { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .row-tools .inline { display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .row-tools select { width: auto; }
+  .mini { display: inline-flex; gap: 4px; }
+  .mini button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--input); color: var(--fg); cursor: pointer; }
+  .mini button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
+  .st { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; background: var(--cell); color: var(--muted); }
+  .st[data-s=siap] { background: #fff4d6; color: #8a5a00; }
+  .st[data-s=aktif] { background: #e3f3ea; color: var(--ok); }
+  .sts { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); align-items: center; }
+  .link-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .link-state { font-size: 12px; color: var(--warn); }
 </style>
 </head>
 <body>
@@ -99,12 +118,17 @@
     <div class="side">
       <section class="panel" aria-labelledby="lk">
         <h2 id="lk">Link CTA</h2>
-        <p class="hint">Berlaku untuk semua template. UTM tiap email ditambahkan otomatis.</p>
+        <p class="hint">Berlaku untuk semua 24 template setelah disimpan. UTM tiap email ditambahkan otomatis.</p>
         <label for="l-asesmen">URL CTA 1 (asesmen)</label>
         <input id="l-asesmen" type="url" inputmode="url" autocomplete="off">
         <label for="l-penawaran">URL CTA 2 (penawaran harga)</label>
         <input id="l-penawaran" type="url" inputmode="url" autocomplete="off">
-        <div><button class="btn" id="l-reset" type="button">Kembalikan link awal</button></div>
+        <div class="link-actions">
+          <button class="btn primary" id="l-save" type="button" disabled>Simpan link</button>
+          <button class="btn" id="l-cancel" type="button" hidden>Batal</button>
+          <button class="btn" id="l-reset" type="button">Kembalikan link awal</button>
+        </div>
+        <span class="link-state" id="l-state" aria-live="polite"></span>
       </section>
       <div id="list" class="side" aria-label="Daftar template"></div>
     </div>
@@ -114,9 +138,18 @@
         <div><b id="ttl"></b><small id="fn"></small></div>
         <div class="actions"><button class="btn" id="dl" type="button">Unduh HTML</button><button class="btn red" id="copy" type="button">Salin HTML</button></div>
       </div>
+      <div class="subj">
+        <label for="subject"><span>Subject email</span><span class="count" id="subject-count"></span></label>
+        <input id="subject" type="text" maxlength="200" placeholder="Belum diisi. Tulis subject untuk template ini" autocomplete="off">
+        <button class="btn" id="copy-subject" type="button">Salin subject</button>
+      </div>
+      <div class="row-tools">
+        <div><label class="inline" for="status">Status <select id="status"><option value="draft">Draft</option><option value="siap">Siap</option><option value="aktif">Aktif di Zoho</option></select></label> <span class="save-state" id="save-state" aria-live="polite"></span></div>
+        <div class="mini" role="group" aria-label="Ukuran preview"><button type="button" data-mode="desktop" aria-pressed="true">Desktop</button><button type="button" data-mode="mobile" aria-pressed="false">Mobile</button></div>
+      </div>
       <div class="meta"><span>Preview text: <b id="pv"></b></span><span>Ide di matriks: <b id="idea">–</b></span></div>
       <details open>
-        <summary>Gambar selebar teks (520 px) <span class="save-state" id="save-state" aria-live="polite"></span></summary>
+        <summary>Gambar selebar teks (520 px)</summary>
         <div class="slots">
           <fieldset><legend>Di bawah logo</legend>
             <label for="top-url">URL gambar</label><input id="top-url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
@@ -135,7 +168,7 @@
           <button class="btn primary" id="apply" type="button">Terapkan</button>
         </div>
       </details>
-      <iframe id="frame" title="Preview email"></iframe>
+      <div class="stage-wrap" id="stage" data-mode="desktop"><iframe id="frame" title="Preview email"></iframe></div>
     </section>
   </div>
 </div>
@@ -149,7 +182,8 @@
   var CTA_KEY = { 1: "asesmen", 2: "penawaran" };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var okUrl = function (u) { return /^https?:\/\/[^\s"'<>]+$/i.test(u); };
+  var okUrl = function (u) { return /^https?:\/\/([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?([\/?#][^\s"'<>]*)?$/i.test(u); };
+  var STATUS = { draft: "Draft", siap: "Siap", aktif: "Aktif di Zoho" };
 
   var tpl = {}, settings = {}, ideas = {};
   var cur = { ind: "TMB", series: "D", cta: 1 };
@@ -159,6 +193,9 @@
   function tkey(e) { return e.code + "-cta" + e.cta; }
   function imgOf(e) { return (settings["img:" + tkey(e)] || {}).value || {}; }
   function links() { return (settings.links || {}).value || {}; }
+  function metaOf(e) { return (settings["meta:" + tkey(e)] || {}).value || {}; }
+  function statusOf(e) { return metaOf(e).status || "draft"; }
+  var linkDirty = false;
 
   function setBanner(kind, text) { var b = $("banner"); if (!text) { b.hidden = true; return; } b.hidden = false; b.dataset.kind = kind; b.textContent = text; }
   function setSave(kind, text) { var s = $("save-state"); s.dataset.kind = kind || ""; s.textContent = text || ""; }
@@ -174,6 +211,8 @@
       var u = L[k];
       if (u && okUrl(u) && u !== DEF[k]) h = h.split('href="' + DEF[k] + "?").join('href="' + esc(u) + (u.indexOf("?") >= 0 ? "&amp;" : "?"));
     });
+    var subj = metaOf(e).subject;
+    if (subj) h = h.replace(/<title>[^<]*<\/title>/, "<title>" + esc(subj) + "</title>");
     var im = imgOf(e);
     return h.replace("%%IMG_TOP%%", slotHtml(im.top)).replace("%%IMG_BOTTOM%%", slotHtml(im.bottom));
   }
@@ -188,6 +227,7 @@
       var imgs = [1, 2].filter(function (c) { var v = (settings["img:" + e.code + "-cta" + c] || {}).value || {}; return v.top || v.bottom; }).length;
       return '<div class="card"><div class="label"><span class="chip">' + esc(e.code) + "</span>Seri " + s + " · W+" + (idx + 1) + (imgs ? '<span class="tag">' + imgs + " dengan gambar</span>" : "") + "</div>"
         + "<h3>" + esc(e.topic) + "</h3><p>" + esc(e.preview) + "</p>"
+        + '<div class="sts">' + [1, 2].map(function (c) { var x = DATA.find(function (y) { return y.code === e.code && y.cta === c; }); var st = statusOf(x); return "CTA " + c + ' <span class="st" data-s="' + st + '">' + STATUS[st] + "</span>"; }).join(" ") + "</div>"
         + '<div class="seg">' + [1, 2].map(function (c) { return '<button type="button" data-s="' + s + '" data-c="' + c + '" aria-pressed="' + (s === cur.series && c === cur.cta) + '">CTA ' + c + (c === 1 ? " · asesmen" : " · penawaran") + "</button>"; }).join("") + "</div></div>";
     }).join("");
   }
@@ -198,7 +238,13 @@
   }
   function fillInputs() {
     var L = links();
-    ["asesmen", "penawaran"].forEach(function (k) { var el = $("l-" + k); if (document.activeElement !== el) { el.value = L[k] || DEF[k]; el.removeAttribute("aria-invalid"); } el.readOnly = !canWrite; });
+    if (!linkDirty) ["asesmen", "penawaran"].forEach(function (k) { var el = $("l-" + k); el.value = L[k] || DEF[k]; el.removeAttribute("aria-invalid"); });
+    ["asesmen", "penawaran"].forEach(function (k) { $("l-" + k).readOnly = !canWrite; });
+    updateLinkButtons();
+    var mt = metaOf(find());
+    if (document.activeElement !== $("subject")) $("subject").value = mt.subject || "";
+    $("subject").readOnly = !canWrite; subjectCount();
+    $("status").value = mt.status || "draft"; $("status").disabled = !canWrite;
     var im = imgOf(find());
     ["top", "bottom"].forEach(function (s) {
       var c = im[s] || {};
@@ -266,16 +312,74 @@
     var b = ev.target.closest("[data-clear]"); if (!b || !canWrite) return;
     var s = b.dataset.clear; $(s + "-url").value = ""; $(s + "-alt").value = ""; editSlot(s, { url: "" });
   });
+  // Link CTA berlaku untuk 24 template, jadi tidak disimpan otomatis: harus Simpan + konfirmasi.
+  function linkDraft() {
+    var L = {};
+    ["asesmen", "penawaran"].forEach(function (k) { var v = $("l-" + k).value.trim(); if (v && v !== DEF[k]) L[k] = v; });
+    return L;
+  }
+  function linksValid() { return ["asesmen", "penawaran"].every(function (k) { var v = $("l-" + k).value.trim(); return !v || okUrl(v); }); }
+  function updateLinkButtons() {
+    var valid = linksValid();
+    $("l-save").disabled = !canWrite || !linkDirty || !valid;
+    $("l-cancel").hidden = !linkDirty;
+    $("l-reset").disabled = !canWrite;
+    $("l-state").textContent = linkDirty ? (valid ? "Belum disimpan. Preview masih memakai link lama." : "URL harus lengkap, misalnya https://www.mceasy.com/...") : "";
+  }
   ["asesmen", "penawaran"].forEach(function (k) {
     $("l-" + k).addEventListener("input", function (ev) {
       var v = ev.target.value.trim(); ev.target.setAttribute("aria-invalid", v && !okUrl(v) ? "true" : "false");
-      if (v && !okUrl(v)) return;
-      var L = JSON.parse(JSON.stringify(links()));
-      if (!v || v === DEF[k]) delete L[k]; else L[k] = v;
-      queue("links", L);
+      linkDirty = JSON.stringify(linkDraft()) !== JSON.stringify(links()) || !linksValid();
+      updateLinkButtons();
     });
   });
-  $("l-reset").addEventListener("click", function () { queue("links", {}); fillInputs(); });
+  function saveLinks(L, question) {
+    if (!window.confirm(question)) return;
+    var prev = settings.links;
+    setLocal("links", L);
+    post([{ key: "links", value: L }]).then(function (ok) {
+      if (ok) { linkDirty = false; $("l-state").textContent = ""; }
+      else { if (prev) settings.links = prev; else delete settings.links; }
+      fillInputs(); renderPreview();
+      if (ok) { $("l-state").textContent = "Tersimpan untuk 24 template."; setTimeout(function () { if (!linkDirty) $("l-state").textContent = ""; }, 2500); }
+    });
+  }
+  $("l-save").addEventListener("click", function () { if (linksValid()) saveLinks(linkDraft(), "Link CTA baru akan dipakai di semua 24 template, untuk semua anggota tim. Lanjutkan?"); });
+  $("l-cancel").addEventListener("click", function () { linkDirty = false; fillInputs(); });
+  $("l-reset").addEventListener("click", function () { saveLinks({}, "Kembalikan link CTA ke link awal untuk semua 24 template?"); });
+
+  // ---------- subject & status ----------
+  function subjectCount() {
+    var n = $("subject").value.length, c = $("subject-count");
+    c.textContent = n ? n + " karakter" + (n > 60 ? " · bisa terpotong di layar HP" : "") : "";
+    c.dataset.kind = n > 60 ? "warn" : "";
+  }
+  function editMeta(patch) {
+    var e = find(), v = Object.assign({}, metaOf(e), patch);
+    if (!v.subject) delete v.subject;
+    if (!v.status || v.status === "draft") delete v.status;
+    queue("meta:" + tkey(e), v);
+  }
+  $("subject").addEventListener("input", function () { subjectCount(); if (canWrite) editMeta({ subject: $("subject").value.replace(/[\r\n\t]+/g, " ").trim() }); });
+  $("status").addEventListener("change", function () { editMeta({ status: $("status").value }); });
+  $("copy-subject").addEventListener("click", function () {
+    var t = $("subject").value.trim(), btn = $("copy-subject");
+    var done = function (m) { btn.textContent = m; setTimeout(function () { btn.textContent = "Salin subject"; }, 1600); };
+    if (!t) { done("Subject kosong"); return; }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { done("Tersalin"); }, function () { done("Gagal menyalin"); }); else done("Gagal menyalin");
+  });
+
+  // ---------- desktop / mobile ----------
+  function fitFrame() { try { var d = $("frame").contentDocument; if (d) { $("frame").style.height = "200px"; $("frame").style.height = (d.documentElement.scrollHeight + 8) + "px"; } } catch (e) {} }
+  document.querySelectorAll(".mini button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".mini button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      $("stage").dataset.mode = b.dataset.mode;
+      try { localStorage.setItem("email-preview-mode", b.dataset.mode); } catch (e) {}
+      setTimeout(fitFrame, 50);
+    });
+  });
+  try { var pm = localStorage.getItem("email-preview-mode"); if (pm === "mobile") document.querySelector('.mini button[data-mode=mobile]').click(); } catch (e) {}
   $("apply").addEventListener("click", function () {
     var e = find(), src = imgOf(e), sc = $("scope").value;
     var targets = DATA.filter(function (x) { return sc === "this" ? tkey(x) === tkey(e) : sc === "ind" ? (x.ind === e.ind && x.hw === e.hw) : x.hw === e.hw; });
@@ -311,7 +415,7 @@
     if (m) cur = { series: m[1], ind: m[2], cta: +m[3] };
   }
   window.addEventListener("hashchange", function () { fromHash(); render(); });
-  $("frame").addEventListener("load", function () { try { var d = $("frame").contentDocument; if (d) $("frame").style.height = (d.documentElement.scrollHeight + 8) + "px"; } catch (e) {} });
+  $("frame").addEventListener("load", fitFrame);
 
   // ---------- load ----------
   function getJson(url) { return fetch(url, { cache: "no-store" }).then(function (r) { return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} if (!r.ok) throw new Error(j && j.error ? j.error : "Server menjawab " + r.status); return j; }); }); }
