@@ -3,24 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matrix Nurturing Hardware</title>
+<title>Matriks konten · Nurturing McEasy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
 <style>
   /* Layout: overview matrix (hardware × audience) on top; clicking a cell opens the ideation grid (series × industry) below it. */
   :root {
     --bg: #ffffff;
-    --fg: #1b2a44;
-    --muted: #5b6b85;
+    --fg: #101828;
+    --muted: #475467;
     --navy: #1b3461;
     --navy-fg: #ffffff;
-    --blue-1: #c9ddf5;
-    --blue-2: #9fc2ec;
-    --cell: #eef3fa;
-    --cell-2: #f6f9fd;
-    --line: #dbe4f0;
+    --blue-1: #eef2f8;
+    --blue-2: #d0d5dd;
+    --cell: #f2f4f7;
+    --cell-2: #ffffff;
+    --line: #eaecf0;
     --input: #ffffff;
-    --focus: #2f6fd6;
+    --focus: #0d4694;
     --ok: #1f8a4c;
     --ok-bg: #e3f3ea;
     --warn: #b4560a;
@@ -34,26 +35,23 @@
   /* Single light look on purpose, matching the original matrix in every viewer theme. */
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
-  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.45; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+  .page { max-width: 1240px; width: 100%; }
+  .page > section { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+  .page > section.matrix { background: transparent; border: 0; padding: 0; }
   h1, h2 { font-family: var(--font-head); color: var(--fg); margin: 0; text-wrap: balance; }
   h1 { font-size: 24px; }
   h2 { font-size: 18px; }
   .sub { color: var(--muted); margin: 4px 0 0; font-size: 13px; max-width: 70ch; }
   code, .code { font-family: var(--font-code); }
 
-  .banner { border-radius: 10px; padding: 10px 14px; font-size: 13px; background: var(--warn-bg); color: var(--warn); }
-  .banner[data-kind="bad"] { background: var(--bad-bg); color: var(--bad); }
-  .banner[data-kind="info"] { background: var(--cell); color: var(--muted); }
 
   /* ---------- overview matrix ---------- */
   .matrix { display: grid; grid-template-columns: 190px 1fr 1fr; gap: 8px; }
   .corner, .rowhead { border-radius: 10px; background: var(--cell); }
   .corner { padding: 14px 16px; font-weight: 700; font-size: 15px; display: flex; align-items: center; }
-  .stage { padding: 12px 30px 12px 22px; font-weight: 700; font-size: 15px; text-align: center;
-    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 10px 50%); }
+  .stage { padding: 12px 16px; font-weight: 600; font-size: 14px; text-align: center; border-radius: 8px; }
   .stage small { display: block; font-weight: 500; font-size: 12px; opacity: .85; }
-  .stage.s1 { background: linear-gradient(90deg, var(--blue-1), var(--blue-2)); color: var(--fg); }
+  .stage.s1 { background: var(--blue-1); color: var(--navy); }
   .stage.s2 { background: var(--navy); color: var(--navy-fg); }
   .rowhead { padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 14.5px; }
   .rowhead svg { flex: none; width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -71,7 +69,7 @@
   .pill[data-filled="true"] { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
   .cell .count { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+  .bar i { display: block; height: 100%; background: var(--navy); width: 0; transition: width .3s; }
   .cell .hint { font-size: 12px; color: var(--muted); }
 
   .meta-head { border-radius: 10px; background: var(--navy); color: var(--navy-fg); padding: 10px 14px; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; }
@@ -79,12 +77,9 @@
   .meta-cell small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
 
   /* ---------- editor ---------- */
-  .editor { border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 16px; background: var(--bg); }
+  .editor { display: grid; gap: 16px; }
   .editor-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between; }
   .editor-head .sub { margin: 2px 0 0; }
-  .save-state { font-size: 12px; color: var(--muted); }
-  .save-state[data-kind="bad"] { color: var(--bad); }
-  .save-state[data-kind="ok"] { color: var(--ok); }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
   .tabs button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--cell-2); color: var(--fg); cursor: pointer; }
   .tabs button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
@@ -96,16 +91,17 @@
   .series-head b { font-size: 14px; }
   .series-head label { font-size: 11px; color: var(--muted); }
   .slot { border: 1px solid var(--line); border-radius: 10px; padding: 8px; display: grid; gap: 6px; background: var(--cell-2); min-width: 0; }
-  .slot[data-src="own"] { border-color: var(--ok); }
-  .slot .slot-top { display: flex; align-items: center; gap: 6px; }
+  .slot[data-src="own"] { border-color: var(--navy-mid, #7d93bd); }
+  .slot .slot-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .slot .code { font-size: 11px; font-weight: 600; color: var(--fg); background: var(--input); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
   .slot .ind-label { display: none; font-size: 11px; color: var(--muted); }
   .copy { margin-left: auto; font: inherit; font-size: 11px; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
   .copy:hover { color: var(--fg); }
-  .email-link { font-size: 11px; font-weight: 600; color: var(--navy); text-decoration: none; background: var(--blue-1); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
-  .email-link:hover { text-decoration: underline; }
-  .email-link[data-s=siap] { background: #fff4d6; color: #8a5a00; }
-  .email-link[data-s=aktif] { background: #e3f3ea; color: var(--ok); }
+  .email-link { font-size: 11px; font-weight: 500; color: var(--fg-2, #344054); text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+  .email-link::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #d0d5dd; }
+  .email-link:hover { border-color: #d0d5dd; }
+  .email-link[data-s=siap]::before { background: #7d93bd; }
+  .email-link[data-s=aktif]::before { background: var(--navy); }
   .email-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .copy:focus-visible { outline: 2px solid var(--focus); }
   textarea { font: inherit; font-size: 13px; color: var(--fg); background: var(--input); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; resize: vertical; min-height: 64px; width: 100%; }
@@ -129,17 +125,14 @@
 
   .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: var(--cell-2); }
-  .legend .own::before { border-color: var(--ok); }
+  .legend .own::before { border-color: #7d93bd; }
 
   /* ---------- code list ---------- */
   .list-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--cell-2); color: var(--fg); cursor: pointer; }
-  .btn.primary { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
-  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; }
   .filters > * { min-width: 0; max-width: 100%; }
-  select, input[type="search"] { font: inherit; font-size: 13px; color: var(--fg); background: var(--input); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+  .filters select, .filters input[type="search"] { width: auto; }
   .table-wrap { overflow: auto; max-height: 560px; border: 1px solid var(--line); border-radius: 10px; }
   table { border-collapse: collapse; width: 100%; font-size: 13px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -162,35 +155,33 @@
     .slot .ind-label { display: inline; }
   }
   @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
-  body { margin: 0; }
-  [hidden] { display: none !important; }
-  a.btn { text-decoration: none; display: inline-flex; align-items: center; }
-  .editbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .editbar input { font: inherit; font-size: 13px; color: var(--fg); background: var(--input); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-width: 0; }
-  .editbar .state { font-size: 12px; color: var(--muted); }
-  .topline { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: start; }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="topline">
-   <div>
-    <h1>Matrix Nurturing Email &amp; WhatsApp</h1>
-    <p class="sub">Pilih sel hardware × audience, lalu isi ide topik dan CTA per seri dan industri. Kode topik dibuat otomatis. Slot yang kosong memakai ide dan CTA umum seri.</p>
-   </div>
-   <div class="editbar" id="editbar">
-     <a class="btn" href="email.html">Direktori email</a>
-     <span class="state" id="edit-state">Mode lihat</span>
-     <button class="btn" id="edit-open" type="button">Mode edit</button>
-     <form id="edit-form" class="editbar" hidden>
-       <input id="edit-pin" type="password" placeholder="PIN pribadi" aria-label="PIN pribadi" autocomplete="current-password">
-       <button class="btn primary" type="submit">Masuk</button>
-     </form>
-     <button class="btn" id="edit-close" type="button" hidden>Keluar mode edit</button>
-   </div>
-  </header>
-
+<div class="app">
+  <aside class="side-nav" aria-label="Navigasi">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><span><b>McEasy</b><small>Nurturing workspace</small></span></div>
+    <nav class="nav" aria-label="Menu utama">
+      <span class="nav-label">Konten</span>
+      <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Matriks konten</a>
+      <a href="email.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Direktori konten</a>
+      <span class="nav-label">Pengaturan</span>
+      <a href="email.html?links=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Link CTA</a>
+    </nav>
+    <div class="account">
+      <div class="who"><span class="avatar" id="avatar" aria-hidden="true">?</span><span><span class="name" id="acc-name">Tamu</span><br><span class="state" id="edit-state" aria-live="polite">Mode lihat</span></span></div>
+      <button class="btn small" id="edit-open" type="button">Masuk mode edit</button>
+      <form id="edit-form" hidden>
+        <input id="edit-pin" type="password" placeholder="PIN pribadi" aria-label="PIN pribadi" autocomplete="current-password">
+        <button class="btn primary small" type="submit">Masuk</button>
+      </form>
+      <button class="btn small" id="edit-close" type="button" hidden>Keluar mode edit</button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar"><h1 style="font-size:15px;font-weight:600">Matriks konten</h1><p class="hint" style="margin-left:auto">Pilih sel hardware × audiens, lalu isi ide topik dan CTA per seri dan industri.</p></header>
+<div class="page">
   <div id="banner" class="banner" data-kind="info">Memuat isian…</div>
 
   <section aria-label="Matrix hardware dan audience">
@@ -211,7 +202,7 @@
       <div class="save-state" id="save-state" aria-live="polite"></div>
     </div>
     <div class="tabs" id="aud-tabs" role="group" aria-label="Audience"></div>
-    <div class="legend"><span class="own">Ide spesifik terisi</span><span>Kosong: memakai ide dan CTA umum seri</span><b class="cta-note" id="email-note" hidden>Tombol Email membuka template di direktori email. Statusnya diambil dari varian CTA yang paling belum siap.</b></div>
+    <div class="legend"><span class="own">Ide spesifik terisi</span><span>Kosong: memakai ide dan CTA umum seri</span><b class="cta-note" id="email-note" hidden>Label Email dan WA membuka konten di direktori. Statusnya diambil dari varian CTA yang paling belum siap.</b></div>
     <div class="ideas" id="ideas"></div>
   </section>
 
@@ -256,6 +247,8 @@
     <div class="meta-cell">Naik jadi SQL<small>quotation value di ERP, sales mengambil alih</small></div>
   </section>
 </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -285,15 +278,17 @@
   var EMAIL_HW = { MQ: ["GPS", "DSC", "FUL", "GEN"] };
   function hasEmail(a, h) { return (EMAIL_HW[a] || []).indexOf(h) >= 0; }
   var emailStatus = {};     // "MQ-D-GPS-LOG-cta1" -> draft | siap | aktif
+  var waStatus = {};        // idem, untuk pesan WhatsApp
   var ST_LABEL = { draft: "Draft", siap: "Siap", aktif: "Aktif" }, ST_RANK = { draft: 0, siap: 1, aktif: 2 };
-  function emailLinkState(id) {
-    var s1 = emailStatus[id + "-cta1"] || "draft", s2 = emailStatus[id + "-cta2"] || "draft";
+  function emailLinkState(id, src) {
+    src = src || emailStatus;
+    var s1 = src[id + "-cta1"] || "draft", s2 = src[id + "-cta2"] || "draft";
     return { low: ST_RANK[s1] <= ST_RANK[s2] ? s1 : s2, title: "CTA 1: " + ST_LABEL[s1] + " · CTA 2: " + ST_LABEL[s2] };
   }
   function refreshEmailLinks() {
     document.querySelectorAll("a.email-link[data-id]").forEach(function (a) {
-      var st = emailLinkState(a.dataset.id);
-      a.textContent = "Email · " + ST_LABEL[st.low]; a.dataset.s = st.low; a.title = st.title;
+      var wa = a.dataset.ch === "wa", st = emailLinkState(a.dataset.id, wa ? waStatus : emailStatus);
+      a.textContent = (wa ? "WA · " : "Email · ") + ST_LABEL[st.low]; a.dataset.s = st.low; a.title = (wa ? "WhatsApp " : "Email ") + st.title;
     });
   }
   function seriesKey(a, s) { return a + "-" + s; }
@@ -428,6 +423,9 @@
           var ln = el("a", "email-link", "Email"); ln.href = "email.html#" + id + "-cta1"; ln.dataset.id = id;
           ln.setAttribute("aria-label", "Lihat template email " + id);
           top.appendChild(ln);
+          var lw = el("a", "email-link", "WA"); lw.href = "email.html#" + id + "-cta1-wa"; lw.dataset.id = id; lw.dataset.ch = "wa";
+          lw.setAttribute("aria-label", "Lihat pesan WhatsApp " + id);
+          top.appendChild(lw);
         }
         var cp = el("button", "copy", "Salin"); cp.type = "button"; cp.setAttribute("aria-label", "Salin kode " + id);
         cp.addEventListener("click", function () { copyText(id, cp); });
@@ -557,7 +555,7 @@
   function setReadOnly() {
     canWrite = false;
     Object.keys(areaRefs).forEach(function (id) { areaRefs[id].ta.readOnly = true; areaRefs[id].cta.readOnly = true; areaRefs[id].cta2.readOnly = true; });
-    $("edit-state").textContent = "Mode lihat";
+    $("edit-state").textContent = "Mode lihat"; $("acc-name").textContent = "Tamu"; $("avatar").textContent = "?";
     $("edit-open").hidden = false; $("edit-close").hidden = true; $("edit-form").hidden = true;
   }
 
@@ -678,9 +676,13 @@
   }
   function loadEmailStatus() {
     return fetch("/api/email-settings", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
-      var next = {};
-      (Array.isArray(rows) ? rows : []).forEach(function (r) { if (r.key && r.key.indexOf("meta:") === 0 && r.value && r.value.status) next[r.key.slice(5)] = r.value.status; });
-      emailStatus = next; refreshEmailLinks();
+      var next = {}, nextWa = {};
+      (Array.isArray(rows) ? rows : []).forEach(function (r) {
+        if (!r.key || !r.value || !r.value.status) return;
+        if (r.key.indexOf("meta:") === 0) next[r.key.slice(5)] = r.value.status;
+        else if (r.key.indexOf("wa:") === 0) nextWa[r.key.slice(3)] = r.value.status;
+      });
+      emailStatus = next; waStatus = nextWa; refreshEmailLinks();
     }).catch(function () {});
   }
   load(); loadEmailStatus();
@@ -698,7 +700,7 @@
         if (!who) return false;
         var name = who.name; pin = p; myName = name; store("nurturing-pin", p);
         setEditable(true);
-        $("edit-state").textContent = "Mode edit" + (name ? " · " + name : "");
+        $("edit-state").textContent = "Mode edit aktif"; $("acc-name").textContent = name || "Editor"; $("avatar").textContent = (name || "E").charAt(0).toUpperCase();
         $("edit-form").hidden = true; $("edit-open").hidden = true; $("edit-close").hidden = false;
         return true;
       });

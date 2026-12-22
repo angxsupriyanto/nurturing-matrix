@@ -3,215 +3,301 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Direktori Email Nurturing</title>
+<title>Direktori konten · Nurturing McEasy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
 <style>
-  /* Gaya mengikuti index.html (matriks): satu tampilan terang, navy, Inter. */
-  :root { --bg:#fff; --fg:#1b2a44; --muted:#5b6b85; --navy:#1b3461; --navy-fg:#fff; --blue-1:#c9ddf5; --cell:#eef3fa; --cell-2:#f6f9fd; --line:#dbe4f0; --input:#fff; --focus:#2f6fd6; --ok:#1f8a4c; --warn:#b4560a; --warn-bg:#fdf1e4; --bad:#c83434; --bad-bg:#fdecec; --red:#e1251b;
-    --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; color-scheme: light; }
-  * { box-sizing: border-box; min-width: 0; }
-  [hidden] { display: none !important; }
-  a.btn { text-decoration: none; display: inline-flex; align-items: center; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.45; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
-  h1, h2, h3 { margin: 0; }
-  h1 { font-size: 24px; } h2 { font-size: 16px; }
-  .sub { color: var(--muted); margin: 4px 0 0; font-size: 13px; max-width: 70ch; }
-  .code { font-family: var(--font-code); }
-  a { color: var(--navy); }
-  .topline { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: start; }
-  .back { font-size: 13px; font-weight: 600; text-decoration: none; display: inline-block; margin-bottom: 6px; }
-  .banner { border-radius: 10px; padding: 10px 14px; font-size: 13px; background: var(--warn-bg); color: var(--warn); }
-  .banner[data-kind="bad"] { background: var(--bad-bg); color: var(--bad); }
-  .banner[data-kind="info"] { background: var(--cell); color: var(--muted); }
-  .btn { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; min-height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--cell-2); color: var(--fg); cursor: pointer; }
-  .btn.primary { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
-  .btn:disabled { opacity: .45; cursor: not-allowed; }
-  .btn.red { background: var(--red); border-color: var(--red); color: #fff; }
-  .btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .editbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .editbar .state { font-size: 12px; color: var(--muted); }
-  input[type=text], input[type=url], input[type=password], select { font: inherit; font-size: 14px; color: var(--fg); background: var(--input); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
-  .editbar input { width: auto; }
-  input[readonly], select:disabled { background: var(--cell); }
-  input[aria-invalid=true] { border-color: var(--bad); }
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tabs button { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--cell-2); color: var(--fg); cursor: pointer; }
-  #hwtabs button { border-radius: 8px; }
-  .subj-opts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
-  .subj-opts button { font: inherit; font-size: 12px; text-align: left; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--input); color: var(--fg); cursor: pointer; max-width: 100%; }
-  .subj-opts button[aria-pressed=true] { border-color: var(--navy); background: var(--blue-1); }
-  .subj-opts button:disabled { cursor: default; opacity: .75; }
-  .tabs button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
-  .layout { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
-  @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
-  .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--cell-2); display: grid; gap: 8px; }
-  .card .label { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .chip { font-family: var(--font-code); font-size: 11px; font-weight: 600; color: var(--fg); background: var(--input); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
-  .tag { font-size: 11px; font-weight: 600; color: var(--ok); }
-  .card h3 { font-size: 15px; }
-  .card p { margin: 0; color: var(--muted); font-size: 13px; }
-  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .seg button { font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--input); color: var(--fg); cursor: pointer; }
-  .seg button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
-  .side { display: grid; gap: 10px; }
-  .panel { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; }
-  .panel label { font-size: 12px; font-weight: 600; color: var(--muted); }
-  .hint { font-size: 12px; color: var(--muted); margin: 0; }
-  .view { border: 1px solid var(--line); border-radius: 14px; overflow: clip; }
-  .vhead { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .vhead small { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
-  .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 16px; font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--cell-2); }
-  .meta b { color: var(--fg); font-weight: 600; }
-  details { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
-  .slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 0 16px 8px; }
-  fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px 12px; margin: 0; display: grid; gap: 6px; }
-  legend { font-weight: 600; padding: 0 6px; }
-  .apply { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 4px 16px 14px; }
-  .apply > div { flex: 1 1 240px; display: grid; gap: 4px; }
-  .save-state { font-size: 12px; color: var(--muted); }
-  .save-state[data-kind=bad] { color: var(--bad); } .save-state[data-kind=ok] { color: var(--ok); }
-  .stage-wrap { background: #f1f3f4; }
-  .stage-wrap[data-mode=mobile] { padding: 16px 0; }
-  .stage-wrap[data-mode=mobile] iframe { width: 375px; max-width: 100%; margin: 0 auto; border: 1px solid var(--line); border-radius: 18px; }
-  iframe { display: block; width: 100%; height: 1500px; border: 0; background: #f1f3f4; }
-  .subj { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); align-items: center; }
-  .subj label { font-size: 12px; font-weight: 600; color: var(--muted); grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; }
-  .subj .count[data-kind=warn] { color: var(--warn); }
-  .row-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-  .row-tools > :first-child { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .row-tools .inline { display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
-  .row-tools select { width: auto; }
-  .mini { display: inline-flex; gap: 4px; }
-  .mini button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--input); color: var(--fg); cursor: pointer; }
-  .mini button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
-  .st { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; background: var(--cell); color: var(--muted); }
-  .st[data-s=siap] { background: #fff4d6; color: #8a5a00; }
-  .st[data-s=aktif] { background: #e3f3ea; color: var(--ok); }
-  .sts { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); align-items: center; }
-  .editcopy { position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 6px rgba(27,42,68,.08); padding: 12px 16px; border-bottom: 1px solid var(--line); background: #fffbe6; display: grid; gap: 8px; }
-  .editcopy p { margin: 0; font-size: 13px; }
+  /* Direktori: daftar | preview | inspector */
+  .work { flex: 1; display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; min-height: 0; }
+  .list-col { background: var(--surface); border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .list-col .lbl { padding: 12px 12px 6px; }
+  .list-col .lbl:first-child { padding-top: 2px; }
+  .row { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 6px; cursor: pointer; width: 100%; }
+  .row:hover { background: #f9fafb; }
+  .row[aria-current=true] { background: var(--navy-soft); }
+  .row[aria-current=true] .t { color: var(--navy); font-weight: 600; }
+  .row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .row .tx { flex: 1; min-width: 0; }
+  .row .t { display: block; font-weight: 500; }
+  .row .c { display: block; font-size: 12px; color: var(--muted); }
+  .row .dots { display: inline-flex; gap: 4px; }
+  .legend { margin-top: auto; border-top: 1px solid var(--line); padding: 12px 12px 2px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .center { min-width: 0; display: flex; flex-direction: column; }
+  .chbar { background: var(--surface); border-bottom: 1px solid var(--line); padding: 0 24px; }
+  .vhead { background: var(--surface); border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .vhead .ttl { flex: 1 1 240px; min-width: 0; }
+  .vhead h1 { font-size: 18px; font-weight: 600; }
+  .vhead small { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .toolbar { background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .toolbar .sp { margin-left: auto; }
+  .toolbar .count { font-size: 12px; color: var(--muted); }
+  .toolbar .count[data-kind=bad] { color: var(--bad); }
+  .editcopy { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px rgba(16,24,40,.06); padding: 12px 24px; display: grid; gap: 8px; }
+  .editcopy p { margin: 0; font-size: 13px; color: var(--fg-2); }
   .ec-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .ec-row input { flex: 1 1 260px; width: auto; }
+  .ec-row input { flex: 1 1 240px; width: auto; }
   .ec-state { font-size: 12px; color: var(--muted); }
   .ec-state[data-kind=bad] { color: var(--bad); }
-  .viewing { padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--cell); font-size: 13px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .hist-list { padding: 0 16px 12px; display: grid; gap: 6px; }
-  .hist-item { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
-  .hist-item .who { flex: 1 1 240px; color: var(--muted); }
-  .hist-item .who b { color: var(--fg); }
-  .hist-item .btn { padding: 4px 10px; min-height: 30px; font-size: 12px; }
+  .viewing { padding: 10px 24px; border-bottom: 1px solid var(--line); background: var(--navy-soft); font-size: 13px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .stage-wrap { flex: 1; background: #eef0f3; padding: 24px; }
+  .stage-wrap[data-mode=mobile] iframe { width: 375px; max-width: 100%; margin: 0 auto; border: 1px solid var(--line-2); border-radius: 18px; }
+  iframe { display: block; width: 100%; height: 1500px; border: 0; background: #f1f3f4; border-radius: 4px; }
   .warn-text { color: var(--warn); font-weight: 600; }
-  .link-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .link-state { font-size: 12px; color: var(--warn); }
+  /* inspector */
+  .insp { background: var(--surface); border-left: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+  .sec { display: grid; gap: 8px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .sec-head .count { font-size: 12px; color: var(--muted); }
+  .sec-head .count[data-kind=warn] { color: var(--warn); }
+  .opts { display: grid; gap: 6px; }
+  .opts label { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--fg-2); cursor: pointer; }
+  .opts input { margin-top: 3px; width: auto; min-height: 0; }
+  .kv { font-size: 13px; color: var(--fg-2); }
+  .kv span { display: block; font-size: 12px; color: var(--muted); }
+  details.sec > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  details.sec > summary::after { content: "+"; color: var(--muted); font-weight: 600; }
+  details.sec[open] > summary::after { content: "–"; }
+  .slots { display: grid; gap: 10px; }
+  fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px 12px; margin: 0; display: grid; gap: 6px; }
+  legend { font-size: 12px; font-weight: 600; padding: 0 4px; color: var(--fg-2); }
+  fieldset label, .sec > label, .field-l { font-size: 12px; color: var(--muted); }
+  .apply { display: flex; gap: 8px; }
+  .apply select { flex: 1; }
+  .hist-list { display: grid; gap: 8px; }
+  .hist-item { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; font-size: 13px; }
+  .hist-item .who { flex: 1 1 160px; color: var(--muted); font-size: 12px; }
+  .hist-item .who b { color: var(--fg); font-size: 13px; font-weight: 500; display: block; }
+  .rowx { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  /* WhatsApp preview */
+  .wa-stage { flex: 1; background: #eef0f3; padding: 24px; }
+  .wa-phone { max-width: 400px; margin: 0 auto; background: #e7e9ec; border: 1px solid #dcdfe4; border-radius: 12px; padding: 14px 12px 16px; display: grid; gap: 4px; }
+  .wa-phone .cap { text-align: center; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .wa-bubble { background: #fff; border-radius: 8px; overflow: hidden; font-family: Arial, Helvetica, sans-serif; color: #111b21; }
+  .wa-bubble img { display: block; width: calc(100% - 8px); margin: 4px 4px 0; border-radius: 6px; aspect-ratio: 1.91 / 1; object-fit: cover; background: #d5dbe5; }
+  .wa-text { padding: 8px 12px 4px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wa-time { text-align: right; font-size: 11px; color: #667085; padding: 0 10px 6px; }
+  .wa-btn { background: #fff; border-radius: 8px; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--navy-2); font: 600 14px Arial, Helvetica, sans-serif; text-decoration: none; padding: 0 12px; text-align: center; }
+  .wa-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; flex: none; }
+  .wa-edit { max-width: 400px; margin: 0 auto; display: grid; gap: 6px; }
+  .wa-edit textarea { min-height: 380px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; }
+  .lock { background: var(--warn-bg); color: var(--warn); border: 1px solid #fedf89; border-radius: 6px; padding: 8px 10px; font-size: 12px; }
+  .ch-wa .email-only, .ch-email .wa-only { display: none !important; }
+  @media (max-width: 1200px) { .work { grid-template-columns: 260px minmax(0, 1fr); } .insp { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+  @media (max-width: 760px) { .work { grid-template-columns: minmax(0, 1fr); } .list-col { border-right: 0; border-bottom: 1px solid var(--line); } .vhead, .toolbar, .chbar, .editcopy, .viewing { padding-left: 16px; padding-right: 16px; } .stage-wrap, .wa-stage { padding: 12px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topline">
-    <div>
-      <a class="back" href="index.html">← Matrix nurturing</a>
-      <h1>Direktori email nurturing</h1>
-      <p class="sub">Template email per kode topik matriks. Preview, salin HTML untuk Zoho Campaigns, atur link CTA untuk semua email, dan tambahkan gambar selebar teks. Pengaturan disimpan bersama tim; mengubahnya butuh PIN yang sama dengan matriks.</p>
-    </div>
-    <div class="editbar">
-      <span class="state" id="edit-state">Mode lihat</span>
-      <button class="btn" id="edit-open" type="button">Mode edit</button>
-      <form id="edit-form" class="editbar" hidden>
+<div class="app">
+  <aside class="side-nav" aria-label="Navigasi">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><span><b>McEasy</b><small>Nurturing workspace</small></span></div>
+    <nav class="nav" aria-label="Menu utama">
+      <span class="nav-label">Konten</span>
+      <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Matriks konten</a>
+      <a href="email.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Direktori konten</a>
+      <span class="nav-label">Pengaturan</span>
+      <button type="button" id="open-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Link CTA</button>
+    </nav>
+    <div class="account">
+      <div class="who"><span class="avatar" id="avatar" aria-hidden="true">?</span><span><span class="name" id="acc-name">Tamu</span><br><span class="state" id="edit-state" aria-live="polite">Mode lihat</span></span></div>
+      <button class="btn small" id="edit-open" type="button">Masuk mode edit</button>
+      <form id="edit-form" hidden>
         <input id="edit-pin" type="password" placeholder="PIN pribadi" aria-label="PIN pribadi" autocomplete="current-password">
-        <button class="btn primary" type="submit">Masuk</button>
+        <button class="btn primary small" type="submit">Masuk</button>
       </form>
-      <button class="btn" id="edit-close" type="button" hidden>Keluar mode edit</button>
+      <button class="btn small" id="edit-close" type="button" hidden>Keluar mode edit</button>
     </div>
-  </header>
+  </aside>
 
-  <div id="banner" class="banner" data-kind="info">Memuat pengaturan…</div>
+  <div class="main ch-email" id="main">
+    <header class="topbar">
+      <div class="crumbs">Direktori konten<span class="sep">/</span><span id="crumb-hw"></span><span class="sep">/</span><b id="crumb-ind"></b></div>
+    </header>
+    <div class="subbar">
+      <div class="utabs" id="hwtabs" role="group" aria-label="Hardware"></div>
+      <div class="segc" id="tabs" role="group" aria-label="Industri" style="margin-left:auto"></div>
+    </div>
+    <div id="banner" class="banner" data-kind="info" style="margin:12px 24px 0">Memuat pengaturan…</div>
 
-  <div class="tabs" id="hwtabs" role="group" aria-label="Hardware"></div>
-  <div class="tabs" id="tabs" role="group" aria-label="Industri"></div>
+    <div class="work">
+      <nav class="list-col" aria-label="Daftar topik">
+        <div id="list"></div>
+        <div class="legend"><span><i class="dot"></i>Draft</span><span><i class="dot" data-s="siap"></i>Siap</span><span><i class="dot" data-s="aktif"></i>Aktif</span><span>Titik kiri CTA 1, kanan CTA 2</span></div>
+      </nav>
 
-  <div class="layout">
-    <div class="side">
-      <section class="panel" aria-labelledby="lk">
-        <h2 id="lk">Link CTA</h2>
-        <p class="hint">Berlaku untuk semua <span class="n-all"></span> template setelah disimpan. UTM tiap email ditambahkan otomatis.</p>
-        <label for="l-asesmen">URL CTA 1 (asesmen)</label>
-        <input id="l-asesmen" type="url" inputmode="url" autocomplete="off">
-        <label for="l-penawaran">URL CTA 2 (penawaran harga)</label>
-        <input id="l-penawaran" type="url" inputmode="url" autocomplete="off">
-        <div class="link-actions">
-          <button class="btn primary" id="l-save" type="button" disabled>Simpan link</button>
-          <button class="btn" id="l-cancel" type="button" hidden>Batal</button>
-          <button class="btn" id="l-reset" type="button">Kembalikan link awal</button>
+      <section class="center" aria-label="Preview">
+        <div class="chbar"><div class="utabs" id="chtabs" role="group" aria-label="Channel"><button type="button" data-ch="email" aria-pressed="true">Email</button><button type="button" data-ch="wa" aria-pressed="false">WhatsApp</button></div></div>
+        <div class="vhead">
+          <div class="ttl"><h1 id="ttl"></h1><small id="fn"></small></div>
+          <div class="segc" id="cta-seg" role="group" aria-label="Varian CTA"></div>
+          <div class="segc mini email-only" role="group" aria-label="Lebar preview"><button type="button" data-mode="desktop" aria-pressed="true">Desktop</button><button type="button" data-mode="mobile" aria-pressed="false">Mobile</button></div>
         </div>
-        <span class="link-state" id="l-state" aria-live="polite"></span>
+        <div class="toolbar email-only">
+          <button class="btn" id="edit-copy" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit copy</button>
+          <button class="btn" id="go-imgs" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Gambar</button>
+          <span class="save-state" id="save-state" aria-live="polite"></span>
+          <span class="sp"></span>
+          <button class="btn" id="dl" type="button">Unduh HTML</button>
+          <button class="btn red" id="copy" type="button">Salin HTML</button>
+        </div>
+        <div class="toolbar wa-only">
+          <button class="btn" id="wa-edit" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit teks</button>
+          <span class="count" id="wa-count"></span>
+          <span class="save-state" id="wa-save-state" aria-live="polite"></span>
+          <span class="sp"></span>
+          <button class="btn red" id="wa-copy" type="button">Salin teks</button>
+        </div>
+        <div class="editcopy email-only" id="editcopy" hidden>
+          <p><b>Mode edit copy.</b> Klik teks bergaris di preview untuk mengubahnya. Body dan tanda tangan berlaku untuk CTA 1 dan CTA 2; blok CTA hanya untuk <span id="ec-cta"></span>. Logo, gambar, link tombol, dan footer tidak ikut diedit. Enter = baris baru, Ctrl+B = tebal.</p>
+          <div class="ec-row">
+            <input id="ec-note" type="text" maxlength="200" placeholder="Catatan perubahan (opsional)" aria-label="Catatan perubahan">
+            <button class="btn" id="ec-cancel" type="button">Batal</button>
+            <button class="btn primary" id="ec-save" type="button" disabled>Simpan versi</button>
+          </div>
+          <span class="ec-state" id="ec-state" aria-live="polite"></span>
+        </div>
+        <div class="editcopy wa-only" id="wa-editbar" hidden>
+          <p><b>Mode edit teks WhatsApp.</b> Berlaku hanya untuk <span id="wa-ec-cta"></span>. Maksimal 1.024 karakter. Format WhatsApp: *tebal*, _miring_.</p>
+          <div class="ec-row">
+            <input id="wa-note" type="text" maxlength="200" placeholder="Catatan perubahan (opsional)" aria-label="Catatan perubahan WhatsApp">
+            <button class="btn" id="wa-cancel" type="button">Batal</button>
+            <button class="btn primary" id="wa-save" type="button" disabled>Simpan versi</button>
+          </div>
+          <span class="ec-state" id="wa-ec-state" aria-live="polite"></span>
+        </div>
+        <div class="viewing email-only" id="viewing" hidden><span id="viewing-text"></span> <button class="btn small" id="viewing-back" type="button">Kembali ke versi aktif</button></div>
+        <div class="viewing wa-only" id="wa-viewing" hidden><span id="wa-viewing-text"></span> <button class="btn small" id="wa-viewing-back" type="button">Kembali ke versi aktif</button></div>
+        <div class="stage-wrap email-only" id="stage" data-mode="desktop"><iframe id="frame" title="Preview email"></iframe></div>
+        <div class="wa-stage wa-only">
+          <div class="wa-phone" id="wa-preview">
+            <div class="cap">Preview pesan template</div>
+            <div class="wa-bubble"><img id="wa-img" alt="" hidden><div class="wa-text" id="wa-text"></div><div class="wa-time">10.00</div></div>
+            <a class="wa-btn" id="wa-b1" target="_blank" rel="noopener"></a>
+            <a class="wa-btn" id="wa-b2" target="_blank" rel="noopener" hidden></a>
+          </div>
+          <div class="wa-edit" id="wa-editor" hidden>
+            <label class="field-l" for="wa-ta">Teks pesan</label>
+            <textarea id="wa-ta" maxlength="1024" spellcheck="true"></textarea>
+          </div>
+        </div>
       </section>
-      <div id="list" class="side" aria-label="Daftar template"></div>
-    </div>
 
-    <section class="view" aria-label="Preview email">
-      <div class="vhead">
-        <div><b id="ttl"></b><small id="fn"></small></div>
-        <div class="actions"><button class="btn" id="edit-copy" type="button" hidden>Edit copy</button><button class="btn" id="dl" type="button">Unduh HTML</button><button class="btn red" id="copy" type="button">Salin HTML</button></div>
-      </div>
-      <div class="subj">
-        <label for="subject"><span>Subject email</span><span class="count" id="subject-count"></span></label>
-        <input id="subject" type="text" maxlength="200" placeholder="Belum diisi. Tulis subject untuk template ini" autocomplete="off">
-        <button class="btn" id="copy-subject" type="button">Salin subject</button>
-        <div class="subj-opts" id="subj-opts" hidden></div>
-      </div>
-      <div class="row-tools">
-        <div><label class="inline" for="status">Status <select id="status"><option value="draft">Draft</option><option value="siap">Siap</option><option value="aktif">Aktif di Zoho</option></select></label> <span class="save-state" id="save-state" aria-live="polite"></span></div>
-        <div class="mini" role="group" aria-label="Ukuran preview"><button type="button" data-mode="desktop" aria-pressed="true">Desktop</button><button type="button" data-mode="mobile" aria-pressed="false">Mobile</button></div>
-      </div>
-      <div class="meta"><span>Preview text: <b id="pv"></b></span><span>Ide di matriks: <b id="idea">–</b></span><span>Copy: <b id="copy-info">Versi awal</b></span></div>
-      <div class="editcopy" id="editcopy" hidden>
-        <p><b>Mode edit copy.</b> Klik teks di preview untuk mengubahnya. Body dan tanda tangan berlaku untuk CTA 1 dan CTA 2; blok CTA hanya untuk <span id="ec-cta"></span>. Logo, gambar, link tombol, dan footer tidak ikut diedit. Enter = baris baru, Ctrl+B = tebal.</p>
-        <div class="ec-row">
-          <input id="ec-note" type="text" maxlength="200" placeholder="Catatan perubahan (opsional), misalnya: perbaiki kalimat pembuka" aria-label="Catatan perubahan">
-          <button class="btn primary" id="ec-save" type="button" disabled>Simpan versi</button>
-          <button class="btn" id="ec-cancel" type="button">Batal</button>
+      <aside class="insp" aria-label="Detail">
+        <!-- Email -->
+        <div class="sec email-only">
+          <label class="lbl" for="status">Status email</label>
+          <select id="status"><option value="draft">Draft</option><option value="siap">Siap</option><option value="aktif">Aktif di Zoho</option></select>
         </div>
-        <span class="ec-state" id="ec-state" aria-live="polite"></span>
-      </div>
-      <div class="viewing" id="viewing" hidden><span id="viewing-text"></span> <button class="btn" id="viewing-back" type="button">Kembali ke versi aktif</button></div>
-      <details id="hist">
-        <summary>Riwayat copy</summary>
-        <div id="hist-list" class="hist-list"><p class="hint">Memuat…</p></div>
-      </details>
-      <details open id="imgs">
-        <summary>Gambar selebar teks (520 px)</summary>
-        <div class="slots">
-          <fieldset><legend>Di bawah logo</legend>
-            <label for="top-url">URL gambar</label><input id="top-url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
-            <label for="top-alt">Teks alternatif</label><input id="top-alt" type="text" placeholder="Contoh: Dashboard McEasy">
-            <div><button class="btn" type="button" data-clear="top">Hapus gambar</button></div>
-          </fieldset>
-          <fieldset><legend>Di atas CTA</legend>
-            <label for="bottom-url">URL gambar</label><input id="bottom-url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
-            <label for="bottom-alt">Teks alternatif</label><input id="bottom-alt" type="text" placeholder="Contoh: Truk dengan GPS tracker">
-            <div><button class="btn" type="button" data-clear="bottom">Hapus gambar</button></div>
-          </fieldset>
+        <div class="sec email-only">
+          <div class="sec-head"><label class="lbl" for="subject">Subject</label><span class="count" id="subject-count"></span></div>
+          <input id="subject" type="text" maxlength="200" placeholder="Belum diisi. Tulis subject untuk template ini" autocomplete="off">
+          <div class="opts" id="subj-opts" hidden></div>
+          <div><button class="btn small" id="copy-subject" type="button">Salin subject</button></div>
         </div>
-        <p class="hint" style="padding:0 16px 8px">PNG atau JPG selebar 1040 px, di hosting publik (media library mceasy.com atau Zoho). WebP tidak tampil di Outlook desktop.</p>
-        <div class="apply">
-          <div><label for="scope">Terapkan gambar template ini ke</label><select id="scope"></select></div>
-          <button class="btn primary" id="apply" type="button">Terapkan</button>
+        <div class="sec email-only">
+          <div class="kv"><span>Preview text</span><b id="pv" style="font-weight:400"></b></div>
+          <div class="kv"><span>Ide di matriks</span><b id="idea" style="font-weight:400">–</b></div>
+          <div class="kv"><span>Copy</span><b id="copy-info" style="font-weight:400">Versi awal</b></div>
         </div>
-      </details>
-      <div class="stage-wrap" id="stage" data-mode="desktop"><iframe id="frame" title="Preview email"></iframe></div>
-    </section>
+        <details class="sec email-only" id="imgs">
+          <summary class="lbl">Gambar selebar teks</summary>
+          <div class="slots">
+            <fieldset><legend>Di bawah logo</legend>
+              <label for="top-url">URL gambar</label><input id="top-url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
+              <label for="top-alt">Teks alternatif</label><input id="top-alt" type="text" placeholder="Contoh: Dashboard McEasy">
+              <div><button class="btn small" type="button" data-clear="top">Hapus gambar</button></div>
+            </fieldset>
+            <fieldset><legend>Di atas CTA</legend>
+              <label for="bottom-url">URL gambar</label><input id="bottom-url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
+              <label for="bottom-alt">Teks alternatif</label><input id="bottom-alt" type="text" placeholder="Contoh: Truk dengan GPS tracker">
+              <div><button class="btn small" type="button" data-clear="bottom">Hapus gambar</button></div>
+            </fieldset>
+          </div>
+          <p class="hint">PNG atau JPG selebar 1040 px, di hosting publik (media library mceasy.com atau Zoho). WebP tidak tampil di Outlook desktop.</p>
+          <label class="field-l" for="scope">Terapkan gambar template ini ke</label>
+          <div class="apply"><select id="scope"></select><button class="btn" id="apply" type="button">Terapkan</button></div>
+        </details>
+        <details class="sec email-only" id="hist">
+          <summary class="lbl">Riwayat copy</summary>
+          <div id="hist-list" class="hist-list"><p class="hint">Memuat…</p></div>
+        </details>
+
+        <!-- WhatsApp -->
+        <div class="sec wa-only">
+          <label class="lbl" for="wa-status">Status WhatsApp</label>
+          <select id="wa-status"><option value="draft">Draft</option><option value="siap">Siap</option><option value="aktif">Aktif</option></select>
+          <span class="hint" id="wa-email-status"></span>
+          <div class="lock" id="wa-lock" hidden>Teks masih berisi bagian [ISI: …]. Lengkapi dulu lewat Edit teks sebelum status Siap atau Aktif.</div>
+        </div>
+        <div class="sec wa-only">
+          <span class="lbl">Tombol 1 · wajib</span>
+          <label class="field-l" for="wa-label1">Label tombol (maks. 25)</label>
+          <input id="wa-label1" type="text" maxlength="25" autocomplete="off">
+          <span class="field-l">Link</span>
+          <div class="kv" id="wa-url1" style="overflow-wrap:anywhere;font-size:12px"></div>
+          <p class="hint">Link dari Pengaturan › Link CTA, dengan UTM WhatsApp.</p>
+        </div>
+        <div class="sec wa-only">
+          <span class="lbl">Tombol 2 · opsional</span>
+          <div id="wa-b2-off"><button class="btn small" id="wa-b2-add" type="button">+ Tambah tombol kedua</button></div>
+          <div id="wa-b2-on" class="sec">
+            <label class="field-l" for="wa-label2">Label tombol (maks. 25)</label>
+            <input id="wa-label2" type="text" maxlength="25" autocomplete="off">
+            <label class="field-l" for="wa-url2">Link (UTM WhatsApp ditambahkan otomatis)</label>
+            <input id="wa-url2" type="url" inputmode="url" placeholder="https://www.mceasy.com/..." autocomplete="off">
+            <div><button class="btn small" id="wa-b2-del" type="button">Hapus tombol kedua</button></div>
+          </div>
+          <p class="hint" id="wa-b2-hint"></p>
+        </div>
+        <div class="sec wa-only">
+          <span class="lbl">Gambar header</span>
+          <label class="field-l" for="wa-image">URL gambar (JPG/PNG, maks. 5 MB, rasio 1,91:1)</label>
+          <input id="wa-image" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
+          <div><button class="btn small" id="wa-img-clear" type="button">Hapus gambar</button></div>
+          <label class="field-l" for="wa-scope">Terapkan gambar ini ke</label>
+          <div class="apply"><select id="wa-scope"></select><button class="btn" id="wa-apply" type="button">Terapkan</button></div>
+          <p class="hint">Ada atau tidaknya gambar ditetapkan saat template diajukan ke Meta. Menambah atau menghapus gambar setelah disetujui berarti mengajukan ulang.</p>
+        </div>
+        <div class="sec wa-only">
+          <div class="kv"><span>Catatan konten</span><b id="wa-note-src" style="font-weight:400">–</b></div>
+          <div class="kv"><span>Teks</span><b id="wa-copy-info" style="font-weight:400">Versi awal (CSV)</b></div>
+        </div>
+        <details class="sec wa-only" id="wa-hist">
+          <summary class="lbl">Riwayat teks</summary>
+          <div id="wa-hist-list" class="hist-list"><p class="hint">Memuat…</p></div>
+        </details>
+      </aside>
+    </div>
   </div>
 </div>
+
+<dialog id="links-dlg" aria-labelledby="lk">
+  <form method="dialog" style="padding:20px;display:grid;gap:10px">
+    <h2 id="lk" style="font-size:16px">Link CTA</h2>
+    <p class="hint">Berlaku untuk semua <span class="n-all"></span> template email dan semua pesan WhatsApp setelah disimpan. UTM tiap email dan pesan ditambahkan otomatis.</p>
+    <label class="field-l" for="l-asesmen">URL CTA 1 (asesmen)</label>
+    <input id="l-asesmen" type="url" inputmode="url" autocomplete="off">
+    <label class="field-l" for="l-penawaran">URL CTA 2 (penawaran harga)</label>
+    <input id="l-penawaran" type="url" inputmode="url" autocomplete="off">
+    <span class="save-state" id="l-state" aria-live="polite" style="color:var(--warn)"></span>
+    <div class="rowx">
+      <button class="btn" id="l-reset" type="button">Kembalikan link awal</button>
+      <span style="margin-left:auto"></span>
+      <button class="btn" id="l-cancel" type="button" hidden>Batal</button>
+      <button class="btn" value="close" type="submit">Tutup</button>
+      <button class="btn primary" id="l-save" type="button" disabled>Simpan link</button>
+    </div>
+  </form>
+</dialog>
 
 <script>
 (function () {
   "use strict";
   var DATA = [{"code":"MQ-D-GPS-LOG","cta":1,"file":"MQ-D-GPS-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"D","hw":"GPS","topic":"Admin melacak kiriman lewat telepon","preview":"Satu telepon ke sopir terasa ringan, tetapi jika dikalikan dengan semua truk dalam sehari...","subjects":[]},{"code":"MQ-D-GPS-LOG","cta":2,"file":"MQ-D-GPS-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"D","hw":"GPS","topic":"Admin melacak kiriman lewat telepon","preview":"Satu telepon ke sopir terasa ringan, tetapi jika dikalikan dengan semua truk dalam sehari...","subjects":[]},{"code":"MQ-E-GPS-LOG","cta":1,"file":"MQ-E-GPS-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"E","hw":"GPS","topic":"Cara kerja GPS tracker di truk","preview":"Gambaran GPS tracker McEasy saat sudah terpasang di truk Bapak/Ibu.","subjects":[]},{"code":"MQ-E-GPS-LOG","cta":2,"file":"MQ-E-GPS-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"E","hw":"GPS","topic":"Cara kerja GPS tracker di truk","preview":"Gambaran GPS tracker McEasy saat sudah terpasang di truk Bapak/Ibu.","subjects":[]},{"code":"MQ-F-GPS-LOG","cta":1,"file":"MQ-F-GPS-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"F","hw":"GPS","topic":"Studi kasus Chandra Ekajaya Logistik","preview":"Contoh penerapan GPS tracker McEasy di Chandra Ekajaya Logistik.","subjects":[]},{"code":"MQ-F-GPS-LOG","cta":2,"file":"MQ-F-GPS-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"F","hw":"GPS","topic":"Studi kasus Chandra Ekajaya Logistik","preview":"Contoh penerapan GPS tracker McEasy di Chandra Ekajaya Logistik.","subjects":[]},{"code":"MQ-D-GPS-BUS","cta":1,"file":"MQ-D-GPS-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"D","hw":"GPS","topic":"Semua pihak menelepon sopir bus","preview":"Agen, penumpang, dan tim operasional sama-sama butuh posisi bus.","subjects":[]},{"code":"MQ-D-GPS-BUS","cta":2,"file":"MQ-D-GPS-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"D","hw":"GPS","topic":"Semua pihak menelepon sopir bus","preview":"Agen, penumpang, dan tim operasional sama-sama butuh posisi bus.","subjects":[]},{"code":"MQ-E-GPS-BUS","cta":1,"file":"MQ-E-GPS-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"E","hw":"GPS","topic":"Cara kerja GPS tracker di bus","preview":"Gambaran GPS tracker McEasy setelah terpasang di armada bus.","subjects":[]},{"code":"MQ-E-GPS-BUS","cta":2,"file":"MQ-E-GPS-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"E","hw":"GPS","topic":"Cara kerja GPS tracker di bus","preview":"Gambaran GPS tracker McEasy setelah terpasang di armada bus.","subjects":[]},{"code":"MQ-F-GPS-BUS","cta":1,"file":"MQ-F-GPS-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"F","hw":"GPS","topic":"Studi kasus PO Ladju","preview":"Contoh penerapan fleet management McEasy di PO Ladju.","subjects":[]},{"code":"MQ-F-GPS-BUS","cta":2,"file":"MQ-F-GPS-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"F","hw":"GPS","topic":"Studi kasus PO Ladju","preview":"Contoh penerapan fleet management McEasy di PO Ladju.","subjects":[]},{"code":"MQ-D-GPS-TMB","cta":1,"file":"MQ-D-GPS-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"D","hw":"GPS","topic":"Tiga pertanyaan untuk armada tambang","preview":"Berapa unit yang posisinya bisa Bapak/Ibu pastikan saat ini juga?","subjects":[]},{"code":"MQ-D-GPS-TMB","cta":2,"file":"MQ-D-GPS-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"D","hw":"GPS","topic":"Tiga pertanyaan untuk armada tambang","preview":"Berapa unit yang posisinya bisa Bapak/Ibu pastikan saat ini juga?","subjects":[]},{"code":"MQ-E-GPS-TMB","cta":1,"file":"MQ-E-GPS-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"E","hw":"GPS","topic":"Cara kerja GPS tracker di unit tambang","preview":"Gambaran GPS tracker McEasy saat sudah terpasang di dump truck dan alat berat.","subjects":[]},{"code":"MQ-E-GPS-TMB","cta":2,"file":"MQ-E-GPS-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"E","hw":"GPS","topic":"Cara kerja GPS tracker di unit tambang","preview":"Gambaran GPS tracker McEasy saat sudah terpasang di dump truck dan alat berat.","subjects":[]},{"code":"MQ-F-GPS-TMB","cta":1,"file":"MQ-F-GPS-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"F","hw":"GPS","topic":"Studi kasus PT Rekso Ratan Indonesia","preview":"Cerita dari pelanggan yang mengelola armada di banyak lokasi kerja.","subjects":[]},{"code":"MQ-F-GPS-TMB","cta":2,"file":"MQ-F-GPS-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"F","hw":"GPS","topic":"Studi kasus PT Rekso Ratan Indonesia","preview":"Cerita dari pelanggan yang mengelola armada di banyak lokasi kerja.","subjects":[]},{"code":"MQ-D-GPS-GEN","cta":1,"file":"MQ-D-GPS-GEN-cta1.html","industri":"General","ind":"GEN","series":"D","hw":"GPS","topic":"Tiga tanda armada perlu GPS tracker","preview":"Sebelum memilih GPS tracker, pastikan dulu masalah apa yang ingin diselesaikan.","subjects":[]},{"code":"MQ-D-GPS-GEN","cta":2,"file":"MQ-D-GPS-GEN-cta2.html","industri":"General","ind":"GEN","series":"D","hw":"GPS","topic":"Tiga tanda armada perlu GPS tracker","preview":"Sebelum memilih GPS tracker, pastikan dulu masalah apa yang ingin diselesaikan.","subjects":[]},{"code":"MQ-E-GPS-GEN","cta":1,"file":"MQ-E-GPS-GEN-cta1.html","industri":"General","ind":"GEN","series":"E","hw":"GPS","topic":"Cara GPS tracker mengatasinya","preview":"Cara GPS tracker McEasy membantu mengatasi tiga kondisi tersebut.","subjects":[]},{"code":"MQ-E-GPS-GEN","cta":2,"file":"MQ-E-GPS-GEN-cta2.html","industri":"General","ind":"GEN","series":"E","hw":"GPS","topic":"Cara GPS tracker mengatasinya","preview":"Cara GPS tracker McEasy membantu mengatasi tiga kondisi tersebut.","subjects":[]},{"code":"MQ-F-GPS-GEN","cta":1,"file":"MQ-F-GPS-GEN-cta1.html","industri":"General","ind":"GEN","series":"F","hw":"GPS","topic":"Studi kasus CV Anugrah Mandiri","preview":"Cerita CV Anugrah Mandiri, dari telepon satu per satu ke pemantauan real-time.","subjects":[]},{"code":"MQ-F-GPS-GEN","cta":2,"file":"MQ-F-GPS-GEN-cta2.html","industri":"General","ind":"GEN","series":"F","hw":"GPS","topic":"Studi kasus CV Anugrah Mandiri","preview":"Cerita CV Anugrah Mandiri, dari telepon satu per satu ke pemantauan real-time.","subjects":[]},{"code":"MQ-D-DSC-TMB","cta":1,"file":"MQ-D-DSC-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"D","hw":"DSC","topic":"Kelelahan operator di shift panjang","preview":"Tiga pertanyaan untuk menilai seberapa siap program K3 Anda mendeteksi kelelahan.","subjects":["Bagaimana pengawas tahu operator mulai mengantuk?","Memetakan kebutuhan dashcam untuk unit tambang","Shift panjang dan risiko kelelahan operator"]},{"code":"MQ-D-DSC-TMB","cta":2,"file":"MQ-D-DSC-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"D","hw":"DSC","topic":"Kelelahan operator di shift panjang","preview":"Tiga pertanyaan untuk menilai seberapa siap program K3 Anda mendeteksi kelelahan.","subjects":["Bagaimana pengawas tahu operator mulai mengantuk?","Memetakan kebutuhan dashcam untuk unit tambang","Shift panjang dan risiko kelelahan operator"]},{"code":"MQ-D-DSC-LOG","cta":1,"file":"MQ-D-DSC-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"D","hw":"DSC","topic":"Bukti saat ada klaim insiden","preview":"Tiga pertanyaan untuk melihat seberapa siap armada Anda menghadapi klaim di jalan.","subjects":["Saat ada klaim insiden, apa bukti yang Anda punya?","Memetakan kebutuhan dashcam untuk armada logistik","Perilaku sopir di jalan, terlihat atau tidak?"]},{"code":"MQ-D-DSC-LOG","cta":2,"file":"MQ-D-DSC-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"D","hw":"DSC","topic":"Bukti saat ada klaim insiden","preview":"Tiga pertanyaan untuk melihat seberapa siap armada Anda menghadapi klaim di jalan.","subjects":["Saat ada klaim insiden, apa bukti yang Anda punya?","Memetakan kebutuhan dashcam untuk armada logistik","Perilaku sopir di jalan, terlihat atau tidak?"]},{"code":"MQ-D-DSC-BUS","cta":1,"file":"MQ-D-DSC-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"D","hw":"DSC","topic":"Kondisi sopir di perjalanan malam","preview":"Tiga pertanyaan untuk menilai pemantauan kondisi sopir di armada bus Anda.","subjects":["Bagaimana memastikan sopir tetap fokus di perjalanan malam?","Memetakan kebutuhan dashcam untuk armada bus","Keselamatan penumpang dimulai dari kabin pengemudi"]},{"code":"MQ-D-DSC-BUS","cta":2,"file":"MQ-D-DSC-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"D","hw":"DSC","topic":"Kondisi sopir di perjalanan malam","preview":"Tiga pertanyaan untuk menilai pemantauan kondisi sopir di armada bus Anda.","subjects":["Bagaimana memastikan sopir tetap fokus di perjalanan malam?","Memetakan kebutuhan dashcam untuk armada bus","Keselamatan penumpang dimulai dari kabin pengemudi"]},{"code":"MQ-D-DSC-GEN","cta":1,"file":"MQ-D-DSC-GEN-cta1.html","industri":"General","ind":"GEN","series":"D","hw":"DSC","topic":"Tiga tanda armada perlu dashcam","preview":"Checklist singkat sebelum memilih kamera untuk armada.","subjects":["Tiga tanda armada Anda perlu dashcam","Memetakan kebutuhan dashcam untuk armada Anda","Apa yang terjadi di jalan saat unit Anda beroperasi?"]},{"code":"MQ-D-DSC-GEN","cta":2,"file":"MQ-D-DSC-GEN-cta2.html","industri":"General","ind":"GEN","series":"D","hw":"DSC","topic":"Tiga tanda armada perlu dashcam","preview":"Checklist singkat sebelum memilih kamera untuk armada.","subjects":["Tiga tanda armada Anda perlu dashcam","Memetakan kebutuhan dashcam untuk armada Anda","Apa yang terjadi di jalan saat unit Anda beroperasi?"]},{"code":"MQ-E-DSC-TMB","cta":1,"file":"MQ-E-DSC-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"E","hw":"DSC","topic":"Cara kerja dashcam AI di unit tambang","preview":"Cara kerja peringatan AI, siapa yang menerimanya, dan lama pemasangan per unit.","subjects":["Seperti apa dashcam AI bekerja di unit tambang","Peringatan suara langsung ke kabin operator","Operator diperingatkan, pengawas menerima notifikasi"]},{"code":"MQ-E-DSC-TMB","cta":2,"file":"MQ-E-DSC-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"E","hw":"DSC","topic":"Cara kerja dashcam AI di unit tambang","preview":"Cara kerja peringatan AI, siapa yang menerimanya, dan lama pemasangan per unit.","subjects":["Seperti apa dashcam AI bekerja di unit tambang","Peringatan suara langsung ke kabin operator","Operator diperingatkan, pengawas menerima notifikasi"]},{"code":"MQ-E-DSC-LOG","cta":1,"file":"MQ-E-DSC-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"E","hw":"DSC","topic":"Cara kerja dashcam di truk","preview":"Posisi kamera, cara kerja peringatan AI, dan lama pemasangan per truk.","subjects":["Rekaman yang bisa dipakai saat ada klaim","Seperti apa dashcam bekerja di truk logistik","Sopir diperingatkan, admin menerima notifikasi"]},{"code":"MQ-E-DSC-LOG","cta":2,"file":"MQ-E-DSC-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"E","hw":"DSC","topic":"Cara kerja dashcam di truk","preview":"Posisi kamera, cara kerja peringatan AI, dan lama pemasangan per truk.","subjects":["Rekaman yang bisa dipakai saat ada klaim","Seperti apa dashcam bekerja di truk logistik","Sopir diperingatkan, admin menerima notifikasi"]},{"code":"MQ-E-DSC-BUS","cta":1,"file":"MQ-E-DSC-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"E","hw":"DSC","topic":"Cara kerja dashcam AI di bus","preview":"Posisi kamera, cara kerja peringatan AI, dan lama pemasangan per bus.","subjects":["Seperti apa dashcam AI bekerja di bus","Peringatan suara langsung di kabin pengemudi","Kondisi sopir terpantau tanpa ikut di dalam bus"]},{"code":"MQ-E-DSC-BUS","cta":2,"file":"MQ-E-DSC-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"E","hw":"DSC","topic":"Cara kerja dashcam AI di bus","preview":"Posisi kamera, cara kerja peringatan AI, dan lama pemasangan per bus.","subjects":["Seperti apa dashcam AI bekerja di bus","Peringatan suara langsung di kabin pengemudi","Kondisi sopir terpantau tanpa ikut di dalam bus"]},{"code":"MQ-E-DSC-GEN","cta":1,"file":"MQ-E-DSC-GEN-cta1.html","industri":"General","ind":"GEN","series":"E","hw":"DSC","topic":"Cara dashcam mengatasi tiga kondisi","preview":"Posisi kamera, deteksi AI, dan siapa yang menerima peringatan.","subjects":["Seperti apa dashcam bekerja di armada Anda","Peringatan untuk pengemudi, notifikasi untuk pengelola","Pemasangan dashcam sekitar 2-3 jam per unit"]},{"code":"MQ-E-DSC-GEN","cta":2,"file":"MQ-E-DSC-GEN-cta2.html","industri":"General","ind":"GEN","series":"E","hw":"DSC","topic":"Cara dashcam mengatasi tiga kondisi","preview":"Posisi kamera, deteksi AI, dan siapa yang menerima peringatan.","subjects":["Seperti apa dashcam bekerja di armada Anda","Peringatan untuk pengemudi, notifikasi untuk pengelola","Pemasangan dashcam sekitar 2-3 jam per unit"]},{"code":"MQ-F-DSC-TMB","cta":1,"file":"MQ-F-DSC-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"F","hw":"DSC","topic":"Studi kasus Tata Bara Utama","preview":"Perusahaan tambang ini memakai AI camera TrackVision untuk keselamatan pengemudi.","subjects":["Tata Bara Utama menurunkan fatigue driving hingga 90%","Cerita perusahaan tambang pengguna AI camera McEasy"]},{"code":"MQ-F-DSC-TMB","cta":2,"file":"MQ-F-DSC-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"F","hw":"DSC","topic":"Studi kasus Tata Bara Utama","preview":"Perusahaan tambang ini memakai AI camera TrackVision untuk keselamatan pengemudi.","subjects":["Tata Bara Utama menurunkan fatigue driving hingga 90%","Cerita perusahaan tambang pengguna AI camera McEasy"]},{"code":"MQ-F-DSC-LOG","cta":1,"file":"MQ-F-DSC-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"F","hw":"DSC","topic":"Studi kasus PT Rekso Ratan Indonesia","preview":"Kontraktor ini memakai TrackVision untuk memantau pengemudi tanpa harus ke lapangan.","subjects":["Cara kontraktor memantau perilaku pengemudi dari jarak jauh","Cerita PT Rekso Ratan Indonesia bersama McEasy"]},{"code":"MQ-F-DSC-LOG","cta":2,"file":"MQ-F-DSC-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"F","hw":"DSC","topic":"Studi kasus PT Rekso Ratan Indonesia","preview":"Kontraktor ini memakai TrackVision untuk memantau pengemudi tanpa harus ke lapangan.","subjects":["Cara kontraktor memantau perilaku pengemudi dari jarak jauh","Cerita PT Rekso Ratan Indonesia bersama McEasy"]},{"code":"MQ-F-DSC-BUS","cta":1,"file":"MQ-F-DSC-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"F","hw":"DSC","topic":"Pelajaran dari tambang: Tata Bara Utama","preview":"Hasil AI camera TrackVision di operasi tambang, relevan untuk sopir perjalanan jauh.","subjects":["Fatigue driving turun hingga 90% dengan AI camera","Pelajaran dari tambang untuk keselamatan sopir bus"]},{"code":"MQ-F-DSC-BUS","cta":2,"file":"MQ-F-DSC-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"F","hw":"DSC","topic":"Pelajaran dari tambang: Tata Bara Utama","preview":"Hasil AI camera TrackVision di operasi tambang, relevan untuk sopir perjalanan jauh.","subjects":["Fatigue driving turun hingga 90% dengan AI camera","Pelajaran dari tambang untuk keselamatan sopir bus"]},{"code":"MQ-F-DSC-GEN","cta":1,"file":"MQ-F-DSC-GEN-cta1.html","industri":"General","ind":"GEN","series":"F","hw":"DSC","topic":"Studi kasus PT Rekso Ratan Indonesia","preview":"Kontraktor ini memakai GPS dan TrackVision untuk mengawasi armada dari ponsel.","subjects":["Cara PT Rekso Ratan Indonesia memantau pengemudi dari jauh","Cerita pengguna TrackVision McEasy"]},{"code":"MQ-F-DSC-GEN","cta":2,"file":"MQ-F-DSC-GEN-cta2.html","industri":"General","ind":"GEN","series":"F","hw":"DSC","topic":"Studi kasus PT Rekso Ratan Indonesia","preview":"Kontraktor ini memakai GPS dan TrackVision untuk mengawasi armada dari ponsel.","subjects":["Cara PT Rekso Ratan Indonesia memantau pengemudi dari jauh","Cerita pengguna TrackVision McEasy"]},{"code":"MQ-D-FUL-TMB","cta":1,"file":"MQ-D-FUL-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"D","hw":"FUL","topic":"Selisih solar di operasi tambang","preview":"Tiga pertanyaan untuk melihat di mana pemakaian solar belum terkendali.","subjects":["Berapa liter solar yang dipakai tiap unit hari ini?","Memetakan kebutuhan fuel management untuk tambang","Selisih antara solar yang diisi dan yang terpakai"]},{"code":"MQ-D-FUL-TMB","cta":2,"file":"MQ-D-FUL-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"D","hw":"FUL","topic":"Selisih solar di operasi tambang","preview":"Tiga pertanyaan untuk melihat di mana pemakaian solar belum terkendali.","subjects":["Berapa liter solar yang dipakai tiap unit hari ini?","Memetakan kebutuhan fuel management untuk tambang","Selisih antara solar yang diisi dan yang terpakai"]},{"code":"MQ-D-FUL-LOG","cta":1,"file":"MQ-D-FUL-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"D","hw":"FUL","topic":"Nota BBM dan jarak tempuh truk","preview":"Tiga pertanyaan untuk melihat seberapa akurat pencatatan BBM armada Anda.","subjects":["Apakah nota BBM sesuai dengan jarak tempuh truk?","Memetakan kebutuhan fuel management untuk logistik","Truk mana yang paling boros di armada Anda?"]},{"code":"MQ-D-FUL-LOG","cta":2,"file":"MQ-D-FUL-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"D","hw":"FUL","topic":"Nota BBM dan jarak tempuh truk","preview":"Tiga pertanyaan untuk melihat seberapa akurat pencatatan BBM armada Anda.","subjects":["Apakah nota BBM sesuai dengan jarak tempuh truk?","Memetakan kebutuhan fuel management untuk logistik","Truk mana yang paling boros di armada Anda?"]},{"code":"MQ-D-FUL-BUS","cta":1,"file":"MQ-D-FUL-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"D","hw":"FUL","topic":"BBM per bus dan per trayek","preview":"Tiga pertanyaan untuk menilai pencatatan BBM per bus dan per trayek.","subjects":["Bus mana yang paling boros, dan di trayek mana?","Memetakan kebutuhan fuel management untuk armada bus","Selisih pengisian BBM yang belum terjelaskan"]},{"code":"MQ-D-FUL-BUS","cta":2,"file":"MQ-D-FUL-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"D","hw":"FUL","topic":"BBM per bus dan per trayek","preview":"Tiga pertanyaan untuk menilai pencatatan BBM per bus dan per trayek.","subjects":["Bus mana yang paling boros, dan di trayek mana?","Memetakan kebutuhan fuel management untuk armada bus","Selisih pengisian BBM yang belum terjelaskan"]},{"code":"MQ-D-FUL-GEN","cta":1,"file":"MQ-D-FUL-GEN-cta1.html","industri":"General","ind":"GEN","series":"D","hw":"FUL","topic":"Tiga tanda armada perlu fuel management","preview":"Checklist singkat sebelum memilih sistem pemantauan BBM.","subjects":["Tiga tanda armada Anda perlu fuel management","Memetakan kebutuhan fuel management armada Anda","Ke mana BBM armada Anda terpakai?"]},{"code":"MQ-D-FUL-GEN","cta":2,"file":"MQ-D-FUL-GEN-cta2.html","industri":"General","ind":"GEN","series":"D","hw":"FUL","topic":"Tiga tanda armada perlu fuel management","preview":"Checklist singkat sebelum memilih sistem pemantauan BBM.","subjects":["Tiga tanda armada Anda perlu fuel management","Memetakan kebutuhan fuel management armada Anda","Ke mana BBM armada Anda terpakai?"]},{"code":"MQ-E-FUL-TMB","cta":1,"file":"MQ-E-FUL-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"E","hw":"FUL","topic":"Cara kerja fuel sensor di alat berat","preview":"Fitur pemantauan solar, cara kerja di area sinyal lemah, dan lama pemasangan.","subjects":["Seperti apa fuel sensor bekerja di alat berat","Notifikasi saat solar turun tidak wajar","Konsumsi solar per unit, tercatat otomatis"]},{"code":"MQ-E-FUL-TMB","cta":2,"file":"MQ-E-FUL-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"E","hw":"FUL","topic":"Cara kerja fuel sensor di alat berat","preview":"Fitur pemantauan solar, cara kerja di area sinyal lemah, dan lama pemasangan.","subjects":["Seperti apa fuel sensor bekerja di alat berat","Notifikasi saat solar turun tidak wajar","Konsumsi solar per unit, tercatat otomatis"]},{"code":"MQ-E-FUL-LOG","cta":1,"file":"MQ-E-FUL-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"E","hw":"FUL","topic":"Cara kerja fuel sensor di truk","preview":"Fitur pemantauan BBM dan lama pemasangan per truk.","subjects":["Cocokkan pengisian dan pemakaian BBM tanpa hitung manual","Seperti apa fuel sensor bekerja di truk logistik","Notifikasi saat BBM truk turun tidak wajar"]},{"code":"MQ-E-FUL-LOG","cta":2,"file":"MQ-E-FUL-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"E","hw":"FUL","topic":"Cara kerja fuel sensor di truk","preview":"Fitur pemantauan BBM dan lama pemasangan per truk.","subjects":["Cocokkan pengisian dan pemakaian BBM tanpa hitung manual","Seperti apa fuel sensor bekerja di truk logistik","Notifikasi saat BBM truk turun tidak wajar"]},{"code":"MQ-E-FUL-BUS","cta":1,"file":"MQ-E-FUL-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"E","hw":"FUL","topic":"Cara kerja fuel sensor di bus","preview":"Fitur pemantauan BBM dan lama pemasangan per bus.","subjects":["Bandingkan konsumsi BBM antar-bus dan antar-trayek","Seperti apa fuel sensor bekerja di bus","Notifikasi saat BBM bus turun tidak wajar"]},{"code":"MQ-E-FUL-BUS","cta":2,"file":"MQ-E-FUL-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"E","hw":"FUL","topic":"Cara kerja fuel sensor di bus","preview":"Fitur pemantauan BBM dan lama pemasangan per bus.","subjects":["Bandingkan konsumsi BBM antar-bus dan antar-trayek","Seperti apa fuel sensor bekerja di bus","Notifikasi saat BBM bus turun tidak wajar"]},{"code":"MQ-E-FUL-GEN","cta":1,"file":"MQ-E-FUL-GEN-cta1.html","industri":"General","ind":"GEN","series":"E","hw":"FUL","topic":"Cara fuel management mengatasi tiga kondisi","preview":"Level BBM real-time, notifikasi penurunan tidak wajar, dan laporan per unit, dalam praktik.","subjects":["Seperti apa fuel sensor bekerja di armada Anda","Tiga fitur fuel management dan cara memakainya","Pemasangan fuel sensor sekitar 4-5 jam per unit"]},{"code":"MQ-E-FUL-GEN","cta":2,"file":"MQ-E-FUL-GEN-cta2.html","industri":"General","ind":"GEN","series":"E","hw":"FUL","topic":"Cara fuel management mengatasi tiga kondisi","preview":"Level BBM real-time, notifikasi penurunan tidak wajar, dan laporan per unit, dalam praktik.","subjects":["Seperti apa fuel sensor bekerja di armada Anda","Tiga fitur fuel management dan cara memakainya","Pemasangan fuel sensor sekitar 4-5 jam per unit"]},{"code":"MQ-F-FUL-TMB","cta":1,"file":"MQ-F-FUL-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"F","hw":"FUL","topic":"Studi kasus PT Idealtata","preview":"Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.","subjects":["Efisiensi BBM hingga 50% dengan fuel management","Cerita PT Idealtata bersama McEasy"]},{"code":"MQ-F-FUL-TMB","cta":2,"file":"MQ-F-FUL-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"F","hw":"FUL","topic":"Studi kasus PT Idealtata","preview":"Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.","subjects":["Efisiensi BBM hingga 50% dengan fuel management","Cerita PT Idealtata bersama McEasy"]},{"code":"MQ-F-FUL-LOG","cta":1,"file":"MQ-F-FUL-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"F","hw":"FUL","topic":"Studi kasus PT Idealtata","preview":"Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.","subjects":["Efisiensi BBM hingga 50% dengan fuel management","Cerita PT Idealtata bersama McEasy"]},{"code":"MQ-F-FUL-LOG","cta":2,"file":"MQ-F-FUL-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"F","hw":"FUL","topic":"Studi kasus PT Idealtata","preview":"Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.","subjects":["Efisiensi BBM hingga 50% dengan fuel management","Cerita PT Idealtata bersama McEasy"]},{"code":"MQ-F-FUL-BUS","cta":1,"file":"MQ-F-FUL-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"F","hw":"FUL","topic":"Studi kasus PT Idealtata","preview":"Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.","subjects":["Efisiensi BBM hingga 50% dengan fuel management","Cerita PT Idealtata bersama McEasy"]},{"code":"MQ-F-FUL-BUS","cta":2,"file":"MQ-F-FUL-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"F","hw":"FUL","topic":"Studi kasus PT Idealtata","preview":"Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.","subjects":["Efisiensi BBM hingga 50% dengan fuel management","Cerita PT Idealtata bersama McEasy"]},{"code":"MQ-F-FUL-GEN","cta":1,"file":"MQ-F-FUL-GEN-cta1.html","industri":"General","ind":"GEN","series":"F","hw":"FUL","topic":"Studi kasus PT Idealtata","preview":"Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.","subjects":["Efisiensi BBM hingga 50% dengan fuel management","Cerita PT Idealtata bersama McEasy"]},{"code":"MQ-F-FUL-GEN","cta":2,"file":"MQ-F-FUL-GEN-cta2.html","industri":"General","ind":"GEN","series":"F","hw":"FUL","topic":"Studi kasus PT Idealtata","preview":"Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.","subjects":["Efisiensi BBM hingga 50% dengan fuel management","Cerita PT Idealtata bersama McEasy"]},{"code":"MQ-D-GEN-TMB","cta":1,"file":"MQ-D-GEN-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"D","hw":"GEN","topic":"Prioritas kebutuhan armada tambang","preview":"Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.","subjects":["Posisi unit, kondisi operator, solar. Mana yang lebih dulu?","Memetakan kebutuhan armada tambang dalam satu asesmen","Tiga pertanyaan untuk armada tambang Anda"]},{"code":"MQ-D-GEN-TMB","cta":2,"file":"MQ-D-GEN-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"D","hw":"GEN","topic":"Prioritas kebutuhan armada tambang","preview":"Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.","subjects":["Posisi unit, kondisi operator, solar. Mana yang lebih dulu?","Memetakan kebutuhan armada tambang dalam satu asesmen","Tiga pertanyaan untuk armada tambang Anda"]},{"code":"MQ-D-GEN-LOG","cta":1,"file":"MQ-D-GEN-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"D","hw":"GEN","topic":"Prioritas kebutuhan armada logistik","preview":"Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.","subjects":["Posisi kiriman, bukti insiden, BBM. Mana yang lebih dulu?","Memetakan kebutuhan armada logistik dalam satu asesmen","Tiga pertanyaan untuk armada logistik Anda"]},{"code":"MQ-D-GEN-LOG","cta":2,"file":"MQ-D-GEN-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"D","hw":"GEN","topic":"Prioritas kebutuhan armada logistik","preview":"Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.","subjects":["Posisi kiriman, bukti insiden, BBM. Mana yang lebih dulu?","Memetakan kebutuhan armada logistik dalam satu asesmen","Tiga pertanyaan untuk armada logistik Anda"]},{"code":"MQ-D-GEN-BUS","cta":1,"file":"MQ-D-GEN-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"D","hw":"GEN","topic":"Prioritas kebutuhan armada bus","preview":"Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.","subjects":["Jadwal, kondisi sopir, BBM. Mana yang lebih dulu?","Memetakan kebutuhan armada bus dalam satu asesmen","Tiga pertanyaan untuk armada bus Anda"]},{"code":"MQ-D-GEN-BUS","cta":2,"file":"MQ-D-GEN-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"D","hw":"GEN","topic":"Prioritas kebutuhan armada bus","preview":"Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.","subjects":["Jadwal, kondisi sopir, BBM. Mana yang lebih dulu?","Memetakan kebutuhan armada bus dalam satu asesmen","Tiga pertanyaan untuk armada bus Anda"]},{"code":"MQ-D-GEN-GEN","cta":1,"file":"MQ-D-GEN-GEN-cta1.html","industri":"General","ind":"GEN","series":"D","hw":"GEN","topic":"Checklist sebelum memilih perangkat","preview":"Jika armada Anda butuh lebih dari satu perangkat, mulai dari checklist ini.","subjects":["Posisi, keselamatan, BBM. Mana yang lebih dulu?","Memetakan kebutuhan armada Anda dalam satu asesmen","Checklist sebelum memilih perangkat armada"]},{"code":"MQ-D-GEN-GEN","cta":2,"file":"MQ-D-GEN-GEN-cta2.html","industri":"General","ind":"GEN","series":"D","hw":"GEN","topic":"Checklist sebelum memilih perangkat","preview":"Jika armada Anda butuh lebih dari satu perangkat, mulai dari checklist ini.","subjects":["Posisi, keselamatan, BBM. Mana yang lebih dulu?","Memetakan kebutuhan armada Anda dalam satu asesmen","Checklist sebelum memilih perangkat armada"]},{"code":"MQ-E-GEN-TMB","cta":1,"file":"MQ-E-GEN-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"E","hw":"GEN","topic":"Tiga perangkat di satu unit tambang","preview":"Apa yang dipasang di mana, cara kerja di area sinyal lemah, dan lama pemasangannya.","subjects":["GPS, dashcam, dan fuel sensor di satu unit tambang","Satu platform untuk posisi, kondisi operator, dan solar","Implementasi bertahap untuk armada tambang"]},{"code":"MQ-E-GEN-TMB","cta":2,"file":"MQ-E-GEN-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"E","hw":"GEN","topic":"Tiga perangkat di satu unit tambang","preview":"Apa yang dipasang di mana, cara kerja di area sinyal lemah, dan lama pemasangannya.","subjects":["GPS, dashcam, dan fuel sensor di satu unit tambang","Satu platform untuk posisi, kondisi operator, dan solar","Implementasi bertahap untuk armada tambang"]},{"code":"MQ-E-GEN-LOG","cta":1,"file":"MQ-E-GEN-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"E","hw":"GEN","topic":"Tiga perangkat di satu truk","preview":"Apa yang dipasang di mana dan berapa lama pemasangannya.","subjects":["GPS, dashcam, dan fuel sensor di satu truk","Satu platform untuk posisi, rekaman, dan BBM","Implementasi bertahap untuk armada logistik"]},{"code":"MQ-E-GEN-LOG","cta":2,"file":"MQ-E-GEN-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"E","hw":"GEN","topic":"Tiga perangkat di satu truk","preview":"Apa yang dipasang di mana dan berapa lama pemasangannya.","subjects":["GPS, dashcam, dan fuel sensor di satu truk","Satu platform untuk posisi, rekaman, dan BBM","Implementasi bertahap untuk armada logistik"]},{"code":"MQ-E-GEN-BUS","cta":1,"file":"MQ-E-GEN-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"E","hw":"GEN","topic":"Tiga perangkat di satu bus","preview":"Apa yang dipasang di mana dan berapa lama pemasangannya.","subjects":["GPS, dashcam, dan fuel sensor di satu bus","Satu platform untuk jadwal, kondisi sopir, dan BBM","Implementasi bertahap untuk armada bus"]},{"code":"MQ-E-GEN-BUS","cta":2,"file":"MQ-E-GEN-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"E","hw":"GEN","topic":"Tiga perangkat di satu bus","preview":"Apa yang dipasang di mana dan berapa lama pemasangannya.","subjects":["GPS, dashcam, dan fuel sensor di satu bus","Satu platform untuk jadwal, kondisi sopir, dan BBM","Implementasi bertahap untuk armada bus"]},{"code":"MQ-E-GEN-GEN","cta":1,"file":"MQ-E-GEN-GEN-cta1.html","industri":"General","ind":"GEN","series":"E","hw":"GEN","topic":"Tiga perangkat dalam satu armada","preview":"Apa yang dipasang di mana dan berapa lama pemasangannya.","subjects":["GPS, dashcam, dan fuel sensor dalam satu armada","Satu platform untuk posisi, keselamatan, dan BBM","Implementasi bertahap sesuai kebutuhan armada"]},{"code":"MQ-E-GEN-GEN","cta":2,"file":"MQ-E-GEN-GEN-cta2.html","industri":"General","ind":"GEN","series":"E","hw":"GEN","topic":"Tiga perangkat dalam satu armada","preview":"Apa yang dipasang di mana dan berapa lama pemasangannya.","subjects":["GPS, dashcam, dan fuel sensor dalam satu armada","Satu platform untuk posisi, keselamatan, dan BBM","Implementasi bertahap sesuai kebutuhan armada"]},{"code":"MQ-F-GEN-TMB","cta":1,"file":"MQ-F-GEN-TMB-cta1.html","industri":"Tambang","ind":"TMB","series":"F","hw":"GEN","topic":"Studi kasus PT Rekso Ratan Indonesia","preview":"Kontraktor ini memakai GPS dan TrackVision untuk mengawasi armada dari ponsel.","subjects":["Cara kontraktor memantau armada dan pengemudi sekaligus","Cerita PT Rekso Ratan Indonesia bersama McEasy"]},{"code":"MQ-F-GEN-TMB","cta":2,"file":"MQ-F-GEN-TMB-cta2.html","industri":"Tambang","ind":"TMB","series":"F","hw":"GEN","topic":"Studi kasus PT Rekso Ratan Indonesia","preview":"Kontraktor ini memakai GPS dan TrackVision untuk mengawasi armada dari ponsel.","subjects":["Cara kontraktor memantau armada dan pengemudi sekaligus","Cerita PT Rekso Ratan Indonesia bersama McEasy"]},{"code":"MQ-F-GEN-LOG","cta":1,"file":"MQ-F-GEN-LOG-cta1.html","industri":"Logistik","ind":"LOG","series":"F","hw":"GEN","topic":"Studi kasus Chandra Ekajaya Logistik","preview":"Perusahaan logistik ini memakai VSMS McEasy untuk mengatasi keterlambatan pengiriman.","subjects":["Cara Chandra Ekajaya Logistik memantau kiriman, BBM, dan sopir","Satu sistem untuk pengiriman, BBM, dan kinerja pengemudi"]},{"code":"MQ-F-GEN-LOG","cta":2,"file":"MQ-F-GEN-LOG-cta2.html","industri":"Logistik","ind":"LOG","series":"F","hw":"GEN","topic":"Studi kasus Chandra Ekajaya Logistik","preview":"Perusahaan logistik ini memakai VSMS McEasy untuk mengatasi keterlambatan pengiriman.","subjects":["Cara Chandra Ekajaya Logistik memantau kiriman, BBM, dan sopir","Satu sistem untuk pengiriman, BBM, dan kinerja pengemudi"]},{"code":"MQ-F-GEN-BUS","cta":1,"file":"MQ-F-GEN-BUS-cta1.html","industri":"Transportasi","ind":"BUS","series":"F","hw":"GEN","topic":"Studi kasus PO Ladju","preview":"Pengalaman PO Ladju memakai fleet management McEasy.","subjects":["Cara PO Ladju menjaga efisiensi dan keamanan armada","Cerita operator bus pengguna fleet management McEasy"]},{"code":"MQ-F-GEN-BUS","cta":2,"file":"MQ-F-GEN-BUS-cta2.html","industri":"Transportasi","ind":"BUS","series":"F","hw":"GEN","topic":"Studi kasus PO Ladju","preview":"Pengalaman PO Ladju memakai fleet management McEasy.","subjects":["Cara PO Ladju menjaga efisiensi dan keamanan armada","Cerita operator bus pengguna fleet management McEasy"]},{"code":"MQ-F-GEN-GEN","cta":1,"file":"MQ-F-GEN-GEN-cta1.html","industri":"General","ind":"GEN","series":"F","hw":"GEN","topic":"Studi kasus PT Rekso Ratan Indonesia","preview":"Kontraktor ini memakai dua solusi McEasy untuk armada dan pengemudinya.","subjects":["Cara PT Rekso Ratan Indonesia mengawasi armada dari ponsel","Cerita pengguna GPS dan TrackVision McEasy"]},{"code":"MQ-F-GEN-GEN","cta":2,"file":"MQ-F-GEN-GEN-cta2.html","industri":"General","ind":"GEN","series":"F","hw":"GEN","topic":"Studi kasus PT Rekso Ratan Indonesia","preview":"Kontraktor ini memakai dua solusi McEasy untuk armada dan pengemudinya.","subjects":["Cara PT Rekso Ratan Indonesia mengawasi armada dari ponsel","Cerita pengguna GPS dan TrackVision McEasy"]}];
   var IND = [["TMB", "Tambang"], ["LOG", "Logistik"], ["BUS", "Bus"], ["GEN", "General"]];
+  var CTA_NAME = { 1: "CTA 1 · Asesmen", 2: "CTA 2 · Penawaran" };
   var DEF = { asesmen: "https://www.mceasy.com/asesmen/general/", penawaran: "https://www.mceasy.com/asesmen/general/quotation" };
   var CTA_KEY = { 1: "asesmen", 2: "penawaran" };
   var $ = function (id) { return document.getElementById(id); };
@@ -220,7 +306,7 @@
   var STATUS = { draft: "Draft", siap: "Siap", aktif: "Aktif di Zoho" };
 
   var tpl = {}, settings = {}, ideas = {};
-  var cur = { hw: "GPS", ind: "TMB", series: "D", cta: 1 };
+  var cur = { hw: "GPS", ind: "TMB", series: "D", cta: 1, ch: "email" };
   var HWL = [["GPS", "GPS"], ["DSC", "Dashcam"], ["FUL", "Fuel Management"], ["GEN", "General"]];
   function hwLabel(c) { var h = HWL.find(function (x) { return x[0] === c; }); return h ? h[1] : c; }
   var pin = "", myName = "", canWrite = false;
@@ -236,7 +322,7 @@
   var linkDirty = false;
 
   function setBanner(kind, text) { var b = $("banner"); if (!text) { b.hidden = true; return; } b.hidden = false; b.dataset.kind = kind; b.textContent = text; }
-  function setSave(kind, text) { var s = $("save-state"); s.dataset.kind = kind || ""; s.textContent = text || ""; }
+  function setSave(kind, text) { ["save-state", "wa-save-state"].forEach(function (id) { var s = $(id); s.dataset.kind = kind || ""; s.textContent = text || ""; }); }
 
   function slotHtml(c) {
     if (!c || !c.url) return "";
@@ -342,21 +428,34 @@
 
   // ---------- render ----------
   function renderTabs() {
-    $("hwtabs").innerHTML = HWL.map(function (h) { var n = DATA.filter(function (x) { return x.hw === h[0]; }).length; return '<button type="button" data-hw="' + h[0] + '" aria-pressed="' + (h[0] === cur.hw) + '">' + esc(h[1]) + (h[1] !== h[0] ? ' · <span class="code">' + h[0] + "</span>" : "") + " (" + n + ")</button>"; }).join("");
-    $("tabs").innerHTML = IND.map(function (i) { return '<button type="button" data-ind="' + i[0] + '" aria-pressed="' + (i[0] === cur.ind) + '">' + i[1] + ' · <span class="code">' + i[0] + "</span></button>"; }).join("");
+    $("hwtabs").innerHTML = HWL.map(function (h) { var n = DATA.filter(function (x) { return x.hw === h[0]; }).length; return '<button type="button" data-hw="' + h[0] + '" aria-pressed="' + (h[0] === cur.hw) + '">' + esc(h[1]) + ' <span class="n">' + n + "</span></button>"; }).join("");
+    $("tabs").innerHTML = IND.map(function (i) { return '<button type="button" data-ind="' + i[0] + '" aria-pressed="' + (i[0] === cur.ind) + '">' + i[1] + "</button>"; }).join("");
+    Array.prototype.forEach.call($("chtabs").querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.dataset.ch === cur.ch ? "true" : "false"); });
+    $("main").className = "main ch-" + cur.ch;
   }
+  function chStatus(x) { return cur.ch === "wa" ? waStatusOf(x) : statusOf(x); }
   function renderList() {
+    var lab = cur.ch === "wa" ? WA_STATUS : STATUS;
     $("list").innerHTML = ["D", "E", "F"].map(function (s, idx) {
       var e = DATA.find(function (x) { return x.hw === cur.hw && x.ind === cur.ind && x.series === s; });
-      var imgs = [1, 2].filter(function (c) { var v = (settings["img:" + e.code + "-cta" + c] || {}).value || {}; return v.top || v.bottom; }).length;
-      return '<div class="card"><div class="label"><span class="chip">' + esc(e.code) + "</span>Seri " + s + " · W+" + (idx + 1) + (imgs ? '<span class="tag">' + imgs + " dengan gambar</span>" : "") + (hasCopyEdits(e.code) ? '<span class="tag">copy diedit</span>' : "") + "</div>"
-        + "<h3>" + esc(e.topic) + "</h3><p>" + esc(e.preview) + "</p>"
-        + '<div class="sts">' + [1, 2].map(function (c) { var x = DATA.find(function (y) { return y.code === e.code && y.cta === c; }); var st = statusOf(x); return "CTA " + c + ' <span class="st" data-s="' + st + '">' + STATUS[st] + "</span>"; }).join(" ") + "</div>"
-        + '<div class="seg">' + [1, 2].map(function (c) { return '<button type="button" data-s="' + s + '" data-c="' + c + '" aria-pressed="' + (s === cur.series && c === cur.cta) + '">CTA ' + c + (c === 1 ? " · asesmen" : " · penawaran") + "</button>"; }).join("") + "</div></div>";
+      var tags = [];
+      if (cur.ch === "email") {
+        var imgs = [1, 2].filter(function (c) { var v = (settings["img:" + e.code + "-cta" + c] || {}).value || {}; return v.top || v.bottom; }).length;
+        if (hasCopyEdits(e.code)) tags.push("copy diedit");
+        if (imgs) tags.push("dengan gambar");
+      } else {
+        if ([1, 2].some(function (c) { var r = waLatest[e.code + "-cta" + c]; return r && r.text; })) tags.push("teks diedit");
+        if ([1, 2].some(function (c) { return ((settings["wa:" + e.code + "-cta" + c] || {}).value || {}).image; })) tags.push("dengan gambar");
+        if (WA[e.code] && waLocked(WA[e.code].cta1) && !(waLatest[e.code + "-cta1"] || {}).text) tags.push("perlu dilengkapi");
+      }
+      var dots = [1, 2].map(function (c) { var x = DATA.find(function (y) { return y.code === e.code && y.cta === c; }); var st = chStatus(x); return '<i class="dot" data-s="' + st + '" title="CTA ' + c + ": " + lab[st] + '"></i>'; }).join("");
+      return '<div class="lbl">Seri ' + s + " · Minggu " + (idx + 1) + "</div>"
+        + '<button type="button" class="row" data-s="' + s + '" data-c="' + cur.cta + '" aria-current="' + (s === cur.series) + '"><span class="tx"><span class="t">' + esc(e.topic) + '</span><span class="c">' + esc(e.code) + (tags.length ? " · " + esc(tags.join(" · ")) : "") + '</span></span><span class="dots">' + dots + "</span></button>";
     }).join("");
   }
   var frameTimer;
   function renderPreview() {
+    if (cur.ch === "wa") { waRender(); return; }
     if (editing) return;
     var e = find(), h = build(e, viewing ? { row: viewing } : {}); if (h == null) return;
     renderCopyInfo(e);
@@ -372,7 +471,7 @@
     if (document.activeElement !== $("subject")) $("subject").value = subjectOf(cf);
     var opts = cf.subjects || [], so = $("subj-opts");
     so.hidden = !opts.length;
-    so.innerHTML = opts.length ? "Opsi dari tim konten:" + opts.map(function (t, i) { return '<button type="button" data-subj="' + i + '" aria-pressed="' + (subjectOf(cf) === t) + '"' + (canWrite ? "" : " disabled") + ">" + (i + 1) + ". " + esc(t) + "</button>"; }).join("") : "";
+    so.innerHTML = opts.length ? '<span class="hint">Opsi dari tim konten</span>' + opts.map(function (t, i) { return '<label><input type="radio" name="subj-opt" data-subj="' + i + '"' + (subjectOf(cf) === t ? " checked" : "") + (canWrite ? "" : " disabled") + ">" + esc(t) + "</label>"; }).join("") : "";
     $("subject").readOnly = !canWrite; subjectCount();
     $("status").value = mt.status || "draft"; $("status").disabled = !canWrite;
     var im = imgOf(find());
@@ -385,19 +484,22 @@
     $("scope").disabled = $("apply").disabled = $("l-reset").disabled = !canWrite;
     $("edit-copy").hidden = !canWrite || editing || !!viewing;
     document.querySelectorAll("[data-clear]").forEach(function (b) { b.disabled = !canWrite; });
+    if (cur.ch === "wa") waFill();
   }
   function render() {
     renderTabs(); renderList();
     var e = find(), indLabel = IND.find(function (i) { return i[0] === e.ind; })[1];
-    $("ttl").textContent = e.code + " · CTA " + e.cta + (e.cta === 1 ? " (asesmen)" : " (penawaran)");
-    $("fn").textContent = "Email " + e.industri + " - " + hwLabel(e.hw) + " - Seri " + e.series + " · " + e.file;
+    $("ttl").textContent = e.topic;
+    $("fn").textContent = e.code + " · " + (cur.ch === "wa" ? "Pesan WhatsApp · " + WA_CTA[e.cta] : e.file);
+    $("crumb-hw").textContent = hwLabel(e.hw); $("crumb-ind").textContent = indLabel;
+    $("cta-seg").innerHTML = [1, 2].map(function (c) { return '<button type="button" data-cta="' + c + '" aria-pressed="' + (c === cur.cta) + '">' + (cur.ch === "wa" ? WA_CTA[c] : CTA_NAME[c]) + "</button>"; }).join("");
     $("pv").textContent = e.preview;
     var idea = ideas[e.code];
     $("idea").textContent = idea && idea.text ? idea.text : "–";
     $("scope").innerHTML = [["this", "Template ini saja"], ["ind", "Semua template " + indLabel + " · " + hwLabel(e.hw) + " (6)"], ["hw", "Semua template " + hwLabel(e.hw) + " (" + DATA.filter(function (x) { return x.hw === e.hw; }).length + ")"], ["all", "Semua template (" + DATA.length + ")"]]
       .map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>"; }).join("");
     fillInputs();
-    var hsh = "#" + tkey(e);
+    var hsh = "#" + tkey(e) + (cur.ch === "wa" ? "-wa" : "");
     if (location.hash !== hsh) history.replaceState(null, "", hsh);
     renderPreview();
   }
@@ -497,8 +599,8 @@
     editMeta({ subject: v === def ? "" : v });
   }
   $("subject").addEventListener("input", function () { subjectCount(); if (canWrite) setSubject($("subject").value); });
-  $("subj-opts").addEventListener("click", function (ev) {
-    var b = ev.target.closest("button[data-subj]"); if (!b || !canWrite) return;
+  $("subj-opts").addEventListener("change", function (ev) {
+    var b = ev.target.closest("input[data-subj]"); if (!b || !canWrite) return;
     var t = find().subjects[+b.dataset.subj]; $("subject").value = t; subjectCount(); setSubject(t); fillInputs();
   });
   $("status").addEventListener("change", function () { editMeta({ status: $("status").value }); });
@@ -678,20 +780,254 @@
   });
   $("viewing-back").addEventListener("click", function () { viewing = null; $("viewing").hidden = true; fillInputs(); renderPreview(); });
 
+
+  // ---------- WhatsApp ----------
+  // Teks awal dari public/wa-messages.json (dibangun dari email-src/wa.csv).
+  // Pengaturan per pesan di email_settings, kunci "wa:KODE-ctaN": { status, image, label1, btn2off, btn2: {label, url} }.
+  // Riwayat teks di /api/wa-copy (versi terbaru = teks yang berlaku; teks kosong = kembali ke teks CSV).
+  var WA = {}, waLatest = {}, waErr = "", waEditing = false, waDirty = false, waViewing = null;
+  var WA_STATUS = { draft: "Draft", siap: "Siap", aktif: "Aktif" };
+  var WA_LABEL1 = { 1: "Isi asesmen", 2: "Minta penawaran" };
+  var WA_CTA = { 1: "CTA 1 · Belum kontak sales", 2: "CTA 2 · Sudah kontak sales" };
+  function waSet(e) { return (settings["wa:" + tkey(e)] || {}).value || {}; }
+  function waStatusOf(e) { return waSet(e).status || "draft"; }
+  function waSrc(e) { return (WA[e.code] || {})["cta" + e.cta] || ""; }
+  function waText(e, row) {
+    var r = row !== undefined ? row : waLatest[tkey(e)];
+    return (r && r.text) ? r.text : waSrc(e);
+  }
+  function waLocked(text) { return /\[ISI\b/i.test(text); }
+  function waUtm(base, e, content) {
+    return base + (base.indexOf("?") >= 0 ? "&" : "?") + "utm_source=whatsapp&utm_medium=wa_template&utm_campaign=nurturing_mq_" + e.hw.toLowerCase() + "&utm_content=" + content;
+  }
+  function waButtons(e) {
+    var s = waSet(e), L = links(), k = CTA_KEY[e.cta];
+    var base = L[k] && okUrl(L[k]) ? L[k] : DEF[k];
+    var out = [{ label: s.label1 || WA_LABEL1[e.cta], url: waUtm(base, e, tkey(e)) }];
+    var caseUrl = (WA[e.code] || {}).case;
+    if (s.btn2) out.push({ label: s.btn2.label, url: waUtm(s.btn2.url, e, e.code + "-studi-kasus") });
+    else if (!s.btn2off && caseUrl) out.push({ label: "Baca studi kasus", url: waUtm(caseUrl, e, e.code + "-studi-kasus"), auto: true });
+    return out;
+  }
+  function waFormat(t) {
+    return esc(t).replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,!?)]|$)/g, "$1<b>$2</b>").replace(/(^|[\s(])_([^_\n]+)_(?=[\s.,!?)]|$)/g, "$1<i>$2</i>");
+  }
+  function waRenderPreview() {
+    var e = find(), t = waEditing ? $("wa-ta").value : waText(e, waViewing ? waViewing : undefined);
+    $("wa-text").innerHTML = waFormat(t);
+    var img = waSet(e).image;
+    $("wa-img").hidden = !img; if (img) $("wa-img").src = img; else $("wa-img").removeAttribute("src");
+    var bs = waButtons(e);
+    [1, 2].forEach(function (n) {
+      var a = $("wa-b" + n), b = bs[n - 1];
+      a.hidden = !b; if (!b) return;
+      a.href = b.url;
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>' + esc(b.label);
+    });
+    var n = t.length, c = $("wa-count");
+    c.textContent = n + " / 1024 karakter"; c.dataset.kind = n > 1024 ? "bad" : "";
+  }
+  function waFill() {
+    var e = find(), s = waSet(e), t = waText(e), locked = waLocked(t);
+    var sel = $("wa-status");
+    sel.value = waStatusOf(e); sel.disabled = !canWrite;
+    Array.prototype.forEach.call(sel.options, function (o) { o.disabled = locked && o.value !== "draft"; });
+    $("wa-lock").hidden = !locked;
+    $("wa-email-status").textContent = "Status email template ini: " + STATUS[statusOf(e)];
+    var bs = waButtons(e);
+    if (document.activeElement !== $("wa-label1")) $("wa-label1").value = bs[0].label;
+    $("wa-label1").readOnly = !canWrite;
+    $("wa-url1").textContent = bs[0].url;
+    var has2 = bs.length > 1, caseUrl = (WA[e.code] || {}).case;
+    $("wa-b2-off").hidden = has2 || waB2Draft; $("wa-b2-on").hidden = !has2 && !waB2Draft;
+    if (has2 && document.activeElement !== $("wa-label2")) $("wa-label2").value = s.btn2 ? s.btn2.label : bs[1].label;
+    if (has2 && document.activeElement !== $("wa-url2")) $("wa-url2").value = s.btn2 ? s.btn2.url : caseUrl;
+    $("wa-label2").readOnly = $("wa-url2").readOnly = !canWrite;
+    $("wa-b2-add").disabled = $("wa-b2-del").disabled = !canWrite;
+    $("wa-b2-hint").textContent = caseUrl ? "Seri F: tombol kedua otomatis ke halaman studi kasus di email. Bisa diubah atau dihapus." : "Misalnya tombol ke halaman studi kasus atau produk.";
+    if (document.activeElement !== $("wa-image")) $("wa-image").value = s.image || "";
+    $("wa-image").readOnly = !canWrite;
+    $("wa-img-clear").disabled = $("wa-apply").disabled = $("wa-scope").disabled = !canWrite;
+    $("wa-note-src").textContent = (WA[e.code] || {}).note || "–";
+    var r = waViewing || waLatest[tkey(e)], info = $("wa-copy-info");
+    if (waErr) info.textContent = "riwayat belum bisa dimuat";
+    else info.textContent = r && r.text ? "versi #" + r.id + (r.created_by ? " oleh " + r.created_by : "") + ", " + fmtDate(r.created_at) : "Versi awal (CSV)";
+    $("wa-edit").hidden = !canWrite || waEditing || !!waViewing || !WA[e.code];
+    var indLabel = IND.find(function (i) { return i[0] === e.ind; })[1];
+    $("wa-scope").innerHTML = [["this", "Pesan ini saja"], ["ind", "Semua pesan " + indLabel + " · " + hwLabel(e.hw) + " (6)"], ["hw", "Semua pesan " + hwLabel(e.hw) + " (" + DATA.filter(function (x) { return x.hw === e.hw; }).length + ")"], ["all", "Semua pesan WA (" + DATA.length + ")"]]
+      .map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>"; }).join("");
+  }
+  var waB2Draft = false;
+  function waRender() { if (cur.ch !== "wa") return; waFill(); waRenderPreview(); }
+  function waEdit(patch) {
+    var e = find(), v = Object.assign({}, waSet(e), patch);
+    Object.keys(v).forEach(function (k) { if (v[k] === "" || v[k] == null || v[k] === false) delete v[k]; });
+    if (v.status === "draft") delete v.status;
+    queue("wa:" + tkey(e), v);
+  }
+  $("wa-status").addEventListener("change", function () {
+    var e = find(), st = $("wa-status").value;
+    if (st !== "draft" && waLocked(waText(e))) { $("wa-status").value = "draft"; setSave("bad", "Lengkapi bagian [ISI: …] dulu."); return; }
+    waEdit({ status: st });
+  });
+  $("wa-label1").addEventListener("input", function () {
+    var v = $("wa-label1").value.replace(/\s+/g, " ").trim();
+    waEdit({ label1: v === WA_LABEL1[find().cta] ? "" : v });
+  });
+  function waSaveB2() {
+    var label = $("wa-label2").value.replace(/\s+/g, " ").trim(), url = $("wa-url2").value.trim();
+    $("wa-url2").setAttribute("aria-invalid", url && !okUrl(url) ? "true" : "false");
+    if (!label || !okUrl(url)) return;
+    var e = find(), caseUrl = (WA[e.code] || {}).case;
+    if (caseUrl && url === caseUrl && label === "Baca studi kasus") waEdit({ btn2: null, btn2off: false });
+    else waEdit({ btn2: { label: label, url: url }, btn2off: false });
+    waB2Draft = false;
+  }
+  $("wa-label2").addEventListener("input", waSaveB2);
+  $("wa-url2").addEventListener("input", waSaveB2);
+  $("wa-b2-add").addEventListener("click", function () {
+    var e = find(), caseUrl = (WA[e.code] || {}).case;
+    if (caseUrl) { waEdit({ btn2off: false, btn2: null }); return; }
+    waB2Draft = true; $("wa-label2").value = ""; $("wa-url2").value = ""; waFill(); $("wa-label2").focus();
+  });
+  $("wa-b2-del").addEventListener("click", function () {
+    var e = find(); waB2Draft = false;
+    waEdit({ btn2: null, btn2off: !!(WA[e.code] || {}).case });
+  });
+  $("wa-image").addEventListener("input", function (ev) {
+    var v = ev.target.value.trim(); ev.target.setAttribute("aria-invalid", v && !okUrl(v) ? "true" : "false");
+    if (!v || okUrl(v)) waEdit({ image: v });
+  });
+  $("wa-img-clear").addEventListener("click", function () { $("wa-image").value = ""; waEdit({ image: "" }); });
+  $("wa-apply").addEventListener("click", function () {
+    var e = find(), img = waSet(e).image || "", sc = $("wa-scope").value;
+    var targets = DATA.filter(function (x) { return sc === "this" ? tkey(x) === tkey(e) : sc === "ind" ? (x.ind === e.ind && x.hw === e.hw) : sc === "all" ? true : x.hw === e.hw; });
+    if (targets.length > 1 && !window.confirm((img ? "Pasang gambar ini" : "Hapus gambar header") + " di " + targets.length + " pesan WhatsApp?")) return;
+    var items = targets.map(function (x) {
+      var k = "wa:" + tkey(x), v = Object.assign({}, waSet(x));
+      if (img) v.image = img; else delete v.image;
+      setLocal(k, v); return { key: k, value: v };
+    });
+    renderList(); waRender();
+    post(items).then(function (ok) { if (ok) setSave("ok", "Gambar diterapkan ke " + targets.length + " pesan"); });
+  });
+  $("wa-copy").addEventListener("click", function () {
+    var btn = $("wa-copy"), done = function (m) { btn.textContent = m; setTimeout(function () { btn.textContent = "Salin teks"; }, 1800); };
+    if (waEditing || waViewing) { done(waEditing ? "Simpan atau batalkan edit dulu" : "Kembali ke versi aktif dulu"); return; }
+    var t = waText(find());
+    if (!t) { done("Teks belum termuat"); return; }
+    var fallback = function () { var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (x) {} ta.remove(); done(ok ? "Teks tersalin" : "Gagal menyalin"); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { done("Teks tersalin"); }, fallback); else fallback();
+  });
+  // edit teks
+  function waStartEdit() {
+    if (!canWrite || waEditing) return;
+    var e = find();
+    waEditing = true; waDirty = false; waViewing = null;
+    $("wa-ta").value = waText(e); $("wa-ta").readOnly = false;
+    $("wa-editor").hidden = false; $("wa-preview").hidden = true;
+    $("wa-editbar").hidden = false; $("wa-ec-cta").textContent = WA_CTA[e.cta]; $("wa-note").value = ""; $("wa-ec-state").textContent = ""; $("wa-save").disabled = true;
+    $("wa-hist").open = false; $("wa-viewing").hidden = true;
+    waFill(); waRenderPreview(); $("wa-ta").focus();
+  }
+  function waStopEdit() {
+    if (!waEditing) return;
+    waEditing = false; waDirty = false;
+    $("wa-editor").hidden = true; $("wa-preview").hidden = false; $("wa-editbar").hidden = true;
+  }
+  $("wa-edit").addEventListener("click", waStartEdit);
+  $("wa-ta").addEventListener("input", function () {
+    waDirty = true; $("wa-save").disabled = $("wa-ta").value.trim().length > 1024 || !$("wa-ta").value.trim();
+    $("wa-ec-state").textContent = "Belum disimpan"; $("wa-ec-state").dataset.kind = ""; waRenderPreview();
+  });
+  $("wa-cancel").addEventListener("click", function () {
+    if (waDirty && !window.confirm("Buang perubahan teks yang belum disimpan?")) return;
+    waStopEdit(); render();
+  });
+  function waSaveVersion(key, text, note) {
+    return fetch("/api/wa-copy", { method: "POST", headers: { "content-type": "application/json", "x-edit-pin": pin }, body: JSON.stringify({ key: key, text: text, note: note }) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) {
+        if (res.ok && j && j.id) { waLatest[key] = j; return j; }
+        if (res.status === 401) setReadOnly();
+        throw new Error(j.error || ("Gagal menyimpan (" + res.status + ")"));
+      }); });
+  }
+  $("wa-save").addEventListener("click", function () {
+    var e = find(), t = $("wa-ta").value.replace(/\r\n?/g, "\n").trim();
+    if (t === waText(e)) { $("wa-ec-state").textContent = "Tidak ada perubahan."; return; }
+    $("wa-save").disabled = true; $("wa-ec-state").textContent = "Menyimpan…";
+    waSaveVersion(tkey(e), t === waSrc(e) ? "" : t, $("wa-note").value.trim()).then(function (row) {
+      waStopEdit(); render(); setSave("ok", "Teks tersimpan sebagai versi #" + row.id);
+    }).catch(function (err) { $("wa-save").disabled = false; $("wa-ec-state").textContent = err.message; $("wa-ec-state").dataset.kind = "bad"; });
+  });
+  // riwayat teks
+  function waLoadHistory() {
+    var e = find(), box = $("wa-hist-list");
+    box.innerHTML = '<p class="hint">Memuat…</p>';
+    getJson("/api/wa-copy?key=" + encodeURIComponent(tkey(e))).then(function (rows) {
+      rows = rows || [];
+      var html = rows.map(function (r, idx) {
+        return '<div class="hist-item"><span class="who"><b>#' + r.id + (idx === 0 ? " · aktif" : "") + (r.created_by ? " · " + esc(r.created_by) : "") + "</b>" + esc(fmtDate(r.created_at)) + " · " + (r.text ? "teks diubah" : "kembali ke teks CSV") + (r.note ? "<br>" + esc(r.note) : "") + "</span>"
+          + '<button class="btn small" type="button" data-wview="' + r.id + '">Lihat</button>'
+          + (idx > 0 && canWrite ? '<button class="btn small" type="button" data-wrestore="' + r.id + '">Pulihkan</button>' : "") + "</div>";
+      }).join("");
+      var active0 = !rows.length || !rows[0].text;
+      var initial = '<div class="hist-item"><span class="who"><b>Versi awal (CSV)' + (active0 ? " · aktif" : "") + "</b>dari email-src/wa.csv</span>"
+        + '<button class="btn small" type="button" data-wview="0">Lihat</button>'
+        + (!active0 && canWrite ? '<button class="btn small" type="button" data-wrestore="0">Pulihkan</button>' : "") + "</div>";
+      box.innerHTML = html + initial; box._rows = rows;
+    }).catch(function (err) { box.innerHTML = '<p class="hint">Riwayat belum bisa dimuat (' + esc(err.message) + ").</p>"; });
+  }
+  $("wa-hist").addEventListener("toggle", function () { if ($("wa-hist").open) waLoadHistory(); });
+  $("wa-hist-list").addEventListener("click", function (ev) {
+    var v = ev.target.closest("[data-wview]"), r = ev.target.closest("[data-wrestore]"), rows = $("wa-hist-list")._rows || [];
+    if (v) {
+      if (!leaveOk()) return;
+      var id = +v.dataset.wview, row = id ? rows.find(function (x) { return x.id === id; }) : { id: 0, text: "" };
+      var activeId = rows[0] ? (rows[0].text ? rows[0].id : 0) : 0;
+      if (id === activeId) { waViewing = null; $("wa-viewing").hidden = true; }
+      else { waViewing = row; $("wa-viewing").hidden = false; $("wa-viewing-text").textContent = "Melihat " + (id ? "versi #" + id : "versi awal (CSV)") + ", bukan versi aktif. Salin dinonaktifkan."; }
+      waRender(); $("wa-hist").open = true; return;
+    }
+    if (r) {
+      var rid = +r.dataset.wrestore, src = rid ? rows.find(function (x) { return x.id === rid; }) : { text: "" };
+      if (!window.confirm("Pulihkan " + (rid ? "versi #" + rid : "teks awal dari CSV") + " sebagai versi aktif? Riwayat tetap tersimpan.")) return;
+      waSaveVersion(tkey(find()), src.text || "", rid ? "Pulihkan versi #" + rid : "Kembalikan ke teks CSV").then(function (row) {
+        waViewing = null; $("wa-viewing").hidden = true; render(); waLoadHistory(); setSave("ok", "Dipulihkan sebagai versi #" + row.id);
+      }).catch(function (err) { setSave("bad", err.message); });
+    }
+  });
+  $("wa-viewing-back").addEventListener("click", function () { waViewing = null; $("wa-viewing").hidden = true; waRender(); });
+  function loadWa() {
+    return getJson("wa-messages.json").then(function (j) { WA = j || {}; waRender(); }).catch(function () { setBanner("bad", "Teks WhatsApp belum bisa dimuat (wa-messages.json)."); });
+  }
+  function loadWaCopy() {
+    return getJson("/api/wa-copy").then(function (rows) {
+      var next = {}; (rows || []).forEach(function (r) { next[r.key] = r; });
+      waLatest = next; waErr = ""; renderList(); waRender();
+    }).catch(function (e) { waErr = e.message; $("wa-edit").disabled = true; $("wa-edit").title = "Riwayat teks belum bisa dimuat: " + e.message; waRender(); });
+  }
+
   // ---------- navigation ----------
   function leaveOk() {
     if (editing && editDirty && !window.confirm("Perubahan copy belum disimpan. Buang perubahan?")) return false;
-    stopEditing(); viewing = null; closeHistory(); return true;
+    if (waEditing && waDirty && !window.confirm("Perubahan teks WhatsApp belum disimpan. Buang perubahan?")) return false;
+    stopEditing(); viewing = null; closeHistory(); $("viewing").hidden = true;
+    waStopEdit(); waViewing = null; $("wa-viewing").hidden = true; $("wa-hist").open = false; waB2Draft = false;
+    return true;
   }
   $("hwtabs").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b || !leaveOk()) return; cur.hw = b.dataset.hw; render(); });
   $("tabs").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b || !leaveOk()) return; cur.ind = b.dataset.ind; render(); });
   $("list").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-s]"); if (!b || !leaveOk()) return; cur.series = b.dataset.s; cur.cta = +b.dataset.c; render(); });
-  window.addEventListener("beforeunload", function (ev) { if (editing && editDirty) { ev.preventDefault(); ev.returnValue = ""; } });
+  $("cta-seg").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-cta]"); if (!b || +b.dataset.cta === cur.cta || !leaveOk()) return; cur.cta = +b.dataset.cta; render(); });
+  $("chtabs").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-ch]"); if (!b || b.dataset.ch === cur.ch || !leaveOk()) return; cur.ch = b.dataset.ch; render(); });
+  $("go-imgs").addEventListener("click", function () { $("imgs").open = true; $("imgs").scrollIntoView({ block: "nearest" }); var u = $("top-url"); if (!u.readOnly) u.focus(); });
+  window.addEventListener("beforeunload", function (ev) { if ((editing && editDirty) || (waEditing && waDirty)) { ev.preventDefault(); ev.returnValue = ""; } });
   function fromHash() {
-    var m = location.hash.match(/^#MQ-([DEF])-(GPS|DSC|FUL|GEN)-(TMB|LOG|BUS|GEN)-cta([12])$/);
-    if (m) cur = { series: m[1], hw: m[2], ind: m[3], cta: +m[4] };
+    var m = location.hash.match(/^#MQ-([DEF])-(GPS|DSC|FUL|GEN)-(TMB|LOG|BUS|GEN)-cta([12])(-wa)?$/);
+    if (m) cur = { series: m[1], hw: m[2], ind: m[3], cta: +m[4], ch: m[5] ? "wa" : "email" };
   }
-  window.addEventListener("hashchange", function () { if (editing && editDirty) { history.replaceState(null, "", "#" + tkey(find())); return; } stopEditing(); viewing = null; closeHistory(); fromHash(); render(); });
+  window.addEventListener("hashchange", function () { if ((editing && editDirty) || (waEditing && waDirty)) { history.replaceState(null, "", "#" + tkey(find()) + (cur.ch === "wa" ? "-wa" : "")); return; } leaveOk(); fromHash(); render(); });
   $("frame").addEventListener("load", fitFrame);
 
   // ---------- load ----------
@@ -719,20 +1055,24 @@
   Array.prototype.forEach.call(document.querySelectorAll(".n-all"), function (x) { x.textContent = DATA.length; });
   fromHash(); render();
   Promise.all(DATA.map(function (e) { return fetch("email-templates/" + e.file).then(function (r) { if (!r.ok) throw new Error(); return r.text(); }).then(function (t) { tpl[e.file] = t; }).catch(function () {}); })).then(renderPreview);
-  loadSettings(); loadIdeas(); loadCopy();
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) { loadSettings(); loadCopy(); } });
+  loadSettings(); loadIdeas(); loadCopy(); loadWa(); loadWaCopy();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { loadSettings(); loadCopy(); if (!waEditing) loadWaCopy(); } });
+  // Link CTA: dialog dari menu Pengaturan
+  $("open-links").addEventListener("click", function () { fillInputs(); $("links-dlg").showModal(); });
+  $("links-dlg").addEventListener("close", function () { if (linkDirty) { linkDirty = false; fillInputs(); } });
+  if (/[?&]links=1/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); $("links-dlg").showModal(); }
 
   // ---------- edit mode (PIN sama dengan matriks) ----------
   function store(k, v) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) {} }
   function recall(k) { try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } }
-  function setReadOnly() { canWrite = false; $("edit-state").textContent = "Mode lihat"; $("edit-open").hidden = false; $("edit-close").hidden = true; $("edit-form").hidden = true; fillInputs(); }
+  function setReadOnly() { canWrite = false; $("edit-state").textContent = "Mode lihat"; $("acc-name").textContent = "Tamu"; $("avatar").textContent = "?"; if (waEditing) { waStopEdit(); render(); } $("edit-open").hidden = false; $("edit-close").hidden = true; $("edit-form").hidden = true; fillInputs(); }
   function enterEdit(p) {
     return fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin: p }) })
       .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }).then(function (j) { return { name: j.name || "" }; }) : null; }).catch(function () { return null; })
       .then(function (who) {
         if (!who) return false;
         var name = who.name; pin = p; myName = name; canWrite = true; store("nurturing-pin", p);
-        $("edit-state").textContent = "Mode edit" + (name ? " · " + name : "");
+        $("edit-state").textContent = "Mode edit aktif"; $("acc-name").textContent = name || "Editor"; $("avatar").textContent = (name || "E").charAt(0).toUpperCase();
         $("edit-form").hidden = true; $("edit-open").hidden = true; $("edit-close").hidden = false;
         fillInputs(); return true;
       });
