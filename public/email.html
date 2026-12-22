@@ -115,8 +115,7 @@
       <span class="state" id="edit-state">Mode lihat</span>
       <button class="btn" id="edit-open" type="button">Mode edit</button>
       <form id="edit-form" class="editbar" hidden>
-        <input id="edit-name" type="text" placeholder="Nama Anda" aria-label="Nama Anda" autocomplete="name">
-        <input id="edit-pin" type="password" placeholder="PIN" aria-label="PIN edit" autocomplete="current-password">
+        <input id="edit-pin" type="password" placeholder="PIN pribadi" aria-label="PIN pribadi" autocomplete="current-password">
         <button class="btn primary" type="submit">Masuk</button>
       </form>
       <button class="btn" id="edit-close" type="button" hidden>Keluar mode edit</button>
@@ -698,15 +697,13 @@
   // ---------- edit mode (PIN sama dengan matriks) ----------
   function store(k, v) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) {} }
   function recall(k) { try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } }
-  try { $("edit-name").value = localStorage.getItem("nurturing-name") || ""; } catch (e) {}
   function setReadOnly() { canWrite = false; $("edit-state").textContent = "Mode lihat"; $("edit-open").hidden = false; $("edit-close").hidden = true; $("edit-form").hidden = true; fillInputs(); }
-  function enterEdit(p, name) {
+  function enterEdit(p) {
     return fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin: p }) })
-      .then(function (r) { return r.ok; }).catch(function () { return false; })
-      .then(function (ok) {
-        if (!ok) return false;
-        pin = p; myName = name; canWrite = true; store("nurturing-pin", p);
-        try { localStorage.setItem("nurturing-name", name); } catch (e) {}
+      .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }).then(function (j) { return { name: j.name || "" }; }) : null; }).catch(function () { return null; })
+      .then(function (who) {
+        if (!who) return false;
+        var name = who.name; pin = p; myName = name; canWrite = true; store("nurturing-pin", p);
         $("edit-state").textContent = "Mode edit" + (name ? " · " + name : "");
         $("edit-form").hidden = true; $("edit-open").hidden = true; $("edit-close").hidden = false;
         fillInputs(); return true;
@@ -715,13 +712,12 @@
   $("edit-open").addEventListener("click", function () { $("edit-form").hidden = false; $("edit-open").hidden = true; $("edit-pin").focus(); });
   $("edit-form").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var name = $("edit-name").value.trim().slice(0, 60);
     $("edit-state").textContent = "Memeriksa PIN…";
-    enterEdit($("edit-pin").value, name).then(function (ok) { if (!ok) { $("edit-state").textContent = "PIN salah"; $("edit-pin").select(); } $("edit-pin").value = ""; });
+    enterEdit($("edit-pin").value).then(function (ok) { if (!ok) { $("edit-state").textContent = "PIN salah"; $("edit-pin").select(); } $("edit-pin").value = ""; });
   });
   $("edit-close").addEventListener("click", function () { pin = ""; store("nurturing-pin", ""); setReadOnly(); });
   var saved = recall("nurturing-pin");
-  if (saved) enterEdit(saved, (function () { try { return localStorage.getItem("nurturing-name") || ""; } catch (e) { return ""; } })());
+  if (saved) enterEdit(saved);
 })();
 </script>
 </body>

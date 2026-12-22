@@ -1,9 +1,9 @@
-import { pinOk, sleep, supa, readBody, SetupError } from "./_lib.js";
+import { pinUser, sleep, supa, readBody, SetupError } from "./_lib.js";
 
 // Riwayat versi copy email (tabel email_copy_versions).
 //   GET                 -> versi terbaru per kode
 //   GET ?code=KODE      -> riwayat kode itu (terbaru dulu, maks 50)
-//   POST {code, edits, note, by}   (butuh PIN) -> simpan sebagai versi baru
+//   POST {code, edits, note}   (butuh PIN) -> simpan sebagai versi baru
 // edits = { body: [...], sign: [...], cta1: [...], cta2: [...] }, tiap item { i, orig, html }.
 const CODE = /^(NL|MQ)-[A-F]-(GPS|DSC|FUL|OBD|MDV|GEN)-(TMB|LOG|BUS|GEN)$/;
 const PARTS = ["body", "sign", "cta1", "cta2"];
@@ -50,7 +50,8 @@ export default async function handler(req, res) {
       return res.status(200).json(Object.values(latest));
     }
     if (req.method === "POST") {
-      if (!pinOk(req.headers["x-edit-pin"])) { await sleep(600); return res.status(401).json({ error: "PIN salah" }); }
+      const user = pinUser(req.headers["x-edit-pin"]);
+      if (!user) { await sleep(600); return res.status(401).json({ error: "PIN salah" }); }
       const body = await readBody(req);
       if (typeof body.code !== "string" || !CODE.test(body.code)) return res.status(400).json({ error: "Kode tidak valid" });
       const edits = cleanEdits(body.edits);
@@ -58,7 +59,7 @@ export default async function handler(req, res) {
       const row = {
         code: body.code, edits,
         note: typeof body.note === "string" ? body.note.replace(/[\r\n]+/g, " ").slice(0, 200) : "",
-        created_by: typeof body.by === "string" ? body.by.slice(0, 60) : ""
+        created_by: user
       };
       const saved = await supa("email_copy_versions?select=id,code,edits,note,created_by,created_at", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(row) });
       return res.status(200).json(Array.isArray(saved) ? saved[0] : saved);

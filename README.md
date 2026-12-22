@@ -16,7 +16,8 @@ Semua orang yang punya link bisa melihat. Mengisi butuh PIN.
 3. Di Vercel > Settings > Environment Variables, isi:
    - `SUPABASE_URL`: Supabase > Project Settings > API > Project URL
    - `SUPABASE_SERVICE_ROLE_KEY`: Supabase > Project Settings > API > `service_role` key, atau di project baru: API Keys > **Secret key** (`sb_secret_...`). Rahasia, jangan dibagikan. Jangan pakai anon / publishable key.
-   - `EDIT_PIN`: PIN untuk tim, minimal 8 karakter
+   - `EDIT_USERS`: akun edit per orang, format `Nama:PIN,Nama:PIN` (contoh `Rubi:xxxxxxxxxx,Annisa:yyyyyyyyyy`). PIN minimal 8 karakter, tanpa koma dan titik dua. Nama yang tercatat di riwayat diambil dari PIN ini, bukan dari isian pengguna.
+   - `EDIT_PIN`: opsional, PIN akun **Admin**. Kosongkan untuk menonaktifkan.
 4. Redeploy.
 
 Kode topik: `{audience}-{seri}-{hardware}-{industri}`, misalnya `NL-A-GPS-TMB`.

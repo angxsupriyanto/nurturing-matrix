@@ -16,12 +16,32 @@ export function parseId(id) {
   return null;
 }
 
-export function pinOk(given) {
-  const want = process.env.EDIT_PIN || "";
-  if (!want || typeof given !== "string") return false;
-  const a = Buffer.from(given), b = Buffer.from(want);
-  return a.length === b.length && timingSafeEqual(a, b);
+// Akun edit. Nama yang tercatat di riwayat diambil dari PIN, bukan dari isian pengguna.
+//   EDIT_USERS = "Rubi:PIN1,Annisa:PIN2"   (satu PIN per orang; PIN tanpa koma dan titik dua)
+//   EDIT_PIN   = PIN lama, tercatat sebagai "Admin"
+function accounts() {
+  const list = [];
+  for (const part of String(process.env.EDIT_USERS || "").split(",")) {
+    const i = part.indexOf(":");
+    if (i < 1) continue;
+    const name = part.slice(0, i).trim().slice(0, 60), pin = part.slice(i + 1).trim();
+    if (name && pin) list.push({ name, pin });
+  }
+  if (process.env.EDIT_PIN) list.push({ name: "Admin", pin: process.env.EDIT_PIN });
+  return list;
 }
+function same(a, b) {
+  const x = Buffer.from(a), y = Buffer.from(b);
+  return x.length === y.length && timingSafeEqual(x, y);
+}
+// Nama akun pemilik PIN, atau null. Semua akun dicek supaya waktunya tidak membocorkan apa pun.
+export function pinUser(given) {
+  if (typeof given !== "string" || !given) return null;
+  let found = null;
+  for (const a of accounts()) if (same(given, a.pin) && !found) found = a.name;
+  return found;
+}
+export function pinOk(given) { return pinUser(given) !== null; }
 
 export class SetupError extends Error {
   constructor(message, detail) { super(message); this.detail = detail; }

@@ -1,4 +1,4 @@
-import { parseId, pinOk, sleep, supa, readBody, SetupError } from "./_lib.js";
+import { parseId, pinUser, sleep, supa, readBody, SetupError } from "./_lib.js";
 
 const MAX = 4000;
 const clean = (v) => (typeof v === "string" ? v.slice(0, MAX) : "");
@@ -11,7 +11,8 @@ export default async function handler(req, res) {
       return res.status(200).json(rows);
     }
     if (req.method === "POST") {
-      if (!pinOk(req.headers["x-edit-pin"])) { await sleep(600); return res.status(401).json({ error: "PIN salah" }); }
+      const user = pinUser(req.headers["x-edit-pin"]);
+      if (!user) { await sleep(600); return res.status(401).json({ error: "PIN salah" }); }
       const body = await readBody(req);
       const meta = parseId(body.id);
       if (!meta) return res.status(400).json({ error: "Kode tidak dikenal" });
@@ -20,7 +21,7 @@ export default async function handler(req, res) {
         await supa(`ideas?id=eq.${encodeURIComponent(body.id)}`, { method: "DELETE" });
         return res.status(200).json({ ok: true, deleted: true });
       }
-      const row = { id: body.id, text, cta, cta2, ...meta, updated_by: clean(body.by).slice(0, 60), updated_at: new Date().toISOString() };
+      const row = { id: body.id, text, cta, cta2, ...meta, updated_by: user, updated_at: new Date().toISOString() };
       await supa("ideas?on_conflict=id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) });
       return res.status(200).json({ ok: true });
     }
