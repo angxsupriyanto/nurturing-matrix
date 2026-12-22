@@ -17,7 +17,7 @@ h1, h2, h3 { margin: 0; color: var(--fg); }
 
 /* ---------- shell ---------- */
 .app { display: flex; min-height: 100vh; }
-.side-nav { flex: 0 0 232px; background: var(--surface); border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.side-nav { flex: 0 0 208px; background: var(--surface); border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px; }
 .brand-mark { width: 28px; height: 28px; border-radius: 6px; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
 .brand b { display: block; font-size: 14px; }
@@ -94,4 +94,18 @@ dialog::backdrop { background: rgba(16,24,40,.35); }
   .account { margin: 0; border: 0; padding: 0; flex: 1 1 260px; }
   .topbar, .subbar { padding: 0 16px; }
   .page { padding: 16px; }
+}
+
+/* Ponsel: sidebar jadi header ringkas (brand + akun di baris 1, menu di baris 2) */
+@media (max-width: 760px) {
+  .side-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; padding: 8px 12px; }
+  .brand { padding: 0; }
+  .brand small { display: none; }
+  .side-nav .nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: nowrap; overflow-x: auto; gap: 2px; margin: 0 -4px; }
+  .nav a, .nav button { white-space: nowrap; font-size: 13px; padding: 0 8px; gap: 6px; }
+  .account { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+  .account .name, .account br { display: none; }
+  .account .avatar { width: 26px; height: 26px; font-size: 12px; }
+  .account form { flex-basis: 100%; }
+  .topbar .hint { display: none; }
 }

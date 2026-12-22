@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="app.css">
 <style>
   /* Direktori: daftar | preview | inspector */
-  .work { flex: 1; display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; min-height: 0; }
+  .work { flex: 1; display: grid; grid-template-columns: 240px minmax(0, 1fr) 300px; min-height: 0; }
+  @media (max-width: 1366px) { .work { grid-template-columns: 220px minmax(0, 1fr) 280px; } .insp { padding: 16px; } }
   .list-col { background: var(--surface); border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; }
   .list-col .lbl { padding: 12px 12px 6px; }
   .list-col .lbl:first-child { padding-top: 2px; }
@@ -22,15 +23,25 @@
   .row .t { display: block; font-weight: 500; }
   .row .c { display: block; font-size: 12px; color: var(--muted); }
   .row .dots { display: inline-flex; gap: 4px; }
-  .legend { margin-top: auto; border-top: 1px solid var(--line); padding: 12px 12px 2px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 12px; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .row .st { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font-size: 12px; color: var(--muted); }
+  .row .st span { display: inline-flex; align-items: center; gap: 5px; }
+  .row .st span[data-s=siap] { color: var(--navy-2); }
+  .row .st span[data-s=aktif] { color: var(--navy); font-weight: 600; }
+  .ro .wo, .main:not(.ro) .rv { display: none !important; }
+  .rv { font-size: 13px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .link-short { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .link-short code { font: inherit; }
+  .topbar .load { margin-left: auto; font-size: 12px; color: var(--muted); }
   .center { min-width: 0; display: flex; flex-direction: column; }
-  .chbar { background: var(--surface); border-bottom: 1px solid var(--line); padding: 0 24px; }
-  .vhead { background: var(--surface); border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .chbar { background: var(--surface); border-bottom: 1px solid var(--line); padding: 0 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .chbar #cta-seg { margin-left: auto; }
+  .mini button { display: inline-flex; align-items: center; padding: 0 10px; }
+  .mini svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .vhead { background: var(--surface); border-bottom: 1px solid var(--line); padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .vhead .ttl { flex: 1 1 240px; min-width: 0; }
   .vhead h1 { font-size: 18px; font-weight: 600; }
   .vhead small { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
-  .toolbar { background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .toolbar { background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .toolbar .sp { margin-left: auto; }
   .toolbar .count { font-size: 12px; color: var(--muted); }
   .toolbar .count[data-kind=bad] { color: var(--bad); }
@@ -86,7 +97,7 @@
   .lock { background: var(--warn-bg); color: var(--warn); border: 1px solid #fedf89; border-radius: 6px; padding: 8px 10px; font-size: 12px; }
   .ch-wa .email-only, .ch-email .wa-only { display: none !important; }
   @media (max-width: 1200px) { .work { grid-template-columns: 260px minmax(0, 1fr); } .insp { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
-  @media (max-width: 760px) { .work { grid-template-columns: minmax(0, 1fr); } .list-col { border-right: 0; border-bottom: 1px solid var(--line); } .vhead, .toolbar, .chbar, .editcopy, .viewing { padding-left: 16px; padding-right: 16px; } .stage-wrap, .wa-stage { padding: 12px; } }
+  @media (max-width: 760px) { #cta-seg .ctx { display: none; } #cta-seg { width: 100%; margin: 0 0 10px; } #cta-seg button { flex: 1; } .work { grid-template-columns: minmax(0, 1fr); } .list-col { border-right: 0; border-bottom: 1px solid var(--line); } .vhead, .toolbar, .chbar, .editcopy, .viewing { padding-left: 16px; padding-right: 16px; } .stage-wrap, .wa-stage { padding: 12px; } }
 </style>
 </head>
 <body>
@@ -111,32 +122,31 @@
     </div>
   </aside>
 
-  <div class="main ch-email" id="main">
+  <div class="main ch-email ro" id="main">
     <header class="topbar">
-      <div class="crumbs">Direktori konten<span class="sep">/</span><span id="crumb-hw"></span><span class="sep">/</span><b id="crumb-ind"></b></div>
+      <h1 style="font-size:15px;font-weight:600">Direktori konten</h1>
+      <span class="load" id="load-state" aria-live="polite">Memuat…</span>
     </header>
     <div class="subbar">
       <div class="utabs" id="hwtabs" role="group" aria-label="Hardware"></div>
       <div class="segc" id="tabs" role="group" aria-label="Industri" style="margin-left:auto"></div>
     </div>
-    <div id="banner" class="banner" data-kind="info" style="margin:12px 24px 0">Memuat pengaturan…</div>
+    <div id="banner" class="banner" data-kind="bad" style="margin:12px 24px 0" hidden></div>
 
     <div class="work">
       <nav class="list-col" aria-label="Daftar topik">
         <div id="list"></div>
-        <div class="legend"><span><i class="dot"></i>Draft</span><span><i class="dot" data-s="siap"></i>Siap</span><span><i class="dot" data-s="aktif"></i>Aktif</span><span>Titik kiri CTA 1, kanan CTA 2</span></div>
       </nav>
 
       <section class="center" aria-label="Preview">
-        <div class="chbar"><div class="utabs" id="chtabs" role="group" aria-label="Channel"><button type="button" data-ch="email" aria-pressed="true">Email</button><button type="button" data-ch="wa" aria-pressed="false">WhatsApp</button></div></div>
+        <div class="chbar"><div class="utabs" id="chtabs" role="group" aria-label="Channel"><button type="button" data-ch="email" aria-pressed="true">Email</button><button type="button" data-ch="wa" aria-pressed="false">WhatsApp</button></div><div class="segc" id="cta-seg" role="group" aria-label="Varian CTA"></div></div>
         <div class="vhead">
           <div class="ttl"><h1 id="ttl"></h1><small id="fn"></small></div>
-          <div class="segc" id="cta-seg" role="group" aria-label="Varian CTA"></div>
-          <div class="segc mini email-only" role="group" aria-label="Lebar preview"><button type="button" data-mode="desktop" aria-pressed="true">Desktop</button><button type="button" data-mode="mobile" aria-pressed="false">Mobile</button></div>
         </div>
         <div class="toolbar email-only">
           <button class="btn" id="edit-copy" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit copy</button>
           <button class="btn" id="go-imgs" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Gambar</button>
+          <div class="segc mini" role="group" aria-label="Lebar preview"><button type="button" data-mode="desktop" aria-pressed="true" aria-label="Preview desktop" title="Preview desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button><button type="button" data-mode="mobile" aria-pressed="false" aria-label="Preview mobile" title="Preview mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></button></div>
           <span class="save-state" id="save-state" aria-live="polite"></span>
           <span class="sp"></span>
           <button class="btn" id="dl" type="button">Unduh HTML</button>
@@ -203,7 +213,8 @@
         </div>
         <details class="sec email-only" id="imgs">
           <summary class="lbl">Gambar selebar teks</summary>
-          <div class="slots">
+          <p class="rv" id="img-sum"></p>
+          <div class="slots wo">
             <fieldset><legend>Di bawah logo</legend>
               <label for="top-url">URL gambar</label><input id="top-url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
               <label for="top-alt">Teks alternatif</label><input id="top-alt" type="text" placeholder="Contoh: Dashboard McEasy">
@@ -215,9 +226,9 @@
               <div><button class="btn small" type="button" data-clear="bottom">Hapus gambar</button></div>
             </fieldset>
           </div>
-          <p class="hint">PNG atau JPG selebar 1040 px, di hosting publik (media library mceasy.com atau Zoho). WebP tidak tampil di Outlook desktop.</p>
-          <label class="field-l" for="scope">Terapkan gambar template ini ke</label>
-          <div class="apply"><select id="scope"></select><button class="btn" id="apply" type="button">Terapkan</button></div>
+          <p class="hint wo">PNG atau JPG selebar 1040 px, di hosting publik (media library mceasy.com atau Zoho). WebP tidak tampil di Outlook desktop.</p>
+          <label class="field-l wo" for="scope">Terapkan gambar template ini ke</label>
+          <div class="apply wo"><select id="scope"></select><button class="btn" id="apply" type="button">Terapkan</button></div>
         </details>
         <details class="sec email-only" id="hist">
           <summary class="lbl">Riwayat copy</summary>
@@ -233,31 +244,34 @@
         </div>
         <div class="sec wa-only">
           <span class="lbl">Tombol 1 · wajib</span>
-          <label class="field-l" for="wa-label1">Label tombol (maks. 25)</label>
-          <input id="wa-label1" type="text" maxlength="25" autocomplete="off">
+          <p class="rv" id="wa-l1-sum"></p>
+          <label class="field-l wo" for="wa-label1">Label tombol (maks. 25)</label>
+          <input class="wo" id="wa-label1" type="text" maxlength="25" autocomplete="off">
           <span class="field-l">Link</span>
-          <div class="kv" id="wa-url1" style="overflow-wrap:anywhere;font-size:12px"></div>
-          <p class="hint">Link dari Pengaturan › Link CTA, dengan UTM WhatsApp.</p>
+          <div class="link-short"><code id="wa-url1"></code><button class="btn small" id="wa-url1-copy" type="button">Salin link</button></div>
+          <p class="hint">Dari menu Link CTA, ditambah UTM WhatsApp.</p>
         </div>
         <div class="sec wa-only">
           <span class="lbl">Tombol 2 · opsional</span>
-          <div id="wa-b2-off"><button class="btn small" id="wa-b2-add" type="button">+ Tambah tombol kedua</button></div>
-          <div id="wa-b2-on" class="sec">
+          <p class="rv" id="wa-b2-sum"></p>
+          <div class="wo" id="wa-b2-off"><button class="btn small" id="wa-b2-add" type="button">+ Tambah tombol kedua</button></div>
+          <div id="wa-b2-on" class="sec wo">
             <label class="field-l" for="wa-label2">Label tombol (maks. 25)</label>
             <input id="wa-label2" type="text" maxlength="25" autocomplete="off">
             <label class="field-l" for="wa-url2">Link (UTM WhatsApp ditambahkan otomatis)</label>
             <input id="wa-url2" type="url" inputmode="url" placeholder="https://www.mceasy.com/..." autocomplete="off">
             <div><button class="btn small" id="wa-b2-del" type="button">Hapus tombol kedua</button></div>
           </div>
-          <p class="hint" id="wa-b2-hint"></p>
+          <p class="hint wo" id="wa-b2-hint"></p>
         </div>
         <div class="sec wa-only">
           <span class="lbl">Gambar header</span>
-          <label class="field-l" for="wa-image">URL gambar (JPG/PNG, maks. 5 MB, rasio 1,91:1)</label>
-          <input id="wa-image" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
-          <div><button class="btn small" id="wa-img-clear" type="button">Hapus gambar</button></div>
-          <label class="field-l" for="wa-scope">Terapkan gambar ini ke</label>
-          <div class="apply"><select id="wa-scope"></select><button class="btn" id="wa-apply" type="button">Terapkan</button></div>
+          <p class="rv" id="wa-img-sum"></p>
+          <label class="field-l wo" for="wa-image">URL gambar (JPG/PNG, maks. 5 MB, rasio 1,91:1)</label>
+          <input class="wo" id="wa-image" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
+          <div class="wo"><button class="btn small" id="wa-img-clear" type="button">Hapus gambar</button></div>
+          <label class="field-l wo" for="wa-scope">Terapkan gambar ini ke</label>
+          <div class="apply wo"><select id="wa-scope"></select><button class="btn" id="wa-apply" type="button">Terapkan</button></div>
           <p class="hint">Ada atau tidaknya gambar ditetapkan saat template diajukan ke Meta. Menambah atau menghapus gambar setelah disetujui berarti mengajukan ulang.</p>
         </div>
         <div class="sec wa-only">
@@ -321,7 +335,7 @@
   function statusOf(e) { return metaOf(e).status || "draft"; }
   var linkDirty = false;
 
-  function setBanner(kind, text) { var b = $("banner"); if (!text) { b.hidden = true; return; } b.hidden = false; b.dataset.kind = kind; b.textContent = text; }
+  function setBanner(kind, text) { var b = $("banner"); $("load-state").textContent = ""; if (!text) { b.hidden = true; return; } b.hidden = false; b.dataset.kind = kind; b.textContent = text; }
   function setSave(kind, text) { ["save-state", "wa-save-state"].forEach(function (id) { var s = $(id); s.dataset.kind = kind || ""; s.textContent = text || ""; }); }
 
   function slotHtml(c) {
@@ -431,7 +445,7 @@
     $("hwtabs").innerHTML = HWL.map(function (h) { var n = DATA.filter(function (x) { return x.hw === h[0]; }).length; return '<button type="button" data-hw="' + h[0] + '" aria-pressed="' + (h[0] === cur.hw) + '">' + esc(h[1]) + ' <span class="n">' + n + "</span></button>"; }).join("");
     $("tabs").innerHTML = IND.map(function (i) { return '<button type="button" data-ind="' + i[0] + '" aria-pressed="' + (i[0] === cur.ind) + '">' + i[1] + "</button>"; }).join("");
     Array.prototype.forEach.call($("chtabs").querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.dataset.ch === cur.ch ? "true" : "false"); });
-    $("main").className = "main ch-" + cur.ch;
+    $("main").className = "main ch-" + cur.ch + (canWrite ? "" : " ro");
   }
   function chStatus(x) { return cur.ch === "wa" ? waStatusOf(x) : statusOf(x); }
   function renderList() {
@@ -448,9 +462,9 @@
         if ([1, 2].some(function (c) { return ((settings["wa:" + e.code + "-cta" + c] || {}).value || {}).image; })) tags.push("dengan gambar");
         if (WA[e.code] && waLocked(WA[e.code].cta1) && !(waLatest[e.code + "-cta1"] || {}).text) tags.push("perlu dilengkapi");
       }
-      var dots = [1, 2].map(function (c) { var x = DATA.find(function (y) { return y.code === e.code && y.cta === c; }); var st = chStatus(x); return '<i class="dot" data-s="' + st + '" title="CTA ' + c + ": " + lab[st] + '"></i>'; }).join("");
+      var dots = [1, 2].map(function (c) { var x = DATA.find(function (y) { return y.code === e.code && y.cta === c; }); var st = chStatus(x); return '<span data-s="' + st + '"><i class="dot" data-s="' + st + '"></i>CTA ' + c + " " + (st === "aktif" ? "Aktif" : lab[st]) + "</span>"; }).join("");
       return '<div class="lbl">Seri ' + s + " · Minggu " + (idx + 1) + "</div>"
-        + '<button type="button" class="row" data-s="' + s + '" data-c="' + cur.cta + '" aria-current="' + (s === cur.series) + '"><span class="tx"><span class="t">' + esc(e.topic) + '</span><span class="c">' + esc(e.code) + (tags.length ? " · " + esc(tags.join(" · ")) : "") + '</span></span><span class="dots">' + dots + "</span></button>";
+        + '<button type="button" class="row" data-s="' + s + '" data-c="' + cur.cta + '" aria-current="' + (s === cur.series) + '"><span class="tx"><span class="t">' + esc(e.topic) + '</span><span class="c">' + esc(e.code) + (tags.length ? " · " + esc(tags.join(" · ")) : "") + '</span><span class="st">' + dots + "</span></span></button>";
     }).join("");
   }
   var frameTimer;
@@ -481,6 +495,7 @@
       if (document.activeElement !== $(s + "-alt")) $(s + "-alt").value = c.alt || "";
       $(s + "-url").readOnly = $(s + "-alt").readOnly = !canWrite;
     });
+    $("img-sum").textContent = "Di bawah logo: " + (im.top && im.top.url ? im.top.url.split("/").pop() : "tidak ada") + " · Di atas CTA: " + (im.bottom && im.bottom.url ? im.bottom.url.split("/").pop() : "tidak ada");
     $("scope").disabled = $("apply").disabled = $("l-reset").disabled = !canWrite;
     $("edit-copy").hidden = !canWrite || editing || !!viewing;
     document.querySelectorAll("[data-clear]").forEach(function (b) { b.disabled = !canWrite; });
@@ -491,8 +506,7 @@
     var e = find(), indLabel = IND.find(function (i) { return i[0] === e.ind; })[1];
     $("ttl").textContent = e.topic;
     $("fn").textContent = e.code + " · " + (cur.ch === "wa" ? "Pesan WhatsApp · " + WA_CTA[e.cta] : e.file);
-    $("crumb-hw").textContent = hwLabel(e.hw); $("crumb-ind").textContent = indLabel;
-    $("cta-seg").innerHTML = [1, 2].map(function (c) { return '<button type="button" data-cta="' + c + '" aria-pressed="' + (c === cur.cta) + '">' + (cur.ch === "wa" ? WA_CTA[c] : CTA_NAME[c]) + "</button>"; }).join("");
+    $("cta-seg").innerHTML = [1, 2].map(function (c) { return '<button type="button" data-cta="' + c + '" aria-pressed="' + (c === cur.cta) + '">' + (cur.ch === "wa" ? "CTA " + c + '<span class="ctx"> · ' + (c === 1 ? "Belum" : "Sudah") + " kontak sales</span>" : "CTA " + c + '<span class="ctx"> · ' + (c === 1 ? "Asesmen" : "Penawaran") + "</span>") + "</button>"; }).join("");
     $("pv").textContent = e.preview;
     var idea = ideas[e.code];
     $("idea").textContent = idea && idea.text ? idea.text : "–";
@@ -837,7 +851,11 @@
     var bs = waButtons(e);
     if (document.activeElement !== $("wa-label1")) $("wa-label1").value = bs[0].label;
     $("wa-label1").readOnly = !canWrite;
-    $("wa-url1").textContent = bs[0].url;
+    $("wa-url1").textContent = bs[0].url.replace(/^https?:\/\/(www\.)?/, "").split("?")[0] + " + UTM";
+    $("wa-url1").title = bs[0].url;
+    $("wa-l1-sum").textContent = "Label: " + bs[0].label;
+    $("wa-b2-sum").textContent = bs[1] ? bs[1].label + " → " + bs[1].url.replace(/^https?:\/\/(www\.)?/, "").split("?")[0] : "Tidak ada";
+    $("wa-img-sum").textContent = s.image ? s.image.split("/").pop() : "Belum ada gambar";
     var has2 = bs.length > 1, caseUrl = (WA[e.code] || {}).case;
     $("wa-b2-off").hidden = has2 || waB2Draft; $("wa-b2-on").hidden = !has2 && !waB2Draft;
     if (has2 && document.activeElement !== $("wa-label2")) $("wa-label2").value = s.btn2 ? s.btn2.label : bs[1].label;
@@ -910,6 +928,11 @@
     });
     renderList(); waRender();
     post(items).then(function (ok) { if (ok) setSave("ok", "Gambar diterapkan ke " + targets.length + " pesan"); });
+  });
+  $("wa-url1-copy").addEventListener("click", function () {
+    var t = waButtons(find())[0].url, btn = $("wa-url1-copy");
+    var done = function (m) { btn.textContent = m; setTimeout(function () { btn.textContent = "Salin link"; }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { done("Tersalin"); }, function () { done("Gagal"); }); else done("Gagal");
   });
   $("wa-copy").addEventListener("click", function () {
     var btn = $("wa-copy"), done = function (m) { btn.textContent = m; setTimeout(function () { btn.textContent = "Salin teks"; }, 1800); };
@@ -1065,13 +1088,13 @@
   // ---------- edit mode (PIN sama dengan matriks) ----------
   function store(k, v) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) {} }
   function recall(k) { try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } }
-  function setReadOnly() { canWrite = false; $("edit-state").textContent = "Mode lihat"; $("acc-name").textContent = "Tamu"; $("avatar").textContent = "?"; if (waEditing) { waStopEdit(); render(); } $("edit-open").hidden = false; $("edit-close").hidden = true; $("edit-form").hidden = true; fillInputs(); }
+  function setReadOnly() { canWrite = false; $("main").classList.add("ro"); $("edit-state").textContent = "Mode lihat"; $("acc-name").textContent = "Tamu"; $("avatar").textContent = "?"; if (waEditing) { waStopEdit(); render(); } $("edit-open").hidden = false; $("edit-close").hidden = true; $("edit-form").hidden = true; fillInputs(); }
   function enterEdit(p) {
     return fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin: p }) })
       .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }).then(function (j) { return { name: j.name || "" }; }) : null; }).catch(function () { return null; })
       .then(function (who) {
         if (!who) return false;
-        var name = who.name; pin = p; myName = name; canWrite = true; store("nurturing-pin", p);
+        var name = who.name; pin = p; myName = name; canWrite = true; $("main").classList.remove("ro"); store("nurturing-pin", p);
         $("edit-state").textContent = "Mode edit aktif"; $("acc-name").textContent = name || "Editor"; $("avatar").textContent = (name || "E").charAt(0).toUpperCase();
         $("edit-form").hidden = true; $("edit-open").hidden = true; $("edit-close").hidden = false;
         fillInputs(); return true;

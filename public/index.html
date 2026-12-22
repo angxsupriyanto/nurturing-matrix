@@ -35,7 +35,7 @@
   /* Single light look on purpose, matching the original matrix in every viewer theme. */
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
-  .page { max-width: 1240px; width: 100%; }
+  .page { width: 100%; }
   .page > section { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
   .page > section.matrix { background: transparent; border: 0; padding: 0; }
   h1, h2 { font-family: var(--font-head); color: var(--fg); margin: 0; text-wrap: balance; }
@@ -51,8 +51,8 @@
   .corner { padding: 14px 16px; font-weight: 700; font-size: 15px; display: flex; align-items: center; }
   .stage { padding: 12px 16px; font-weight: 600; font-size: 14px; text-align: center; border-radius: 8px; }
   .stage small { display: block; font-weight: 500; font-size: 12px; opacity: .85; }
-  .stage.s1 { background: var(--blue-1); color: var(--navy); }
-  .stage.s2 { background: var(--navy); color: var(--navy-fg); }
+  .stage.s1 { background: #f2f4f7; color: var(--fg); }
+  .stage.s2 { background: var(--blue-1); color: var(--navy); }
   .rowhead { padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 14.5px; }
   .rowhead svg { flex: none; width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .rowhead small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
@@ -72,8 +72,10 @@
   .bar i { display: block; height: 100%; background: var(--navy); width: 0; transition: width .3s; }
   .cell .hint { font-size: 12px; color: var(--muted); }
 
-  .meta-head { border-radius: 10px; background: var(--navy); color: var(--navy-fg); padding: 10px 14px; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; }
-  .meta-cell { border-radius: 10px; background: var(--cell); padding: 10px 14px; text-align: center; font-weight: 600; font-size: 13px; }
+  .meta-head { border-radius: 10px; background: #f2f4f7; color: var(--fg); padding: 10px 14px; font-weight: 600; font-size: 13.5px; display: flex; align-items: center; }
+  .meta-cell { border-radius: 10px; background: #fff; border: 1px solid var(--line); padding: 10px 14px; text-align: center; font-weight: 600; font-size: 13px; }
+  td.empty { white-space: nowrap; }
+  .topbar .load { font-size: 12px; color: var(--muted); }
   .meta-cell small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
 
   /* ---------- editor ---------- */
@@ -180,9 +182,9 @@
     </div>
   </aside>
   <div class="main">
-    <header class="topbar"><h1 style="font-size:15px;font-weight:600">Matriks konten</h1><p class="hint" style="margin-left:auto">Pilih sel hardware × audiens, lalu isi ide topik dan CTA per seri dan industri.</p></header>
+    <header class="topbar"><h1 style="font-size:15px;font-weight:600">Matriks konten</h1><span class="load" id="load-state" aria-live="polite">Memuat…</span><p class="hint" style="margin-left:auto">Pilih sel hardware × audiens, lalu isi ide topik dan CTA per seri dan industri.</p></header>
 <div class="page">
-  <div id="banner" class="banner" data-kind="info">Memuat isian…</div>
+  <div id="banner" class="banner" data-kind="bad" hidden></div>
 
   <section aria-label="Matrix hardware dan audience">
     <div class="matrix" id="matrix">
@@ -296,7 +298,9 @@
 
   // ---------- state ----------
   var ideas = {};          // id -> {text, by, at}
-  var selected = { hw: "GPS", aud: "NL" };
+  var selected = { hw: "GPS", aud: "MQ" };
+  try { var lastCell = JSON.parse(localStorage.getItem("nurturing-cell") || "null"); if (lastCell && /^(NL|MQ)$/.test(lastCell.aud) && /^(GPS|DSC|FUL|OBD|MDV|GEN)$/.test(lastCell.hw)) selected = { hw: lastCell.hw, aud: lastCell.aud }; } catch (e) {}
+  function rememberCell() { try { localStorage.setItem("nurturing-cell", JSON.stringify(selected)); } catch (e) {} }
   var pin = "", myName = "";
   var canWrite = false;    // read-only until a PIN is accepted
   var connected = false;
@@ -305,7 +309,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   function setBanner(kind, text) {
-    var b = $("banner");
+    var b = $("banner"); $("load-state").textContent = "";
     if (!text) { b.hidden = true; return; }
     b.hidden = false; b.dataset.kind = kind; b.textContent = text;
   }
@@ -346,7 +350,7 @@
         var bar = el("div", "bar"); var fill = el("i"); bar.appendChild(fill);
         b.appendChild(top); b.appendChild(bar);
         b.addEventListener("click", function () {
-          selected = { hw: h.code, aud: a.code };
+          selected = { hw: h.code, aud: a.code }; rememberCell();
           renderMatrix(); renderEditor();
           $("editor").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
         });
@@ -381,13 +385,13 @@
     AUD.forEach(function (x) {
       var b = el("button", null, x.label); b.type = "button";
       b.setAttribute("aria-pressed", x.code === a.code ? "true" : "false");
-      b.addEventListener("click", function () { selected.aud = x.code; renderMatrix(); renderEditor(); });
+      b.addEventListener("click", function () { selected.aud = x.code; rememberCell(); renderMatrix(); renderEditor(); });
       tabs.appendChild(b);
     });
     HW.forEach(function (x) {
       var b = el("button", null, x.label); b.type = "button";
       b.setAttribute("aria-pressed", x.code === h.code ? "true" : "false");
-      b.addEventListener("click", function () { selected.hw = x.code; renderMatrix(); renderEditor(); });
+      b.addEventListener("click", function () { selected.hw = x.code; rememberCell(); renderMatrix(); renderEditor(); });
       tabs.appendChild(b);
     });
 
@@ -405,9 +409,9 @@
       var dta = el("textarea"); dta.id = lid; dta.rows = 3;
       dta.placeholder = "Topik " + s + ": tulis ide umum";
       head.appendChild(dta);
-      var dcta = ctaInput("cta-" + sk, "CTA 1", "CTA 1 umum seri " + s, "CTA 1 umum seri " + s);
+      var dcta = ctaInput("cta-" + sk, "CTA 1", "CTA 1 umum seri " + s, "CTA 1 umum");
       head.appendChild(dcta.row);
-      var dcta2 = ctaInput("cta2-" + sk, "CTA 2", "CTA 2 umum seri " + s, "CTA 2 umum seri " + s);
+      var dcta2 = ctaInput("cta2-" + sk, "CTA 2", "CTA 2 umum seri " + s, "CTA 2 umum");
       head.appendChild(dcta2.row);
       var dwho = el("div", "who"); head.appendChild(dwho);
       g.appendChild(head);
@@ -570,6 +574,7 @@
   }
   function buildFilters() {
     AUD.forEach(function (a) { var o = el("option", null, a.label + " (" + a.code + ")"); o.value = a.code; $("f-aud").appendChild(o); });
+    $("f-aud").value = "MQ";
     HW.forEach(function (h) { var o = el("option", null, h.label + " (" + h.code + ")"); o.value = h.code; $("f-hw").appendChild(o); });
     IND.forEach(function (i) { var o = el("option", null, i.label + " (" + i.code + ")"); o.value = i.code; $("f-ind").appendChild(o); });
     ["f-aud", "f-hw", "f-ind", "f-state"].forEach(function (id) { $(id).addEventListener("change", renderList); });
@@ -609,7 +614,7 @@
       tr.appendChild(td);
       [["cta", "ctaSrc", "CTA 1"], ["cta2", "cta2Src", "CTA 2"]].forEach(function (f) {
         var src = r[f[1]], tc = el("td", src === "empty" ? "empty" : null);
-        if (src === "empty") tc.textContent = "Belum ada " + f[2];
+        if (src === "empty") tc.textContent = "Belum ada";
         else { tc.appendChild(el("span", "cta", r[f[0]])); if (src === "default") { tc.appendChild(document.createElement("br")); tc.appendChild(el("span", "src", f[2] + " umum seri " + r.s)); } }
         tr.appendChild(tc);
       });
