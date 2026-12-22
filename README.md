@@ -20,3 +20,29 @@ Semua orang yang punya link bisa melihat. Mengisi butuh PIN.
 4. Redeploy.
 
 Kode topik: `{audience}-{seri}-{hardware}-{industri}`, misalnya `NL-A-GPS-TMB`.
+
+## Direktori email (`/email.html`)
+
+Template email siap kirim untuk kode topik yang sudah ditulis (saat ini **MQ × GPS**, 12 kode × 2 varian CTA = 24 template). Dibuka dari tombol **Direktori email** di atas matriks, atau dari tombol **Email** di tiap slot.
+
+- Seri D = minggu 1 (kenali kebutuhan), E = minggu 2 (cara kerja), F = minggu 3 (studi kasus).
+- **CTA 1** ke form asesmen, **CTA 2** ke form penawaran harga. UTM otomatis: `utm_campaign=nurturing_mq_gps`, `utm_content={kode}-cta1|cta2|studi-kasus`.
+- **Salin HTML** menyalin HTML final untuk ditempel di Zoho Campaigns (editor HTML).
+- **Link CTA** dan **gambar selebar teks** (di bawah logo / di atas CTA) disimpan di Supabase, sama untuk seluruh tim. Mengubahnya butuh PIN yang sama dengan matriks.
+
+### Setup sekali
+
+1. Supabase → SQL Editor → jalankan `supabase/email_settings.sql`.
+2. Opsional: `supabase/mq_gps_topics.sql` menyamakan ide topik 12 kode MQ-*-GPS-* dengan isi email. File ini **menimpa** isian yang ada.
+
+Tidak ada environment variable baru.
+
+### Mengubah isi email
+
+Sumber copy ada di `email-src/generate.py` (MJML). Setelah mengubahnya:
+
+```
+cd email-src && ./build.sh
+```
+
+Hasilnya `public/email-templates/*.html`. Commit file hasil build itu juga; Vercel tidak menjalankan build ini.

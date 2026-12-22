@@ -102,6 +102,9 @@
   .slot .ind-label { display: none; font-size: 11px; color: var(--muted); }
   .copy { margin-left: auto; font: inherit; font-size: 11px; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
   .copy:hover { color: var(--fg); }
+  .email-link { font-size: 11px; font-weight: 600; color: var(--navy); text-decoration: none; background: var(--blue-1); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+  .email-link:hover { text-decoration: underline; }
+  .email-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .copy:focus-visible { outline: 2px solid var(--focus); }
   textarea { font: inherit; font-size: 13px; color: var(--fg); background: var(--input); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; resize: vertical; min-height: 64px; width: 100%; }
   textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
@@ -158,6 +161,8 @@
   }
   @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
   body { margin: 0; }
+  [hidden] { display: none !important; }
+  a.btn { text-decoration: none; display: inline-flex; align-items: center; }
   .editbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .editbar input { font: inherit; font-size: 13px; color: var(--fg); background: var(--input); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-width: 0; }
   .editbar .state { font-size: 12px; color: var(--muted); }
@@ -173,6 +178,7 @@
     <p class="sub">Pilih sel hardware × audience, lalu isi ide topik dan CTA per seri dan industri. Kode topik dibuat otomatis. Slot yang kosong memakai ide dan CTA umum seri.</p>
    </div>
    <div class="editbar" id="editbar">
+     <a class="btn" href="email.html">Direktori email</a>
      <span class="state" id="edit-state">Mode lihat</span>
      <button class="btn" id="edit-open" type="button">Mode edit</button>
      <form id="edit-form" class="editbar" hidden>
@@ -204,7 +210,7 @@
       <div class="save-state" id="save-state" aria-live="polite"></div>
     </div>
     <div class="tabs" id="aud-tabs" role="group" aria-label="Audience"></div>
-    <div class="legend"><span class="own">Ide spesifik terisi</span><span>Kosong: memakai ide dan CTA umum seri</span></div>
+    <div class="legend"><span class="own">Ide spesifik terisi</span><span>Kosong: memakai ide dan CTA umum seri</span><b class="cta-note" id="email-note" hidden>Tombol Email membuka template di direktori email.</b></div>
     <div class="ideas" id="ideas"></div>
   </section>
 
@@ -274,6 +280,9 @@
     { code: "GEN", label: "General" }
   ];
   function codeOf(a, s, h, i) { return a + "-" + s + "-" + h + "-" + i; }
+  // Kode yang sudah punya template email di email.html (lihat email-src/).
+  var EMAIL_HW = { MQ: ["GPS"] };
+  function hasEmail(a, h) { return (EMAIL_HW[a] || []).indexOf(h) >= 0; }
   function seriesKey(a, s) { return a + "-" + s; }
   function find(list, code) { for (var k = 0; k < list.length; k++) if (list[k].code === code) return list[k]; return null; }
 
@@ -402,6 +411,11 @@
         var top = el("div", "slot-top");
         top.appendChild(el("span", "code", id));
         top.appendChild(el("span", "ind-label", i.label));
+        if (hasEmail(a.code, h.code)) {
+          var ln = el("a", "email-link", "Email"); ln.href = "email.html#" + id + "-cta1";
+          ln.setAttribute("aria-label", "Lihat template email " + id);
+          top.appendChild(ln);
+        }
         var cp = el("button", "copy", "Salin"); cp.type = "button"; cp.setAttribute("aria-label", "Salin kode " + id);
         cp.addEventListener("click", function () { copyText(id, cp); });
         top.appendChild(cp);
@@ -417,6 +431,7 @@
         bindArea(id, ta, c.input, c2.input, slot, who, "slot", { aud: a.code, series: s, hw: h.code, ind: i.code });
       });
     });
+    $("email-note").hidden = !hasEmail(a.code, h.code);
     refreshAreas();
   }
   function ctaInput(id, tag, aria, placeholder) {
