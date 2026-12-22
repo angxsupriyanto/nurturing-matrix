@@ -95,3 +95,17 @@ dialog::backdrop { background: rgba(16,24,40,.35); }
   .topbar, .subbar { padding: 0 16px; }
   .page { padding: 16px; }
 }
+
+/* Ponsel: sidebar jadi header ringkas (brand + akun di baris 1, menu di baris 2) */
+@media (max-width: 760px) {
+  .side-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; padding: 8px 12px; }
+  .brand { padding: 0; }
+  .brand small { display: none; }
+  .side-nav .nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: nowrap; overflow-x: auto; gap: 2px; margin: 0 -4px; }
+  .nav a, .nav button { white-space: nowrap; font-size: 13px; padding: 0 8px; gap: 6px; }
+  .account { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+  .account .name, .account br { display: none; }
+  .account .avatar { width: 26px; height: 26px; font-size: 12px; }
+  .account form { flex-basis: 100%; }
+  .topbar .hint { display: none; }
+}
