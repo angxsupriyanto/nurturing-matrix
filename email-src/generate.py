@@ -3,6 +3,8 @@
 Menulis file .mjml ke email-src/mjml/ lalu build.sh meng-compile-nya ke
 public/email-templates/{KODE}-cta{1,2}.html. Kode mengikuti matriks:
 {audience}-{seri}-{hardware}-{industri}, misalnya MQ-D-GPS-LOG.
+Penanda %%IMG_TOP%%, %%IMG_BOTTOM%%, %%CTA_END%%, %%SIGN_END%% dipakai email.html untuk
+menyisipkan gambar dan menentukan bagian yang bisa diedit (body, CTA, tanda tangan); footer tidak bisa diedit.
 Seri D = minggu 1 (kenali kebutuhan), E = minggu 2 (cara kerja), F = minggu 3 (studi kasus).
 """
 import json, os, re
@@ -98,7 +100,7 @@ def email(title, preview, body, cta_text, label, href):
 <mj-text padding="0 24px 14px 24px" color="#202124">{cta_text}</mj-text>
 <mj-button href="{href}" background-color="{RED}" color="#FFFFFF" font-size="15px" font-weight="500" border-radius="24px" inner-padding="12px 28px" align="left" padding="0 24px 16px 24px">{label}</mj-button>
 </mj-column></mj-section>
-<mj-section padding="24px 0 0 0"><mj-column>{SIGN}</mj-column></mj-section>
+<mj-section padding="24px 0 0 0"><mj-column><mj-text padding="0" line-height="1">%%CTA_END%%</mj-text>{SIGN}<mj-text padding="0" line-height="1">%%SIGN_END%%</mj-text></mj-column></mj-section>
 </mj-wrapper>""" + END
 
 INSTALL_H1 = stats([("2-3 jam", "Waktu pemasangan per unit"), ("H+1", "Jadwal pemasangan tersedia untuk Jabodetabek dan Surabaya")])

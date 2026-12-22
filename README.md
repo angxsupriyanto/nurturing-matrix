@@ -33,9 +33,17 @@ Template email siap kirim untuk kode topik yang sudah ditulis (saat ini **MQ × 
 - Preview bisa diganti **Desktop / Mobile** (375 px).
 - **Link CTA** dan **gambar selebar teks** (di bawah logo / di atas CTA) disimpan di Supabase, sama untuk seluruh tim. Mengubahnya butuh PIN yang sama dengan matriks.
 
+### Edit copy
+
+Di Mode edit, tombol **Edit copy** membuat teks di preview bisa diklik dan diubah langsung.
+- Body dan tanda tangan dipakai bersama oleh CTA 1 dan CTA 2. Blok CTA (teks dan label tombol) disimpan per varian.
+- Logo, gambar, link tombol, dan footer tidak bisa diedit. Teks yang ditempel masuk sebagai teks biasa.
+- Setiap **Simpan versi** menambah baris di `email_copy_versions`. **Riwayat copy** bisa menampilkan versi lama dan memulihkannya (sebagai versi baru, riwayat tidak dihapus).
+- Edit di web disimpan sebagai perubahan di atas template dari `email-src/`. Kalau template di-build ulang dan teks asli sebuah blok berubah, edit untuk blok itu tidak bisa dicocokkan. Halaman menampilkan peringatan dan edit tersebut tetap tersimpan di riwayat.
+
 ### Setup sekali
 
-1. Supabase → SQL Editor → jalankan `supabase/email_settings.sql`.
+1. Supabase → SQL Editor → jalankan `supabase/email_settings.sql` dan `supabase/email_copy.sql`.
 2. Opsional: `supabase/mq_gps_topics.sql` menyamakan ide topik 12 kode MQ-*-GPS-* dengan isi email. File ini **menimpa** isian yang ada.
 
 Tidak ada environment variable baru.

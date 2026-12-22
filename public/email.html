@@ -53,7 +53,7 @@
   .panel { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; }
   .panel label { font-size: 12px; font-weight: 600; color: var(--muted); }
   .hint { font-size: 12px; color: var(--muted); margin: 0; }
-  .view { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .view { border: 1px solid var(--line); border-radius: 14px; overflow: clip; }
   .vhead { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .vhead small { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
@@ -86,6 +86,19 @@
   .st[data-s=siap] { background: #fff4d6; color: #8a5a00; }
   .st[data-s=aktif] { background: #e3f3ea; color: var(--ok); }
   .sts { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); align-items: center; }
+  .editcopy { position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 6px rgba(27,42,68,.08); padding: 12px 16px; border-bottom: 1px solid var(--line); background: #fffbe6; display: grid; gap: 8px; }
+  .editcopy p { margin: 0; font-size: 13px; }
+  .ec-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ec-row input { flex: 1 1 260px; width: auto; }
+  .ec-state { font-size: 12px; color: var(--muted); }
+  .ec-state[data-kind=bad] { color: var(--bad); }
+  .viewing { padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--cell); font-size: 13px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .hist-list { padding: 0 16px 12px; display: grid; gap: 6px; }
+  .hist-item { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .hist-item .who { flex: 1 1 240px; color: var(--muted); }
+  .hist-item .who b { color: var(--fg); }
+  .hist-item .btn { padding: 4px 10px; min-height: 30px; font-size: 12px; }
+  .warn-text { color: var(--warn); font-weight: 600; }
   .link-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .link-state { font-size: 12px; color: var(--warn); }
 </style>
@@ -136,7 +149,7 @@
     <section class="view" aria-label="Preview email">
       <div class="vhead">
         <div><b id="ttl"></b><small id="fn"></small></div>
-        <div class="actions"><button class="btn" id="dl" type="button">Unduh HTML</button><button class="btn red" id="copy" type="button">Salin HTML</button></div>
+        <div class="actions"><button class="btn" id="edit-copy" type="button" hidden>Edit copy</button><button class="btn" id="dl" type="button">Unduh HTML</button><button class="btn red" id="copy" type="button">Salin HTML</button></div>
       </div>
       <div class="subj">
         <label for="subject"><span>Subject email</span><span class="count" id="subject-count"></span></label>
@@ -147,8 +160,22 @@
         <div><label class="inline" for="status">Status <select id="status"><option value="draft">Draft</option><option value="siap">Siap</option><option value="aktif">Aktif di Zoho</option></select></label> <span class="save-state" id="save-state" aria-live="polite"></span></div>
         <div class="mini" role="group" aria-label="Ukuran preview"><button type="button" data-mode="desktop" aria-pressed="true">Desktop</button><button type="button" data-mode="mobile" aria-pressed="false">Mobile</button></div>
       </div>
-      <div class="meta"><span>Preview text: <b id="pv"></b></span><span>Ide di matriks: <b id="idea">–</b></span></div>
-      <details open>
+      <div class="meta"><span>Preview text: <b id="pv"></b></span><span>Ide di matriks: <b id="idea">–</b></span><span>Copy: <b id="copy-info">Versi awal</b></span></div>
+      <div class="editcopy" id="editcopy" hidden>
+        <p><b>Mode edit copy.</b> Klik teks di preview untuk mengubahnya. Body dan tanda tangan berlaku untuk CTA 1 dan CTA 2; blok CTA hanya untuk <span id="ec-cta"></span>. Logo, gambar, link tombol, dan footer tidak ikut diedit. Enter = baris baru, Ctrl+B = tebal.</p>
+        <div class="ec-row">
+          <input id="ec-note" type="text" maxlength="200" placeholder="Catatan perubahan (opsional), misalnya: perbaiki kalimat pembuka" aria-label="Catatan perubahan">
+          <button class="btn primary" id="ec-save" type="button" disabled>Simpan versi</button>
+          <button class="btn" id="ec-cancel" type="button">Batal</button>
+        </div>
+        <span class="ec-state" id="ec-state" aria-live="polite"></span>
+      </div>
+      <div class="viewing" id="viewing" hidden><span id="viewing-text"></span> <button class="btn" id="viewing-back" type="button">Kembali ke versi aktif</button></div>
+      <details id="hist">
+        <summary>Riwayat copy</summary>
+        <div id="hist-list" class="hist-list"><p class="hint">Memuat…</p></div>
+      </details>
+      <details open id="imgs">
         <summary>Gambar selebar teks (520 px)</summary>
         <div class="slots">
           <fieldset><legend>Di bawah logo</legend>
@@ -204,17 +231,102 @@
     if (!c || !c.url) return "";
     return '<img src="' + esc(c.url) + '" alt="' + esc(c.alt || "") + '" width="520" style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:8px;"><div style="height:24px;line-height:24px;font-size:0;">&nbsp;</div>';
   }
-  function build(e) {
+  function build(e, opt) {
     var h = tpl[e.file]; if (!h) return null;
     var L = links();
     ["asesmen", "penawaran"].forEach(function (k) {
       var u = L[k];
       if (u && okUrl(u) && u !== DEF[k]) h = h.split('href="' + DEF[k] + "?").join('href="' + esc(u) + (u.indexOf("?") >= 0 ? "&amp;" : "?"));
     });
+    h = withCopy(e, h, opt || {});
     var subj = metaOf(e).subject;
     if (subj) h = h.replace(/<title>[^<]*<\/title>/, "<title>" + esc(subj) + "</title>");
     var im = imgOf(e);
-    return h.replace("%%IMG_TOP%%", slotHtml(im.top)).replace("%%IMG_BOTTOM%%", slotHtml(im.bottom));
+    return h.replace("%%IMG_TOP%%", slotHtml(im.top)).replace("%%IMG_BOTTOM%%", slotHtml(im.bottom)).replace("%%CTA_END%%", "").replace("%%SIGN_END%%", "");
+  }
+
+  // ---------- copy email: deteksi blok teks, terapkan edit, editor ----------
+  // Bagian (ditandai di template oleh generate.py):
+  //   body = %%IMG_TOP%% .. %%IMG_BOTTOM%%   (dipakai CTA 1 & CTA 2)
+  //   cta  = %%IMG_BOTTOM%% .. %%CTA_END%%   (per varian: disimpan sebagai cta1 / cta2)
+  //   sign = %%CTA_END%% .. %%SIGN_END%%     (dipakai CTA 1 & CTA 2)
+  // Footer dan logo tidak bisa diedit.
+  var INLINE_TAGS = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, BR: 1, A: 1, SPAN: 1, FONT: 1, SUP: 1, SUB: 1, SMALL: 1 };
+  var INLINE_SEL = "*:not(b):not(strong):not(i):not(em):not(u):not(br):not(a):not(span):not(font):not(sup):not(sub):not(small)";
+  var MARK = { "%%IMG_TOP%%": "body", "%%IMG_BOTTOM%%": "cta", "%%CTA_END%%": "sign", "%%SIGN_END%%": null };
+  var copyLatest = {}, copyErr = "", lastUnmatched = 0;
+  var editing = false, editDirty = false, editBase = null, viewing = null;
+  function norm(t) { return String(t || "").replace(/\s+/g, " ").trim(); }
+  function ownText(el) { var t = ""; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.nodeValue; return t.trim(); }
+  function annotate(doc) {
+    var out = { body: [], cta: [], sign: [] }, part = null, last = null;
+    var all = doc.body ? doc.body.getElementsByTagName("*") : [];
+    for (var k = 0; k < all.length; k++) {
+      var el = all[k], own = ownText(el);
+      if (own && Object.prototype.hasOwnProperty.call(MARK, own)) { part = MARK[own]; continue; }
+      if (!part || !own || (last && last.contains(el))) continue;
+      if (el.querySelector(INLINE_SEL)) continue;
+      el.setAttribute("data-ek", part + ":" + out[part].length);
+      out[part].push(el); last = el;
+    }
+    return out;
+  }
+  function editsFor(e, row) {
+    var ed = (row && row.edits) || {};
+    return { body: ed.body || [], sign: ed.sign || [], cta: ed["cta" + e.cta] || [] };
+  }
+  function applyEdits(blocks, ed) {
+    var miss = 0;
+    ["body", "sign", "cta"].forEach(function (p) {
+      var used = [];
+      ed[p].forEach(function (it) {
+        var list = blocks[p], el = list[it.i];
+        if (!el || used.indexOf(el) >= 0 || norm(el.getAttribute("data-orig") || el.textContent) !== it.orig) {
+          el = null;
+          for (var j = 0; j < list.length; j++) if (used.indexOf(list[j]) < 0 && norm(list[j].getAttribute("data-orig") || list[j].textContent) === it.orig) { el = list[j]; break; }
+        }
+        if (!el) { miss++; return; }
+        used.push(el); el.innerHTML = it.html;
+      });
+    });
+    return miss;
+  }
+  function sanitize(el) {
+    var c = el.cloneNode(true);
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 8) { n.remove(); return; }
+        if (n.nodeType !== 1) return;
+        walk(n);
+        if (!INLINE_TAGS[n.tagName]) {
+          var frag = n.ownerDocument.createDocumentFragment();
+          if (/^(DIV|P|LI)$/.test(n.tagName) && n.previousSibling) frag.appendChild(n.ownerDocument.createElement("br"));
+          while (n.firstChild) frag.appendChild(n.firstChild);
+          n.replaceWith(frag); return;
+        }
+        Array.prototype.slice.call(n.attributes).forEach(function (a) {
+          var nm = a.name.toLowerCase(), keep = nm === "style" || (n.tagName === "A" && (nm === "target" || nm === "href")) || (n.tagName === "FONT" && nm === "color");
+          if (nm === "href" && !/^(https?:|mailto:|\$\[)/i.test(a.value.trim())) keep = false;
+          if (/^(expression|url)\(/i.test(a.value) || /javascript:/i.test(a.value)) keep = false;
+          if (!keep) n.removeAttribute(a.name);
+        });
+      });
+    })(c);
+    return c.innerHTML.replace(/\s+/g, " ").trim();
+  }
+  function hasCopyEdits(code) { var r = copyLatest[code]; return !!(r && r.edits && Object.keys(r.edits).length); }
+  function countEdits(ed) { var n = 0; Object.keys(ed || {}).forEach(function (k) { n += (ed[k] || []).length; }); return n; }
+  function fmtDate(s) { var d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) + " " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }); }
+  // Template + edit copy. opt.row: versi yang dipakai (default versi terbaru). opt.annotate: biarkan data-ek untuk editor.
+  function withCopy(e, h, opt) {
+    var row = opt.row !== undefined ? opt.row : copyLatest[e.code];
+    var ed = editsFor(e, row);
+    if (!opt.annotate && !ed.body.length && !ed.sign.length && !ed.cta.length) { lastUnmatched = 0; return h; }
+    var doc = new DOMParser().parseFromString(h, "text/html");
+    var blocks = annotate(doc);
+    lastUnmatched = applyEdits(blocks, ed);
+    if (!opt.annotate) Array.prototype.forEach.call(doc.querySelectorAll("[data-ek]"), function (el) { el.removeAttribute("data-ek"); });
+    return "<!doctype html>\n" + doc.documentElement.outerHTML;
   }
 
   // ---------- render ----------
@@ -225,7 +337,7 @@
     $("list").innerHTML = ["D", "E", "F"].map(function (s, idx) {
       var e = DATA.find(function (x) { return x.ind === cur.ind && x.series === s; });
       var imgs = [1, 2].filter(function (c) { var v = (settings["img:" + e.code + "-cta" + c] || {}).value || {}; return v.top || v.bottom; }).length;
-      return '<div class="card"><div class="label"><span class="chip">' + esc(e.code) + "</span>Seri " + s + " · W+" + (idx + 1) + (imgs ? '<span class="tag">' + imgs + " dengan gambar</span>" : "") + "</div>"
+      return '<div class="card"><div class="label"><span class="chip">' + esc(e.code) + "</span>Seri " + s + " · W+" + (idx + 1) + (imgs ? '<span class="tag">' + imgs + " dengan gambar</span>" : "") + (hasCopyEdits(e.code) ? '<span class="tag">copy diedit</span>' : "") + "</div>"
         + "<h3>" + esc(e.topic) + "</h3><p>" + esc(e.preview) + "</p>"
         + '<div class="sts">' + [1, 2].map(function (c) { var x = DATA.find(function (y) { return y.code === e.code && y.cta === c; }); var st = statusOf(x); return "CTA " + c + ' <span class="st" data-s="' + st + '">' + STATUS[st] + "</span>"; }).join(" ") + "</div>"
         + '<div class="seg">' + [1, 2].map(function (c) { return '<button type="button" data-s="' + s + '" data-c="' + c + '" aria-pressed="' + (s === cur.series && c === cur.cta) + '">CTA ' + c + (c === 1 ? " · asesmen" : " · penawaran") + "</button>"; }).join("") + "</div></div>";
@@ -233,7 +345,9 @@
   }
   var frameTimer;
   function renderPreview() {
-    var h = build(find()); if (h == null) return;
+    if (editing) return;
+    var e = find(), h = build(e, viewing ? { row: viewing } : {}); if (h == null) return;
+    renderCopyInfo(e);
     clearTimeout(frameTimer); frameTimer = setTimeout(function () { $("frame").srcdoc = h; }, 120);
   }
   function fillInputs() {
@@ -253,6 +367,7 @@
       $(s + "-url").readOnly = $(s + "-alt").readOnly = !canWrite;
     });
     $("scope").disabled = $("apply").disabled = $("l-reset").disabled = !canWrite;
+    $("edit-copy").hidden = !canWrite || editing || !!viewing;
     document.querySelectorAll("[data-clear]").forEach(function (b) { b.disabled = !canWrite; });
   }
   function render() {
@@ -390,7 +505,8 @@
 
   // ---------- copy ----------
   $("copy").addEventListener("click", function () {
-    var btn = $("copy"), h = build(find());
+    var btn = $("copy"), h = viewing || editing ? null : build(find());
+    if (viewing || editing) { btn.textContent = editing ? "Simpan atau batalkan edit dulu" : "Kembali ke versi aktif dulu"; setTimeout(function () { btn.textContent = "Salin HTML"; }, 2000); return; }
     var done = function (t) { var old = "Salin HTML"; btn.textContent = t; setTimeout(function () { btn.textContent = old; }, 1600); };
     if (!h) { done("Template belum termuat"); return; }
     var fallback = function () { var ta = document.createElement("textarea"); ta.value = h; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); done(ok ? "HTML tersalin" : "Gagal menyalin"); };
@@ -398,7 +514,9 @@
   });
 
   $("dl").addEventListener("click", function () {
-    var e = find(), h = build(e), btn = $("dl");
+    var e = find(), btn = $("dl");
+    if (viewing || editing) { btn.textContent = editing ? "Simpan atau batalkan edit dulu" : "Kembali ke versi aktif dulu"; setTimeout(function () { btn.textContent = "Unduh HTML"; }, 2000); return; }
+    var h = build(e);
     if (!h) { btn.textContent = "Template belum termuat"; setTimeout(function () { btn.textContent = "Unduh HTML"; }, 1600); return; }
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([h], { type: "text/html;charset=utf-8" }));
@@ -407,14 +525,147 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   });
 
+  // ---------- editor copy ----------
+  function renderCopyInfo(e) {
+    var r = viewing || copyLatest[e.code], info = $("copy-info");
+    if (copyErr) { info.textContent = "riwayat belum bisa dimuat"; info.title = copyErr; }
+    else if (r && r.id && countEdits(r.edits)) { info.textContent = "versi #" + r.id + ", diedit" + (r.created_by ? " oleh " + r.created_by : "") + ", " + fmtDate(r.created_at); info.title = r.note || ""; }
+    else { info.textContent = viewing ? "versi awal" : "Versi awal"; info.title = ""; }
+    if (lastUnmatched) { var w = document.createElement("span"); w.className = "warn-text"; w.textContent = " · " + lastUnmatched + " perubahan tidak cocok dengan template terbaru (tidak tampil)"; info.appendChild(w); }
+  }
+  function startEditing() {
+    if (!canWrite || editing) return;
+    var e = find();
+    var baseDoc = new DOMParser().parseFromString(build(e, { row: null, annotate: true }), "text/html");
+    editBase = { html: {}, text: {} };
+    Array.prototype.forEach.call(baseDoc.querySelectorAll("[data-ek]"), function (el) { var k = el.getAttribute("data-ek"); editBase.html[k] = sanitize(el); editBase.text[k] = norm(el.textContent); });
+    editing = true; editDirty = false; viewing = null;
+    $("editcopy").hidden = false; $("ec-cta").textContent = "CTA " + e.cta; $("ec-note").value = ""; $("ec-state").textContent = ""; $("ec-save").disabled = true;
+    $("edit-copy").hidden = true; closeHistory(); $("imgs").open = false;
+    var fr = $("frame");
+    fr.addEventListener("load", function once() { fr.removeEventListener("load", once); armFrame(); fitFrame(); });
+    fr.srcdoc = build(e, { annotate: true });
+  }
+  function armFrame() {
+    var d = $("frame").contentDocument; if (!d) return;
+    var st = d.createElement("style");
+    st.textContent = "[data-ek]{outline:1px dashed #9fc2ec;outline-offset:2px;cursor:text;border-radius:2px}[data-ek]:hover{outline-color:#2f6fd6}[data-ek]:focus{outline:2px solid #2f6fd6;background:#fffbe6}";
+    d.head.appendChild(st);
+    Array.prototype.forEach.call(d.querySelectorAll("[data-ek]"), function (el) { el.setAttribute("contenteditable", "true"); el.setAttribute("spellcheck", "true"); });
+    d.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("a")) ev.preventDefault(); });
+    d.addEventListener("keydown", function (ev) {
+      var blk = ev.target.closest && ev.target.closest("[data-ek]"); if (!blk) return;
+      if (ev.key === "Enter") { ev.preventDefault(); if (blk.tagName !== "A") d.execCommand("insertLineBreak"); }
+    });
+    d.addEventListener("paste", function (ev) { ev.preventDefault(); var t = (ev.clipboardData || window.clipboardData).getData("text/plain"); d.execCommand("insertText", false, t.replace(/\s*\n\s*/g, " ")); });
+    d.addEventListener("drop", function (ev) { ev.preventDefault(); });
+    d.addEventListener("input", function () { editDirty = true; $("ec-save").disabled = false; $("ec-state").textContent = "Belum disimpan"; $("ec-state").dataset.kind = ""; fitFrame(); });
+  }
+  function stopEditing() {
+    if (!editing) return;
+    editing = false; editDirty = false; editBase = null;
+    $("editcopy").hidden = true; $("edit-copy").hidden = !canWrite;
+  }
+  function collectEdits(e) {
+    var d = $("frame").contentDocument, cur = { body: [], sign: [], cta: [] };
+    Array.prototype.forEach.call(d.querySelectorAll("[data-ek]"), function (el) {
+      var k = el.getAttribute("data-ek"), p = k.split(":")[0], i = +k.split(":")[1], html = sanitize(el);
+      if (html !== editBase.html[k]) cur[p].push({ i: i, orig: editBase.text[k], html: html });
+    });
+    var prev = (copyLatest[e.code] && copyLatest[e.code].edits) || {}, out = {};
+    var keepMissing = function (p, list, prevList) {
+      (prevList || []).forEach(function (it) { if (!Object.prototype.hasOwnProperty.call(editBase.text, p + ":" + it.i) || editBase.text[p + ":" + it.i] !== it.orig) { if (!list.some(function (x) { return x.orig === it.orig; }) && !Object.keys(editBase.text).some(function (k) { return k.indexOf(p + ":") === 0 && editBase.text[k] === it.orig; })) list.push(it); } });
+      return list;
+    };
+    var body = keepMissing("body", cur.body, prev.body), sign = keepMissing("sign", cur.sign, prev.sign), cta = keepMissing("cta", cur.cta, prev["cta" + e.cta]);
+    if (body.length) out.body = body;
+    if (sign.length) out.sign = sign;
+    if (cta.length) out["cta" + e.cta] = cta;
+    var other = "cta" + (e.cta === 1 ? 2 : 1);
+    if (prev[other] && prev[other].length) out[other] = prev[other];
+    return out;
+  }
+  function saveVersion(code, edits, note) {
+    if (!canWrite) return Promise.resolve(null);
+    return fetch("/api/email-copy", { method: "POST", headers: { "content-type": "application/json", "x-edit-pin": pin }, body: JSON.stringify({ code: code, edits: edits, note: note, by: myName }) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) {
+        if (res.ok && j && j.id) { copyLatest[code] = j; return j; }
+        if (res.status === 401) setReadOnly();
+        throw new Error(j.error || ("Gagal menyimpan (" + res.status + ")"));
+      }); });
+  }
+  $("edit-copy").addEventListener("click", startEditing);
+  $("ec-cancel").addEventListener("click", function () {
+    if (editDirty && !window.confirm("Buang perubahan copy yang belum disimpan?")) return;
+    stopEditing(); render();
+  });
+  $("ec-save").addEventListener("click", function () {
+    var e = find(), edits = collectEdits(e), prev = (copyLatest[e.code] && copyLatest[e.code].edits) || {};
+    if (JSON.stringify(edits) === JSON.stringify(prev)) { $("ec-state").textContent = "Tidak ada perubahan."; return; }
+    $("ec-save").disabled = true; $("ec-state").textContent = "Menyimpan…";
+    saveVersion(e.code, edits, $("ec-note").value.trim()).then(function (row) {
+      stopEditing(); render();
+      setSave("ok", "Copy tersimpan sebagai versi #" + row.id);
+    }).catch(function (err) { $("ec-save").disabled = false; $("ec-state").textContent = err.message; $("ec-state").dataset.kind = "bad"; });
+  });
+
+  // ---------- riwayat ----------
+  function closeHistory() { $("hist").open = false; }
+  function loadHistory() {
+    var e = find(), box = $("hist-list");
+    box.innerHTML = '<p class="hint">Memuat…</p>';
+    getJson("/api/email-copy?code=" + encodeURIComponent(e.code)).then(function (rows) {
+      var html = (rows || []).map(function (r, idx) {
+        var n = countEdits(r.edits);
+        return '<div class="hist-item"><span class="who"><b>#' + r.id + (idx === 0 ? " · aktif" : "") + "</b> · " + esc(fmtDate(r.created_at)) + (r.created_by ? " · " + esc(r.created_by) : "") + " · " + (n ? n + " blok diubah" : "versi awal") + (r.note ? "<br>" + esc(r.note) : "") + "</span>"
+          + '<button class="btn" type="button" data-view="' + r.id + '">Lihat</button>'
+          + (idx > 0 && canWrite ? '<button class="btn" type="button" data-restore="' + r.id + '">Pulihkan</button>' : "") + "</div>";
+      }).join("");
+      var initial = '<div class="hist-item"><span class="who"><b>Versi awal</b> · template asli dari email-src' + (!rows.length ? " · aktif" : "") + "</span>"
+        + '<button class="btn" type="button" data-view="0">Lihat</button>'
+        + (rows.length && canWrite && countEdits((rows[0] || {}).edits) ? '<button class="btn" type="button" data-restore="0">Pulihkan</button>' : "") + "</div>";
+      box.innerHTML = html + initial;
+      box._rows = rows || [];
+      if (!canWrite && rows.length) box.insertAdjacentHTML("beforeend", '<p class="hint">Masuk mode edit untuk memulihkan versi lama.</p>');
+    }).catch(function (err) { box.innerHTML = '<p class="hint">Riwayat belum bisa dimuat (' + esc(err.message) + ").</p>"; });
+  }
+  $("hist").addEventListener("toggle", function () { if ($("hist").open) loadHistory(); });
+  $("hist-list").addEventListener("click", function (ev) {
+    var v = ev.target.closest("[data-view]"), r = ev.target.closest("[data-restore]"), rows = $("hist-list")._rows || [];
+    if (v) {
+      if (!leaveOk()) return;
+      var id = +v.dataset.view, row = id ? rows.find(function (x) { return x.id === id; }) : { id: 0, edits: {} };
+      var active = rows[0] ? rows[0].id : 0;
+      if (id === active) { viewing = null; $("viewing").hidden = true; }
+      else { viewing = row; $("viewing").hidden = false; $("viewing-text").textContent = "Melihat " + (id ? "versi #" + id : "versi awal") + " (bukan versi aktif). Salin dan Unduh dinonaktifkan."; }
+      $("edit-copy").hidden = !canWrite || !!viewing;
+      renderPreview(); $("hist").open = true;
+      return;
+    }
+    if (r) {
+      var rid = +r.dataset.restore, src = rid ? rows.find(function (x) { return x.id === rid; }) : { edits: {} };
+      if (!window.confirm("Pulihkan " + (rid ? "versi #" + rid : "versi awal") + " sebagai versi aktif? Riwayat tetap tersimpan.")) return;
+      var e = find();
+      saveVersion(e.code, src.edits || {}, rid ? "Pulihkan versi #" + rid : "Kembalikan ke versi awal").then(function (row) {
+        viewing = null; $("viewing").hidden = true; render(); loadHistory(); setSave("ok", "Dipulihkan sebagai versi #" + row.id);
+      }).catch(function (err) { setSave("bad", err.message); });
+    }
+  });
+  $("viewing-back").addEventListener("click", function () { viewing = null; $("viewing").hidden = true; fillInputs(); renderPreview(); });
+
   // ---------- navigation ----------
-  $("tabs").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; cur.ind = b.dataset.ind; render(); });
-  $("list").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-s]"); if (!b) return; cur.series = b.dataset.s; cur.cta = +b.dataset.c; render(); });
+  function leaveOk() {
+    if (editing && editDirty && !window.confirm("Perubahan copy belum disimpan. Buang perubahan?")) return false;
+    stopEditing(); viewing = null; closeHistory(); return true;
+  }
+  $("tabs").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b || !leaveOk()) return; cur.ind = b.dataset.ind; render(); });
+  $("list").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-s]"); if (!b || !leaveOk()) return; cur.series = b.dataset.s; cur.cta = +b.dataset.c; render(); });
+  window.addEventListener("beforeunload", function (ev) { if (editing && editDirty) { ev.preventDefault(); ev.returnValue = ""; } });
   function fromHash() {
     var m = location.hash.match(/^#MQ-([DEF])-GPS-(TMB|LOG|BUS|GEN)-cta([12])$/);
     if (m) cur = { series: m[1], ind: m[2], cta: +m[3] };
   }
-  window.addEventListener("hashchange", function () { fromHash(); render(); });
+  window.addEventListener("hashchange", function () { if (editing && editDirty) { history.replaceState(null, "", "#" + tkey(find())); return; } stopEditing(); viewing = null; closeHistory(); fromHash(); render(); });
   $("frame").addEventListener("load", fitFrame);
 
   // ---------- load ----------
@@ -429,14 +680,20 @@
       setBanner("bad", "Pengaturan bersama belum bisa dimuat (" + e.message + "). Preview memakai link awal tanpa gambar.");
     });
   }
+  function loadCopy() {
+    return getJson("/api/email-copy").then(function (rows) {
+      var next = {}; (rows || []).forEach(function (r) { next[r.code] = r; });
+      copyLatest = next; copyErr = ""; renderList(); renderPreview();
+    }).catch(function (e) { copyErr = e.message; $("edit-copy").disabled = true; $("edit-copy").title = "Riwayat copy belum bisa dimuat: " + e.message; renderCopyInfo(find()); });
+  }
   function loadIdeas() {
     return getJson("/api/ideas").then(function (rows) { ideas = {}; (rows || []).forEach(function (r) { ideas[r.id] = r; }); var e = find(); $("idea").textContent = ideas[e.code] && ideas[e.code].text ? ideas[e.code].text : "–"; }).catch(function () {});
   }
   if (location.protocol === "file:") setBanner("bad", "Halaman ini perlu dibuka lewat situs (Vercel), bukan dari file di komputer.");
   fromHash(); render();
   Promise.all(DATA.map(function (e) { return fetch("email-templates/" + e.file).then(function (r) { if (!r.ok) throw new Error(); return r.text(); }).then(function (t) { tpl[e.file] = t; }).catch(function () {}); })).then(renderPreview);
-  loadSettings(); loadIdeas();
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) loadSettings(); });
+  loadSettings(); loadIdeas(); loadCopy();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { loadSettings(); loadCopy(); } });
 
   // ---------- edit mode (PIN sama dengan matriks) ----------
   function store(k, v) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) {} }
