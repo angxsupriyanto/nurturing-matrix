@@ -21,3 +21,5 @@ assert n == 1, "baris var DATA tidak ditemukan di email.html"
 open(p, "w").write(s2)
 print("email.html: DATA diperbarui,", len(m), "template")
 PY
+# Pesan WhatsApp (wa.csv -> public/wa-messages.json). Butuh template email seri F untuk link studi kasus.
+python3 wa_build.py

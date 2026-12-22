@@ -4,7 +4,8 @@ import { pinUser, sleep, supa, readBody, SetupError } from "./_lib.js";
 //   "links"                      -> { asesmen, penawaran }   URL dasar tombol CTA 1 dan CTA 2
 //   "img:MQ-D-GPS-LOG-cta1"      -> { top: {url, alt}, bottom: {url, alt} }   gambar per template
 //   "meta:MQ-D-GPS-LOG-cta1"     -> { subject, status }   status: draft | siap | aktif
-const KEY = /^(links|(img|meta):(NL|MQ)-[A-F]-(GPS|DSC|FUL|OBD|MDV|GEN)-(TMB|LOG|BUS|GEN)-cta[12])$/;
+//   "wa:MQ-D-GPS-LOG-cta1"       -> { status, image, label1, btn2off, btn2: {label, url} }   pesan WhatsApp
+const KEY = /^(links|(img|meta|wa):(NL|MQ)-[A-F]-(GPS|DSC|FUL|OBD|MDV|GEN)-(TMB|LOG|BUS|GEN)-cta[12])$/;
 const MAX_ITEMS = 100;
 const isUrl = (v) => typeof v === "string" && v.length <= 1000 && /^https?:\/\/([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?([\/?#][^\s"'<>]*)?$/i.test(v);
 const STATUS = ["draft", "siap", "aktif"];
@@ -18,6 +19,20 @@ function cleanValue(key, v) {
     const subject = (v.subject || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, 200);
     if (subject) out.subject = subject;
     if (v.status && v.status !== "draft") out.status = v.status;
+    return out;
+  }
+  if (key.startsWith("wa:")) {
+    if (v.status != null && !STATUS.includes(v.status)) return null;
+    if (v.status && v.status !== "draft") out.status = v.status;
+    if (v.image != null && v.image !== "") { if (!isUrl(v.image)) return null; out.image = v.image; }
+    const label = (x) => typeof x === "string" ? x.replace(/[\r\n\t]+/g, " ").trim().slice(0, 25) : "";
+    if (v.label1 != null && typeof v.label1 !== "string") return null;
+    if (label(v.label1)) out.label1 = label(v.label1);
+    if (v.btn2off === true) out.btn2off = true;
+    else if (v.btn2 != null) {
+      if (typeof v.btn2 !== "object" || Array.isArray(v.btn2) || !isUrl(v.btn2.url) || !label(v.btn2.label)) return null;
+      out.btn2 = { label: label(v.btn2.label), url: v.btn2.url };
+    }
     return out;
   }
   if (key === "links") {
