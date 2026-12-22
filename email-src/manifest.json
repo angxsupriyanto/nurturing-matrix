@@ -8,7 +8,8 @@
   "series": "D",
   "hw": "GPS",
   "topic": "Admin melacak kiriman lewat telepon",
-  "preview": "Satu telepon ke sopir terasa ringan, tetapi jika dikalikan dengan semua truk dalam sehari..."
+  "preview": "Satu telepon ke sopir terasa ringan, tetapi jika dikalikan dengan semua truk dalam sehari...",
+  "subjects": []
  },
  {
   "code": "MQ-D-GPS-LOG",
@@ -19,7 +20,8 @@
   "series": "D",
   "hw": "GPS",
   "topic": "Admin melacak kiriman lewat telepon",
-  "preview": "Satu telepon ke sopir terasa ringan, tetapi jika dikalikan dengan semua truk dalam sehari..."
+  "preview": "Satu telepon ke sopir terasa ringan, tetapi jika dikalikan dengan semua truk dalam sehari...",
+  "subjects": []
  },
  {
   "code": "MQ-E-GPS-LOG",
@@ -30,7 +32,8 @@
   "series": "E",
   "hw": "GPS",
   "topic": "Cara kerja GPS tracker di truk",
-  "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di truk Bapak/Ibu."
+  "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di truk Bapak/Ibu.",
+  "subjects": []
  },
  {
   "code": "MQ-E-GPS-LOG",
@@ -41,7 +44,8 @@
   "series": "E",
   "hw": "GPS",
   "topic": "Cara kerja GPS tracker di truk",
-  "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di truk Bapak/Ibu."
+  "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di truk Bapak/Ibu.",
+  "subjects": []
  },
  {
   "code": "MQ-F-GPS-LOG",
@@ -52,7 +56,8 @@
   "series": "F",
   "hw": "GPS",
   "topic": "Studi kasus Chandra Ekajaya Logistik",
-  "preview": "Contoh penerapan GPS tracker McEasy di Chandra Ekajaya Logistik."
+  "preview": "Contoh penerapan GPS tracker McEasy di Chandra Ekajaya Logistik.",
+  "subjects": []
  },
  {
   "code": "MQ-F-GPS-LOG",
@@ -63,7 +68,8 @@
   "series": "F",
   "hw": "GPS",
   "topic": "Studi kasus Chandra Ekajaya Logistik",
-  "preview": "Contoh penerapan GPS tracker McEasy di Chandra Ekajaya Logistik."
+  "preview": "Contoh penerapan GPS tracker McEasy di Chandra Ekajaya Logistik.",
+  "subjects": []
  },
  {
   "code": "MQ-D-GPS-BUS",
@@ -74,7 +80,8 @@
   "series": "D",
   "hw": "GPS",
   "topic": "Semua pihak menelepon sopir bus",
-  "preview": "Agen, penumpang, dan tim operasional sama-sama butuh posisi bus."
+  "preview": "Agen, penumpang, dan tim operasional sama-sama butuh posisi bus.",
+  "subjects": []
  },
  {
   "code": "MQ-D-GPS-BUS",
@@ -85,7 +92,8 @@
   "series": "D",
   "hw": "GPS",
   "topic": "Semua pihak menelepon sopir bus",
-  "preview": "Agen, penumpang, dan tim operasional sama-sama butuh posisi bus."
+  "preview": "Agen, penumpang, dan tim operasional sama-sama butuh posisi bus.",
+  "subjects": []
  },
  {
   "code": "MQ-E-GPS-BUS",
@@ -96,7 +104,8 @@
   "series": "E",
   "hw": "GPS",
   "topic": "Cara kerja GPS tracker di bus",
-  "preview": "Gambaran GPS tracker McEasy setelah terpasang di armada bus."
+  "preview": "Gambaran GPS tracker McEasy setelah terpasang di armada bus.",
+  "subjects": []
  },
  {
   "code": "MQ-E-GPS-BUS",
@@ -107,7 +116,8 @@
   "series": "E",
   "hw": "GPS",
   "topic": "Cara kerja GPS tracker di bus",
-  "preview": "Gambaran GPS tracker McEasy setelah terpasang di armada bus."
+  "preview": "Gambaran GPS tracker McEasy setelah terpasang di armada bus.",
+  "subjects": []
  },
  {
   "code": "MQ-F-GPS-BUS",
@@ -118,7 +128,8 @@
   "series": "F",
   "hw": "GPS",
   "topic": "Studi kasus PO Ladju",
-  "preview": "Contoh penerapan fleet management McEasy di PO Ladju."
+  "preview": "Contoh penerapan fleet management McEasy di PO Ladju.",
+  "subjects": []
  },
  {
   "code": "MQ-F-GPS-BUS",
@@ -129,7 +140,8 @@
   "series": "F",
   "hw": "GPS",
   "topic": "Studi kasus PO Ladju",
-  "preview": "Contoh penerapan fleet management McEasy di PO Ladju."
+  "preview": "Contoh penerapan fleet management McEasy di PO Ladju.",
+  "subjects": []
  },
  {
   "code": "MQ-D-GPS-TMB",
@@ -140,7 +152,8 @@
   "series": "D",
   "hw": "GPS",
   "topic": "Tiga pertanyaan untuk armada tambang",
-  "preview": "Berapa unit yang posisinya bisa Bapak/Ibu pastikan saat ini juga?"
+  "preview": "Berapa unit yang posisinya bisa Bapak/Ibu pastikan saat ini juga?",
+  "subjects": []
  },
  {
   "code": "MQ-D-GPS-TMB",
@@ -151,7 +164,8 @@
   "series": "D",
   "hw": "GPS",
   "topic": "Tiga pertanyaan untuk armada tambang",
-  "preview": "Berapa unit yang posisinya bisa Bapak/Ibu pastikan saat ini juga?"
+  "preview": "Berapa unit yang posisinya bisa Bapak/Ibu pastikan saat ini juga?",
+  "subjects": []
  },
  {
   "code": "MQ-E-GPS-TMB",
@@ -162,7 +176,8 @@
   "series": "E",
   "hw": "GPS",
   "topic": "Cara kerja GPS tracker di unit tambang",
-  "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di dump truck dan alat berat."
+  "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di dump truck dan alat berat.",
+  "subjects": []
  },
  {
   "code": "MQ-E-GPS-TMB",
@@ -173,7 +188,8 @@
   "series": "E",
   "hw": "GPS",
   "topic": "Cara kerja GPS tracker di unit tambang",
-  "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di dump truck dan alat berat."
+  "preview": "Gambaran GPS tracker McEasy saat sudah terpasang di dump truck dan alat berat.",
+  "subjects": []
  },
  {
   "code": "MQ-F-GPS-TMB",
@@ -184,7 +200,8 @@
   "series": "F",
   "hw": "GPS",
   "topic": "Studi kasus PT Rekso Ratan Indonesia",
-  "preview": "Cerita dari pelanggan yang mengelola armada di banyak lokasi kerja."
+  "preview": "Cerita dari pelanggan yang mengelola armada di banyak lokasi kerja.",
+  "subjects": []
  },
  {
   "code": "MQ-F-GPS-TMB",
@@ -195,7 +212,8 @@
   "series": "F",
   "hw": "GPS",
   "topic": "Studi kasus PT Rekso Ratan Indonesia",
-  "preview": "Cerita dari pelanggan yang mengelola armada di banyak lokasi kerja."
+  "preview": "Cerita dari pelanggan yang mengelola armada di banyak lokasi kerja.",
+  "subjects": []
  },
  {
   "code": "MQ-D-GPS-GEN",
@@ -206,7 +224,8 @@
   "series": "D",
   "hw": "GPS",
   "topic": "Tiga tanda armada perlu GPS tracker",
-  "preview": "Sebelum memilih GPS tracker, pastikan dulu masalah apa yang ingin diselesaikan."
+  "preview": "Sebelum memilih GPS tracker, pastikan dulu masalah apa yang ingin diselesaikan.",
+  "subjects": []
  },
  {
   "code": "MQ-D-GPS-GEN",
@@ -217,7 +236,8 @@
   "series": "D",
   "hw": "GPS",
   "topic": "Tiga tanda armada perlu GPS tracker",
-  "preview": "Sebelum memilih GPS tracker, pastikan dulu masalah apa yang ingin diselesaikan."
+  "preview": "Sebelum memilih GPS tracker, pastikan dulu masalah apa yang ingin diselesaikan.",
+  "subjects": []
  },
  {
   "code": "MQ-E-GPS-GEN",
@@ -228,7 +248,8 @@
   "series": "E",
   "hw": "GPS",
   "topic": "Cara GPS tracker mengatasinya",
-  "preview": "Cara GPS tracker McEasy membantu mengatasi tiga kondisi tersebut."
+  "preview": "Cara GPS tracker McEasy membantu mengatasi tiga kondisi tersebut.",
+  "subjects": []
  },
  {
   "code": "MQ-E-GPS-GEN",
@@ -239,7 +260,8 @@
   "series": "E",
   "hw": "GPS",
   "topic": "Cara GPS tracker mengatasinya",
-  "preview": "Cara GPS tracker McEasy membantu mengatasi tiga kondisi tersebut."
+  "preview": "Cara GPS tracker McEasy membantu mengatasi tiga kondisi tersebut.",
+  "subjects": []
  },
  {
   "code": "MQ-F-GPS-GEN",
@@ -250,7 +272,8 @@
   "series": "F",
   "hw": "GPS",
   "topic": "Studi kasus CV Anugrah Mandiri",
-  "preview": "Cerita CV Anugrah Mandiri, dari telepon satu per satu ke pemantauan real-time."
+  "preview": "Cerita CV Anugrah Mandiri, dari telepon satu per satu ke pemantauan real-time.",
+  "subjects": []
  },
  {
   "code": "MQ-F-GPS-GEN",
@@ -261,6 +284,1135 @@
   "series": "F",
   "hw": "GPS",
   "topic": "Studi kasus CV Anugrah Mandiri",
-  "preview": "Cerita CV Anugrah Mandiri, dari telepon satu per satu ke pemantauan real-time."
+  "preview": "Cerita CV Anugrah Mandiri, dari telepon satu per satu ke pemantauan real-time.",
+  "subjects": []
+ },
+ {
+  "code": "MQ-D-DSC-TMB",
+  "cta": 1,
+  "file": "MQ-D-DSC-TMB-cta1.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "D",
+  "hw": "DSC",
+  "topic": "Kelelahan operator di shift panjang",
+  "preview": "Tiga pertanyaan untuk menilai seberapa siap program K3 Anda mendeteksi kelelahan.",
+  "subjects": [
+   "Bagaimana pengawas tahu operator mulai mengantuk?",
+   "Memetakan kebutuhan dashcam untuk unit tambang",
+   "Shift panjang dan risiko kelelahan operator"
+  ]
+ },
+ {
+  "code": "MQ-D-DSC-TMB",
+  "cta": 2,
+  "file": "MQ-D-DSC-TMB-cta2.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "D",
+  "hw": "DSC",
+  "topic": "Kelelahan operator di shift panjang",
+  "preview": "Tiga pertanyaan untuk menilai seberapa siap program K3 Anda mendeteksi kelelahan.",
+  "subjects": [
+   "Bagaimana pengawas tahu operator mulai mengantuk?",
+   "Memetakan kebutuhan dashcam untuk unit tambang",
+   "Shift panjang dan risiko kelelahan operator"
+  ]
+ },
+ {
+  "code": "MQ-D-DSC-LOG",
+  "cta": 1,
+  "file": "MQ-D-DSC-LOG-cta1.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "D",
+  "hw": "DSC",
+  "topic": "Bukti saat ada klaim insiden",
+  "preview": "Tiga pertanyaan untuk melihat seberapa siap armada Anda menghadapi klaim di jalan.",
+  "subjects": [
+   "Saat ada klaim insiden, apa bukti yang Anda punya?",
+   "Memetakan kebutuhan dashcam untuk armada logistik",
+   "Perilaku sopir di jalan, terlihat atau tidak?"
+  ]
+ },
+ {
+  "code": "MQ-D-DSC-LOG",
+  "cta": 2,
+  "file": "MQ-D-DSC-LOG-cta2.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "D",
+  "hw": "DSC",
+  "topic": "Bukti saat ada klaim insiden",
+  "preview": "Tiga pertanyaan untuk melihat seberapa siap armada Anda menghadapi klaim di jalan.",
+  "subjects": [
+   "Saat ada klaim insiden, apa bukti yang Anda punya?",
+   "Memetakan kebutuhan dashcam untuk armada logistik",
+   "Perilaku sopir di jalan, terlihat atau tidak?"
+  ]
+ },
+ {
+  "code": "MQ-D-DSC-BUS",
+  "cta": 1,
+  "file": "MQ-D-DSC-BUS-cta1.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "D",
+  "hw": "DSC",
+  "topic": "Kondisi sopir di perjalanan malam",
+  "preview": "Tiga pertanyaan untuk menilai pemantauan kondisi sopir di armada bus Anda.",
+  "subjects": [
+   "Bagaimana memastikan sopir tetap fokus di perjalanan malam?",
+   "Memetakan kebutuhan dashcam untuk armada bus",
+   "Keselamatan penumpang dimulai dari kabin pengemudi"
+  ]
+ },
+ {
+  "code": "MQ-D-DSC-BUS",
+  "cta": 2,
+  "file": "MQ-D-DSC-BUS-cta2.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "D",
+  "hw": "DSC",
+  "topic": "Kondisi sopir di perjalanan malam",
+  "preview": "Tiga pertanyaan untuk menilai pemantauan kondisi sopir di armada bus Anda.",
+  "subjects": [
+   "Bagaimana memastikan sopir tetap fokus di perjalanan malam?",
+   "Memetakan kebutuhan dashcam untuk armada bus",
+   "Keselamatan penumpang dimulai dari kabin pengemudi"
+  ]
+ },
+ {
+  "code": "MQ-D-DSC-GEN",
+  "cta": 1,
+  "file": "MQ-D-DSC-GEN-cta1.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "D",
+  "hw": "DSC",
+  "topic": "Tiga tanda armada perlu dashcam",
+  "preview": "Checklist singkat sebelum memilih kamera untuk armada.",
+  "subjects": [
+   "Tiga tanda armada Anda perlu dashcam",
+   "Memetakan kebutuhan dashcam untuk armada Anda",
+   "Apa yang terjadi di jalan saat unit Anda beroperasi?"
+  ]
+ },
+ {
+  "code": "MQ-D-DSC-GEN",
+  "cta": 2,
+  "file": "MQ-D-DSC-GEN-cta2.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "D",
+  "hw": "DSC",
+  "topic": "Tiga tanda armada perlu dashcam",
+  "preview": "Checklist singkat sebelum memilih kamera untuk armada.",
+  "subjects": [
+   "Tiga tanda armada Anda perlu dashcam",
+   "Memetakan kebutuhan dashcam untuk armada Anda",
+   "Apa yang terjadi di jalan saat unit Anda beroperasi?"
+  ]
+ },
+ {
+  "code": "MQ-E-DSC-TMB",
+  "cta": 1,
+  "file": "MQ-E-DSC-TMB-cta1.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "E",
+  "hw": "DSC",
+  "topic": "Cara kerja dashcam AI di unit tambang",
+  "preview": "Cara kerja peringatan AI, siapa yang menerimanya, dan lama pemasangan per unit.",
+  "subjects": [
+   "Seperti apa dashcam AI bekerja di unit tambang",
+   "Peringatan suara langsung ke kabin operator",
+   "Operator diperingatkan, pengawas menerima notifikasi"
+  ]
+ },
+ {
+  "code": "MQ-E-DSC-TMB",
+  "cta": 2,
+  "file": "MQ-E-DSC-TMB-cta2.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "E",
+  "hw": "DSC",
+  "topic": "Cara kerja dashcam AI di unit tambang",
+  "preview": "Cara kerja peringatan AI, siapa yang menerimanya, dan lama pemasangan per unit.",
+  "subjects": [
+   "Seperti apa dashcam AI bekerja di unit tambang",
+   "Peringatan suara langsung ke kabin operator",
+   "Operator diperingatkan, pengawas menerima notifikasi"
+  ]
+ },
+ {
+  "code": "MQ-E-DSC-LOG",
+  "cta": 1,
+  "file": "MQ-E-DSC-LOG-cta1.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "E",
+  "hw": "DSC",
+  "topic": "Cara kerja dashcam di truk",
+  "preview": "Posisi kamera, cara kerja peringatan AI, dan lama pemasangan per truk.",
+  "subjects": [
+   "Rekaman yang bisa dipakai saat ada klaim",
+   "Seperti apa dashcam bekerja di truk logistik",
+   "Sopir diperingatkan, admin menerima notifikasi"
+  ]
+ },
+ {
+  "code": "MQ-E-DSC-LOG",
+  "cta": 2,
+  "file": "MQ-E-DSC-LOG-cta2.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "E",
+  "hw": "DSC",
+  "topic": "Cara kerja dashcam di truk",
+  "preview": "Posisi kamera, cara kerja peringatan AI, dan lama pemasangan per truk.",
+  "subjects": [
+   "Rekaman yang bisa dipakai saat ada klaim",
+   "Seperti apa dashcam bekerja di truk logistik",
+   "Sopir diperingatkan, admin menerima notifikasi"
+  ]
+ },
+ {
+  "code": "MQ-E-DSC-BUS",
+  "cta": 1,
+  "file": "MQ-E-DSC-BUS-cta1.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "E",
+  "hw": "DSC",
+  "topic": "Cara kerja dashcam AI di bus",
+  "preview": "Posisi kamera, cara kerja peringatan AI, dan lama pemasangan per bus.",
+  "subjects": [
+   "Seperti apa dashcam AI bekerja di bus",
+   "Peringatan suara langsung di kabin pengemudi",
+   "Kondisi sopir terpantau tanpa ikut di dalam bus"
+  ]
+ },
+ {
+  "code": "MQ-E-DSC-BUS",
+  "cta": 2,
+  "file": "MQ-E-DSC-BUS-cta2.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "E",
+  "hw": "DSC",
+  "topic": "Cara kerja dashcam AI di bus",
+  "preview": "Posisi kamera, cara kerja peringatan AI, dan lama pemasangan per bus.",
+  "subjects": [
+   "Seperti apa dashcam AI bekerja di bus",
+   "Peringatan suara langsung di kabin pengemudi",
+   "Kondisi sopir terpantau tanpa ikut di dalam bus"
+  ]
+ },
+ {
+  "code": "MQ-E-DSC-GEN",
+  "cta": 1,
+  "file": "MQ-E-DSC-GEN-cta1.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "E",
+  "hw": "DSC",
+  "topic": "Cara dashcam mengatasi tiga kondisi",
+  "preview": "Posisi kamera, deteksi AI, dan siapa yang menerima peringatan.",
+  "subjects": [
+   "Seperti apa dashcam bekerja di armada Anda",
+   "Peringatan untuk pengemudi, notifikasi untuk pengelola",
+   "Pemasangan dashcam sekitar 2-3 jam per unit"
+  ]
+ },
+ {
+  "code": "MQ-E-DSC-GEN",
+  "cta": 2,
+  "file": "MQ-E-DSC-GEN-cta2.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "E",
+  "hw": "DSC",
+  "topic": "Cara dashcam mengatasi tiga kondisi",
+  "preview": "Posisi kamera, deteksi AI, dan siapa yang menerima peringatan.",
+  "subjects": [
+   "Seperti apa dashcam bekerja di armada Anda",
+   "Peringatan untuk pengemudi, notifikasi untuk pengelola",
+   "Pemasangan dashcam sekitar 2-3 jam per unit"
+  ]
+ },
+ {
+  "code": "MQ-F-DSC-TMB",
+  "cta": 1,
+  "file": "MQ-F-DSC-TMB-cta1.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "F",
+  "hw": "DSC",
+  "topic": "Studi kasus Tata Bara Utama",
+  "preview": "Perusahaan tambang ini memakai AI camera TrackVision untuk keselamatan pengemudi.",
+  "subjects": [
+   "Tata Bara Utama menurunkan fatigue driving hingga 90%",
+   "Cerita perusahaan tambang pengguna AI camera McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-DSC-TMB",
+  "cta": 2,
+  "file": "MQ-F-DSC-TMB-cta2.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "F",
+  "hw": "DSC",
+  "topic": "Studi kasus Tata Bara Utama",
+  "preview": "Perusahaan tambang ini memakai AI camera TrackVision untuk keselamatan pengemudi.",
+  "subjects": [
+   "Tata Bara Utama menurunkan fatigue driving hingga 90%",
+   "Cerita perusahaan tambang pengguna AI camera McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-DSC-LOG",
+  "cta": 1,
+  "file": "MQ-F-DSC-LOG-cta1.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "F",
+  "hw": "DSC",
+  "topic": "Studi kasus PT Rekso Ratan Indonesia",
+  "preview": "Kontraktor ini memakai TrackVision untuk memantau pengemudi tanpa harus ke lapangan.",
+  "subjects": [
+   "Cara kontraktor memantau perilaku pengemudi dari jarak jauh",
+   "Cerita PT Rekso Ratan Indonesia bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-DSC-LOG",
+  "cta": 2,
+  "file": "MQ-F-DSC-LOG-cta2.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "F",
+  "hw": "DSC",
+  "topic": "Studi kasus PT Rekso Ratan Indonesia",
+  "preview": "Kontraktor ini memakai TrackVision untuk memantau pengemudi tanpa harus ke lapangan.",
+  "subjects": [
+   "Cara kontraktor memantau perilaku pengemudi dari jarak jauh",
+   "Cerita PT Rekso Ratan Indonesia bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-DSC-BUS",
+  "cta": 1,
+  "file": "MQ-F-DSC-BUS-cta1.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "F",
+  "hw": "DSC",
+  "topic": "Pelajaran dari tambang: Tata Bara Utama",
+  "preview": "Hasil AI camera TrackVision di operasi tambang, relevan untuk sopir perjalanan jauh.",
+  "subjects": [
+   "Fatigue driving turun hingga 90% dengan AI camera",
+   "Pelajaran dari tambang untuk keselamatan sopir bus"
+  ]
+ },
+ {
+  "code": "MQ-F-DSC-BUS",
+  "cta": 2,
+  "file": "MQ-F-DSC-BUS-cta2.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "F",
+  "hw": "DSC",
+  "topic": "Pelajaran dari tambang: Tata Bara Utama",
+  "preview": "Hasil AI camera TrackVision di operasi tambang, relevan untuk sopir perjalanan jauh.",
+  "subjects": [
+   "Fatigue driving turun hingga 90% dengan AI camera",
+   "Pelajaran dari tambang untuk keselamatan sopir bus"
+  ]
+ },
+ {
+  "code": "MQ-F-DSC-GEN",
+  "cta": 1,
+  "file": "MQ-F-DSC-GEN-cta1.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "F",
+  "hw": "DSC",
+  "topic": "Studi kasus PT Rekso Ratan Indonesia",
+  "preview": "Kontraktor ini memakai GPS dan TrackVision untuk mengawasi armada dari ponsel.",
+  "subjects": [
+   "Cara PT Rekso Ratan Indonesia memantau pengemudi dari jauh",
+   "Cerita pengguna TrackVision McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-DSC-GEN",
+  "cta": 2,
+  "file": "MQ-F-DSC-GEN-cta2.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "F",
+  "hw": "DSC",
+  "topic": "Studi kasus PT Rekso Ratan Indonesia",
+  "preview": "Kontraktor ini memakai GPS dan TrackVision untuk mengawasi armada dari ponsel.",
+  "subjects": [
+   "Cara PT Rekso Ratan Indonesia memantau pengemudi dari jauh",
+   "Cerita pengguna TrackVision McEasy"
+  ]
+ },
+ {
+  "code": "MQ-D-FUL-TMB",
+  "cta": 1,
+  "file": "MQ-D-FUL-TMB-cta1.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "D",
+  "hw": "FUL",
+  "topic": "Selisih solar di operasi tambang",
+  "preview": "Tiga pertanyaan untuk melihat di mana pemakaian solar belum terkendali.",
+  "subjects": [
+   "Berapa liter solar yang dipakai tiap unit hari ini?",
+   "Memetakan kebutuhan fuel management untuk tambang",
+   "Selisih antara solar yang diisi dan yang terpakai"
+  ]
+ },
+ {
+  "code": "MQ-D-FUL-TMB",
+  "cta": 2,
+  "file": "MQ-D-FUL-TMB-cta2.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "D",
+  "hw": "FUL",
+  "topic": "Selisih solar di operasi tambang",
+  "preview": "Tiga pertanyaan untuk melihat di mana pemakaian solar belum terkendali.",
+  "subjects": [
+   "Berapa liter solar yang dipakai tiap unit hari ini?",
+   "Memetakan kebutuhan fuel management untuk tambang",
+   "Selisih antara solar yang diisi dan yang terpakai"
+  ]
+ },
+ {
+  "code": "MQ-D-FUL-LOG",
+  "cta": 1,
+  "file": "MQ-D-FUL-LOG-cta1.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "D",
+  "hw": "FUL",
+  "topic": "Nota BBM dan jarak tempuh truk",
+  "preview": "Tiga pertanyaan untuk melihat seberapa akurat pencatatan BBM armada Anda.",
+  "subjects": [
+   "Apakah nota BBM sesuai dengan jarak tempuh truk?",
+   "Memetakan kebutuhan fuel management untuk logistik",
+   "Truk mana yang paling boros di armada Anda?"
+  ]
+ },
+ {
+  "code": "MQ-D-FUL-LOG",
+  "cta": 2,
+  "file": "MQ-D-FUL-LOG-cta2.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "D",
+  "hw": "FUL",
+  "topic": "Nota BBM dan jarak tempuh truk",
+  "preview": "Tiga pertanyaan untuk melihat seberapa akurat pencatatan BBM armada Anda.",
+  "subjects": [
+   "Apakah nota BBM sesuai dengan jarak tempuh truk?",
+   "Memetakan kebutuhan fuel management untuk logistik",
+   "Truk mana yang paling boros di armada Anda?"
+  ]
+ },
+ {
+  "code": "MQ-D-FUL-BUS",
+  "cta": 1,
+  "file": "MQ-D-FUL-BUS-cta1.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "D",
+  "hw": "FUL",
+  "topic": "BBM per bus dan per trayek",
+  "preview": "Tiga pertanyaan untuk menilai pencatatan BBM per bus dan per trayek.",
+  "subjects": [
+   "Bus mana yang paling boros, dan di trayek mana?",
+   "Memetakan kebutuhan fuel management untuk armada bus",
+   "Selisih pengisian BBM yang belum terjelaskan"
+  ]
+ },
+ {
+  "code": "MQ-D-FUL-BUS",
+  "cta": 2,
+  "file": "MQ-D-FUL-BUS-cta2.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "D",
+  "hw": "FUL",
+  "topic": "BBM per bus dan per trayek",
+  "preview": "Tiga pertanyaan untuk menilai pencatatan BBM per bus dan per trayek.",
+  "subjects": [
+   "Bus mana yang paling boros, dan di trayek mana?",
+   "Memetakan kebutuhan fuel management untuk armada bus",
+   "Selisih pengisian BBM yang belum terjelaskan"
+  ]
+ },
+ {
+  "code": "MQ-D-FUL-GEN",
+  "cta": 1,
+  "file": "MQ-D-FUL-GEN-cta1.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "D",
+  "hw": "FUL",
+  "topic": "Tiga tanda armada perlu fuel management",
+  "preview": "Checklist singkat sebelum memilih sistem pemantauan BBM.",
+  "subjects": [
+   "Tiga tanda armada Anda perlu fuel management",
+   "Memetakan kebutuhan fuel management armada Anda",
+   "Ke mana BBM armada Anda terpakai?"
+  ]
+ },
+ {
+  "code": "MQ-D-FUL-GEN",
+  "cta": 2,
+  "file": "MQ-D-FUL-GEN-cta2.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "D",
+  "hw": "FUL",
+  "topic": "Tiga tanda armada perlu fuel management",
+  "preview": "Checklist singkat sebelum memilih sistem pemantauan BBM.",
+  "subjects": [
+   "Tiga tanda armada Anda perlu fuel management",
+   "Memetakan kebutuhan fuel management armada Anda",
+   "Ke mana BBM armada Anda terpakai?"
+  ]
+ },
+ {
+  "code": "MQ-E-FUL-TMB",
+  "cta": 1,
+  "file": "MQ-E-FUL-TMB-cta1.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "E",
+  "hw": "FUL",
+  "topic": "Cara kerja fuel sensor di alat berat",
+  "preview": "Fitur pemantauan solar, cara kerja di area sinyal lemah, dan lama pemasangan.",
+  "subjects": [
+   "Seperti apa fuel sensor bekerja di alat berat",
+   "Notifikasi saat solar turun tidak wajar",
+   "Konsumsi solar per unit, tercatat otomatis"
+  ]
+ },
+ {
+  "code": "MQ-E-FUL-TMB",
+  "cta": 2,
+  "file": "MQ-E-FUL-TMB-cta2.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "E",
+  "hw": "FUL",
+  "topic": "Cara kerja fuel sensor di alat berat",
+  "preview": "Fitur pemantauan solar, cara kerja di area sinyal lemah, dan lama pemasangan.",
+  "subjects": [
+   "Seperti apa fuel sensor bekerja di alat berat",
+   "Notifikasi saat solar turun tidak wajar",
+   "Konsumsi solar per unit, tercatat otomatis"
+  ]
+ },
+ {
+  "code": "MQ-E-FUL-LOG",
+  "cta": 1,
+  "file": "MQ-E-FUL-LOG-cta1.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "E",
+  "hw": "FUL",
+  "topic": "Cara kerja fuel sensor di truk",
+  "preview": "Fitur pemantauan BBM dan lama pemasangan per truk.",
+  "subjects": [
+   "Cocokkan pengisian dan pemakaian BBM tanpa hitung manual",
+   "Seperti apa fuel sensor bekerja di truk logistik",
+   "Notifikasi saat BBM truk turun tidak wajar"
+  ]
+ },
+ {
+  "code": "MQ-E-FUL-LOG",
+  "cta": 2,
+  "file": "MQ-E-FUL-LOG-cta2.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "E",
+  "hw": "FUL",
+  "topic": "Cara kerja fuel sensor di truk",
+  "preview": "Fitur pemantauan BBM dan lama pemasangan per truk.",
+  "subjects": [
+   "Cocokkan pengisian dan pemakaian BBM tanpa hitung manual",
+   "Seperti apa fuel sensor bekerja di truk logistik",
+   "Notifikasi saat BBM truk turun tidak wajar"
+  ]
+ },
+ {
+  "code": "MQ-E-FUL-BUS",
+  "cta": 1,
+  "file": "MQ-E-FUL-BUS-cta1.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "E",
+  "hw": "FUL",
+  "topic": "Cara kerja fuel sensor di bus",
+  "preview": "Fitur pemantauan BBM dan lama pemasangan per bus.",
+  "subjects": [
+   "Bandingkan konsumsi BBM antar-bus dan antar-trayek",
+   "Seperti apa fuel sensor bekerja di bus",
+   "Notifikasi saat BBM bus turun tidak wajar"
+  ]
+ },
+ {
+  "code": "MQ-E-FUL-BUS",
+  "cta": 2,
+  "file": "MQ-E-FUL-BUS-cta2.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "E",
+  "hw": "FUL",
+  "topic": "Cara kerja fuel sensor di bus",
+  "preview": "Fitur pemantauan BBM dan lama pemasangan per bus.",
+  "subjects": [
+   "Bandingkan konsumsi BBM antar-bus dan antar-trayek",
+   "Seperti apa fuel sensor bekerja di bus",
+   "Notifikasi saat BBM bus turun tidak wajar"
+  ]
+ },
+ {
+  "code": "MQ-E-FUL-GEN",
+  "cta": 1,
+  "file": "MQ-E-FUL-GEN-cta1.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "E",
+  "hw": "FUL",
+  "topic": "Cara fuel management mengatasi tiga kondisi",
+  "preview": "Level BBM real-time, notifikasi penurunan tidak wajar, dan laporan per unit, dalam praktik.",
+  "subjects": [
+   "Seperti apa fuel sensor bekerja di armada Anda",
+   "Tiga fitur fuel management dan cara memakainya",
+   "Pemasangan fuel sensor sekitar 4-5 jam per unit"
+  ]
+ },
+ {
+  "code": "MQ-E-FUL-GEN",
+  "cta": 2,
+  "file": "MQ-E-FUL-GEN-cta2.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "E",
+  "hw": "FUL",
+  "topic": "Cara fuel management mengatasi tiga kondisi",
+  "preview": "Level BBM real-time, notifikasi penurunan tidak wajar, dan laporan per unit, dalam praktik.",
+  "subjects": [
+   "Seperti apa fuel sensor bekerja di armada Anda",
+   "Tiga fitur fuel management dan cara memakainya",
+   "Pemasangan fuel sensor sekitar 4-5 jam per unit"
+  ]
+ },
+ {
+  "code": "MQ-F-FUL-TMB",
+  "cta": 1,
+  "file": "MQ-F-FUL-TMB-cta1.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "F",
+  "hw": "FUL",
+  "topic": "Studi kasus PT Idealtata",
+  "preview": "Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.",
+  "subjects": [
+   "Efisiensi BBM hingga 50% dengan fuel management",
+   "Cerita PT Idealtata bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-FUL-TMB",
+  "cta": 2,
+  "file": "MQ-F-FUL-TMB-cta2.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "F",
+  "hw": "FUL",
+  "topic": "Studi kasus PT Idealtata",
+  "preview": "Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.",
+  "subjects": [
+   "Efisiensi BBM hingga 50% dengan fuel management",
+   "Cerita PT Idealtata bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-FUL-LOG",
+  "cta": 1,
+  "file": "MQ-F-FUL-LOG-cta1.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "F",
+  "hw": "FUL",
+  "topic": "Studi kasus PT Idealtata",
+  "preview": "Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.",
+  "subjects": [
+   "Efisiensi BBM hingga 50% dengan fuel management",
+   "Cerita PT Idealtata bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-FUL-LOG",
+  "cta": 2,
+  "file": "MQ-F-FUL-LOG-cta2.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "F",
+  "hw": "FUL",
+  "topic": "Studi kasus PT Idealtata",
+  "preview": "Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.",
+  "subjects": [
+   "Efisiensi BBM hingga 50% dengan fuel management",
+   "Cerita PT Idealtata bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-FUL-BUS",
+  "cta": 1,
+  "file": "MQ-F-FUL-BUS-cta1.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "F",
+  "hw": "FUL",
+  "topic": "Studi kasus PT Idealtata",
+  "preview": "Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.",
+  "subjects": [
+   "Efisiensi BBM hingga 50% dengan fuel management",
+   "Cerita PT Idealtata bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-FUL-BUS",
+  "cta": 2,
+  "file": "MQ-F-FUL-BUS-cta2.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "F",
+  "hw": "FUL",
+  "topic": "Studi kasus PT Idealtata",
+  "preview": "Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.",
+  "subjects": [
+   "Efisiensi BBM hingga 50% dengan fuel management",
+   "Cerita PT Idealtata bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-FUL-GEN",
+  "cta": 1,
+  "file": "MQ-F-FUL-GEN-cta1.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "F",
+  "hw": "FUL",
+  "topic": "Studi kasus PT Idealtata",
+  "preview": "Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.",
+  "subjects": [
+   "Efisiensi BBM hingga 50% dengan fuel management",
+   "Cerita PT Idealtata bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-FUL-GEN",
+  "cta": 2,
+  "file": "MQ-F-FUL-GEN-cta2.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "F",
+  "hw": "FUL",
+  "topic": "Studi kasus PT Idealtata",
+  "preview": "Produsen material konstruksi ini beralih dari pencatatan manual ke pemantauan BBM real-time.",
+  "subjects": [
+   "Efisiensi BBM hingga 50% dengan fuel management",
+   "Cerita PT Idealtata bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-D-GEN-TMB",
+  "cta": 1,
+  "file": "MQ-D-GEN-TMB-cta1.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "D",
+  "hw": "GEN",
+  "topic": "Prioritas kebutuhan armada tambang",
+  "preview": "Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.",
+  "subjects": [
+   "Posisi unit, kondisi operator, solar. Mana yang lebih dulu?",
+   "Memetakan kebutuhan armada tambang dalam satu asesmen",
+   "Tiga pertanyaan untuk armada tambang Anda"
+  ]
+ },
+ {
+  "code": "MQ-D-GEN-TMB",
+  "cta": 2,
+  "file": "MQ-D-GEN-TMB-cta2.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "D",
+  "hw": "GEN",
+  "topic": "Prioritas kebutuhan armada tambang",
+  "preview": "Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.",
+  "subjects": [
+   "Posisi unit, kondisi operator, solar. Mana yang lebih dulu?",
+   "Memetakan kebutuhan armada tambang dalam satu asesmen",
+   "Tiga pertanyaan untuk armada tambang Anda"
+  ]
+ },
+ {
+  "code": "MQ-D-GEN-LOG",
+  "cta": 1,
+  "file": "MQ-D-GEN-LOG-cta1.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "D",
+  "hw": "GEN",
+  "topic": "Prioritas kebutuhan armada logistik",
+  "preview": "Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.",
+  "subjects": [
+   "Posisi kiriman, bukti insiden, BBM. Mana yang lebih dulu?",
+   "Memetakan kebutuhan armada logistik dalam satu asesmen",
+   "Tiga pertanyaan untuk armada logistik Anda"
+  ]
+ },
+ {
+  "code": "MQ-D-GEN-LOG",
+  "cta": 2,
+  "file": "MQ-D-GEN-LOG-cta2.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "D",
+  "hw": "GEN",
+  "topic": "Prioritas kebutuhan armada logistik",
+  "preview": "Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.",
+  "subjects": [
+   "Posisi kiriman, bukti insiden, BBM. Mana yang lebih dulu?",
+   "Memetakan kebutuhan armada logistik dalam satu asesmen",
+   "Tiga pertanyaan untuk armada logistik Anda"
+  ]
+ },
+ {
+  "code": "MQ-D-GEN-BUS",
+  "cta": 1,
+  "file": "MQ-D-GEN-BUS-cta1.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "D",
+  "hw": "GEN",
+  "topic": "Prioritas kebutuhan armada bus",
+  "preview": "Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.",
+  "subjects": [
+   "Jadwal, kondisi sopir, BBM. Mana yang lebih dulu?",
+   "Memetakan kebutuhan armada bus dalam satu asesmen",
+   "Tiga pertanyaan untuk armada bus Anda"
+  ]
+ },
+ {
+  "code": "MQ-D-GEN-BUS",
+  "cta": 2,
+  "file": "MQ-D-GEN-BUS-cta2.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "D",
+  "hw": "GEN",
+  "topic": "Prioritas kebutuhan armada bus",
+  "preview": "Jika armada Anda butuh lebih dari satu perangkat, mulai dari pertanyaan ini.",
+  "subjects": [
+   "Jadwal, kondisi sopir, BBM. Mana yang lebih dulu?",
+   "Memetakan kebutuhan armada bus dalam satu asesmen",
+   "Tiga pertanyaan untuk armada bus Anda"
+  ]
+ },
+ {
+  "code": "MQ-D-GEN-GEN",
+  "cta": 1,
+  "file": "MQ-D-GEN-GEN-cta1.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "D",
+  "hw": "GEN",
+  "topic": "Checklist sebelum memilih perangkat",
+  "preview": "Jika armada Anda butuh lebih dari satu perangkat, mulai dari checklist ini.",
+  "subjects": [
+   "Posisi, keselamatan, BBM. Mana yang lebih dulu?",
+   "Memetakan kebutuhan armada Anda dalam satu asesmen",
+   "Checklist sebelum memilih perangkat armada"
+  ]
+ },
+ {
+  "code": "MQ-D-GEN-GEN",
+  "cta": 2,
+  "file": "MQ-D-GEN-GEN-cta2.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "D",
+  "hw": "GEN",
+  "topic": "Checklist sebelum memilih perangkat",
+  "preview": "Jika armada Anda butuh lebih dari satu perangkat, mulai dari checklist ini.",
+  "subjects": [
+   "Posisi, keselamatan, BBM. Mana yang lebih dulu?",
+   "Memetakan kebutuhan armada Anda dalam satu asesmen",
+   "Checklist sebelum memilih perangkat armada"
+  ]
+ },
+ {
+  "code": "MQ-E-GEN-TMB",
+  "cta": 1,
+  "file": "MQ-E-GEN-TMB-cta1.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "E",
+  "hw": "GEN",
+  "topic": "Tiga perangkat di satu unit tambang",
+  "preview": "Apa yang dipasang di mana, cara kerja di area sinyal lemah, dan lama pemasangannya.",
+  "subjects": [
+   "GPS, dashcam, dan fuel sensor di satu unit tambang",
+   "Satu platform untuk posisi, kondisi operator, dan solar",
+   "Implementasi bertahap untuk armada tambang"
+  ]
+ },
+ {
+  "code": "MQ-E-GEN-TMB",
+  "cta": 2,
+  "file": "MQ-E-GEN-TMB-cta2.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "E",
+  "hw": "GEN",
+  "topic": "Tiga perangkat di satu unit tambang",
+  "preview": "Apa yang dipasang di mana, cara kerja di area sinyal lemah, dan lama pemasangannya.",
+  "subjects": [
+   "GPS, dashcam, dan fuel sensor di satu unit tambang",
+   "Satu platform untuk posisi, kondisi operator, dan solar",
+   "Implementasi bertahap untuk armada tambang"
+  ]
+ },
+ {
+  "code": "MQ-E-GEN-LOG",
+  "cta": 1,
+  "file": "MQ-E-GEN-LOG-cta1.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "E",
+  "hw": "GEN",
+  "topic": "Tiga perangkat di satu truk",
+  "preview": "Apa yang dipasang di mana dan berapa lama pemasangannya.",
+  "subjects": [
+   "GPS, dashcam, dan fuel sensor di satu truk",
+   "Satu platform untuk posisi, rekaman, dan BBM",
+   "Implementasi bertahap untuk armada logistik"
+  ]
+ },
+ {
+  "code": "MQ-E-GEN-LOG",
+  "cta": 2,
+  "file": "MQ-E-GEN-LOG-cta2.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "E",
+  "hw": "GEN",
+  "topic": "Tiga perangkat di satu truk",
+  "preview": "Apa yang dipasang di mana dan berapa lama pemasangannya.",
+  "subjects": [
+   "GPS, dashcam, dan fuel sensor di satu truk",
+   "Satu platform untuk posisi, rekaman, dan BBM",
+   "Implementasi bertahap untuk armada logistik"
+  ]
+ },
+ {
+  "code": "MQ-E-GEN-BUS",
+  "cta": 1,
+  "file": "MQ-E-GEN-BUS-cta1.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "E",
+  "hw": "GEN",
+  "topic": "Tiga perangkat di satu bus",
+  "preview": "Apa yang dipasang di mana dan berapa lama pemasangannya.",
+  "subjects": [
+   "GPS, dashcam, dan fuel sensor di satu bus",
+   "Satu platform untuk jadwal, kondisi sopir, dan BBM",
+   "Implementasi bertahap untuk armada bus"
+  ]
+ },
+ {
+  "code": "MQ-E-GEN-BUS",
+  "cta": 2,
+  "file": "MQ-E-GEN-BUS-cta2.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "E",
+  "hw": "GEN",
+  "topic": "Tiga perangkat di satu bus",
+  "preview": "Apa yang dipasang di mana dan berapa lama pemasangannya.",
+  "subjects": [
+   "GPS, dashcam, dan fuel sensor di satu bus",
+   "Satu platform untuk jadwal, kondisi sopir, dan BBM",
+   "Implementasi bertahap untuk armada bus"
+  ]
+ },
+ {
+  "code": "MQ-E-GEN-GEN",
+  "cta": 1,
+  "file": "MQ-E-GEN-GEN-cta1.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "E",
+  "hw": "GEN",
+  "topic": "Tiga perangkat dalam satu armada",
+  "preview": "Apa yang dipasang di mana dan berapa lama pemasangannya.",
+  "subjects": [
+   "GPS, dashcam, dan fuel sensor dalam satu armada",
+   "Satu platform untuk posisi, keselamatan, dan BBM",
+   "Implementasi bertahap sesuai kebutuhan armada"
+  ]
+ },
+ {
+  "code": "MQ-E-GEN-GEN",
+  "cta": 2,
+  "file": "MQ-E-GEN-GEN-cta2.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "E",
+  "hw": "GEN",
+  "topic": "Tiga perangkat dalam satu armada",
+  "preview": "Apa yang dipasang di mana dan berapa lama pemasangannya.",
+  "subjects": [
+   "GPS, dashcam, dan fuel sensor dalam satu armada",
+   "Satu platform untuk posisi, keselamatan, dan BBM",
+   "Implementasi bertahap sesuai kebutuhan armada"
+  ]
+ },
+ {
+  "code": "MQ-F-GEN-TMB",
+  "cta": 1,
+  "file": "MQ-F-GEN-TMB-cta1.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "F",
+  "hw": "GEN",
+  "topic": "Studi kasus PT Rekso Ratan Indonesia",
+  "preview": "Kontraktor ini memakai GPS dan TrackVision untuk mengawasi armada dari ponsel.",
+  "subjects": [
+   "Cara kontraktor memantau armada dan pengemudi sekaligus",
+   "Cerita PT Rekso Ratan Indonesia bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-GEN-TMB",
+  "cta": 2,
+  "file": "MQ-F-GEN-TMB-cta2.html",
+  "industri": "Tambang",
+  "ind": "TMB",
+  "series": "F",
+  "hw": "GEN",
+  "topic": "Studi kasus PT Rekso Ratan Indonesia",
+  "preview": "Kontraktor ini memakai GPS dan TrackVision untuk mengawasi armada dari ponsel.",
+  "subjects": [
+   "Cara kontraktor memantau armada dan pengemudi sekaligus",
+   "Cerita PT Rekso Ratan Indonesia bersama McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-GEN-LOG",
+  "cta": 1,
+  "file": "MQ-F-GEN-LOG-cta1.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "F",
+  "hw": "GEN",
+  "topic": "Studi kasus Chandra Ekajaya Logistik",
+  "preview": "Perusahaan logistik ini memakai VSMS McEasy untuk mengatasi keterlambatan pengiriman.",
+  "subjects": [
+   "Cara Chandra Ekajaya Logistik memantau kiriman, BBM, dan sopir",
+   "Satu sistem untuk pengiriman, BBM, dan kinerja pengemudi"
+  ]
+ },
+ {
+  "code": "MQ-F-GEN-LOG",
+  "cta": 2,
+  "file": "MQ-F-GEN-LOG-cta2.html",
+  "industri": "Logistik",
+  "ind": "LOG",
+  "series": "F",
+  "hw": "GEN",
+  "topic": "Studi kasus Chandra Ekajaya Logistik",
+  "preview": "Perusahaan logistik ini memakai VSMS McEasy untuk mengatasi keterlambatan pengiriman.",
+  "subjects": [
+   "Cara Chandra Ekajaya Logistik memantau kiriman, BBM, dan sopir",
+   "Satu sistem untuk pengiriman, BBM, dan kinerja pengemudi"
+  ]
+ },
+ {
+  "code": "MQ-F-GEN-BUS",
+  "cta": 1,
+  "file": "MQ-F-GEN-BUS-cta1.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "F",
+  "hw": "GEN",
+  "topic": "Studi kasus PO Ladju",
+  "preview": "Pengalaman PO Ladju memakai fleet management McEasy.",
+  "subjects": [
+   "Cara PO Ladju menjaga efisiensi dan keamanan armada",
+   "Cerita operator bus pengguna fleet management McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-GEN-BUS",
+  "cta": 2,
+  "file": "MQ-F-GEN-BUS-cta2.html",
+  "industri": "Transportasi",
+  "ind": "BUS",
+  "series": "F",
+  "hw": "GEN",
+  "topic": "Studi kasus PO Ladju",
+  "preview": "Pengalaman PO Ladju memakai fleet management McEasy.",
+  "subjects": [
+   "Cara PO Ladju menjaga efisiensi dan keamanan armada",
+   "Cerita operator bus pengguna fleet management McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-GEN-GEN",
+  "cta": 1,
+  "file": "MQ-F-GEN-GEN-cta1.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "F",
+  "hw": "GEN",
+  "topic": "Studi kasus PT Rekso Ratan Indonesia",
+  "preview": "Kontraktor ini memakai dua solusi McEasy untuk armada dan pengemudinya.",
+  "subjects": [
+   "Cara PT Rekso Ratan Indonesia mengawasi armada dari ponsel",
+   "Cerita pengguna GPS dan TrackVision McEasy"
+  ]
+ },
+ {
+  "code": "MQ-F-GEN-GEN",
+  "cta": 2,
+  "file": "MQ-F-GEN-GEN-cta2.html",
+  "industri": "General",
+  "ind": "GEN",
+  "series": "F",
+  "hw": "GEN",
+  "topic": "Studi kasus PT Rekso Ratan Indonesia",
+  "preview": "Kontraktor ini memakai dua solusi McEasy untuk armada dan pengemudinya.",
+  "subjects": [
+   "Cara PT Rekso Ratan Indonesia mengawasi armada dari ponsel",
+   "Cerita pengguna GPS dan TrackVision McEasy"
+  ]
  }
 ]

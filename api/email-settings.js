@@ -1,4 +1,4 @@
-import { pinOk, sleep, supa, readBody, SetupError } from "./_lib.js";
+import { pinUser, sleep, supa, readBody, SetupError } from "./_lib.js";
 
 // Pengaturan direktori email yang dipakai bersama tim:
 //   "links"                      -> { asesmen, penawaran }   URL dasar tombol CTA 1 dan CTA 2
@@ -45,11 +45,12 @@ export default async function handler(req, res) {
       return res.status(200).json(rows);
     }
     if (req.method === "POST") {
-      if (!pinOk(req.headers["x-edit-pin"])) { await sleep(600); return res.status(401).json({ error: "PIN salah" }); }
+      const user = pinUser(req.headers["x-edit-pin"]);
+      if (!user) { await sleep(600); return res.status(401).json({ error: "PIN salah" }); }
       const body = await readBody(req);
       const items = Array.isArray(body.items) ? body.items : [];
       if (!items.length || items.length > MAX_ITEMS) return res.status(400).json({ error: "Isian kosong atau terlalu banyak" });
-      const by = typeof body.by === "string" ? body.by.slice(0, 60) : "";
+      const by = user;
       const now = new Date().toISOString();
       const upserts = [], deletes = [];
       for (const it of items) {
