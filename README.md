@@ -24,9 +24,11 @@ Kode topik: `{audience}-{seri}-{hardware}-{industri}`, misalnya `NL-A-GPS-TMB`.
 
 ## Direktori email (`/email.html`)
 
-Template email siap kirim untuk kode topik yang sudah ditulis (saat ini **MQ × GPS**, 12 kode × 2 varian CTA = 24 template). Dibuka dari tombol **Direktori email** di atas matriks, atau dari tombol **Email** di tiap slot.
+Template email siap kirim untuk kode topik yang sudah ditulis: **MQ × GPS, Dashcam (DSC), Fuel Management (FUL), General (GEN)**, masing-masing 12 kode × 2 varian CTA = 96 template. Dibuka dari tombol **Direktori email** di atas matriks, atau dari tombol **Email** di tiap slot.
 
 - Seri D = minggu 1 (kenali kebutuhan), E = minggu 2 (cara kerja), F = minggu 3 (studi kasus).
+- UTM: `utm_campaign=nurturing_mq_{gps|dsc|ful|gen}`.
+- Subject: untuk Dashcam, Fuel, dan General, opsi 1 dari tim konten otomatis dipakai bila subject belum diisi; opsi lain bisa dipilih dengan sekali klik.
 - **CTA 1** ke form asesmen, **CTA 2** ke form penawaran harga. UTM otomatis: `utm_campaign=nurturing_mq_gps`, `utm_content={kode}-cta1|cta2|studi-kasus`.
 - **Salin HTML** / **Unduh HTML**: HTML final untuk Zoho Campaigns (editor HTML). Nama file = kode topik.
 - **Subject** dan **status** (Draft / Siap / Aktif di Zoho) per template. Status tampil juga di tombol Email pada matriks (diambil dari varian CTA yang paling belum siap).
@@ -51,7 +53,7 @@ Tidak ada environment variable baru.
 
 ### Mengubah isi email
 
-Sumber copy ada di `email-src/generate.py` (MJML). Setelah mengubahnya:
+Sumber copy ada di `email-src/generate.py` (GPS) dan `email-src/konten_dsc_ful_gen.py` (Dashcam, Fuel, General). Setelah mengubahnya:
 
 ```
 cd email-src && ./build.sh

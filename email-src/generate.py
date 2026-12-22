@@ -1,8 +1,9 @@
-"""Generator template email nurturing MQ (MQL -> SQL) GPS.
+"""Generator template email nurturing MQ (MQL -> SQL): GPS, Dashcam, Fuel Management, General.
 
 Menulis file .mjml ke email-src/mjml/ lalu build.sh meng-compile-nya ke
 public/email-templates/{KODE}-cta{1,2}.html. Kode mengikuti matriks:
-{audience}-{seri}-{hardware}-{industri}, misalnya MQ-D-GPS-LOG.
+{audience}-{seri}-{hardware}-{industri}, misalnya MQ-D-GPS-LOG atau MQ-E-FUL-TMB.
+Konten GPS ada di file ini; Dashcam, Fuel, General di konten_dsc_ful_gen.py.
 Penanda %%IMG_TOP%%, %%IMG_BOTTOM%%, %%CTA_END%%, %%SIGN_END%% dipakai email.html untuk
 menyisipkan gambar dan menentukan bagian yang bisa diedit (body, CTA, tanda tangan); footer tidak bisa diedit.
 Seri D = minggu 1 (kenali kebutuhan), E = minggu 2 (cara kerja), F = minggu 3 (studi kasus).
@@ -20,9 +21,11 @@ AS, QT = "https://www.mceasy.com/asesmen/general/", "https://www.mceasy.com/ases
 
 IND_CODE = {"logistik": "LOG", "transportasi": "BUS", "tambang": "TMB", "general": "GEN"}
 SERIES = {1: "D", 2: "E", 3: "F"}
-def code_of(ind, week): return f"MQ-{SERIES[week]}-GPS-{IND_CODE[ind]}"
+HW_LABEL = {"GPS": "GPS", "DSC": "Dashcam", "FUL": "Fuel Management", "GEN": "General"}
+def code_of(ind, week, hw="GPS"): return f"MQ-{SERIES[week]}-{hw}-{IND_CODE[ind]}"
 def utm(url, code, content):
-    return f"{url}?utm_source=zoho_campaigns&amp;utm_medium=email&amp;utm_campaign=nurturing_mq_gps&amp;utm_content={code}-{content}"
+    hw = code.split("-")[2].lower()
+    return f"{url}?utm_source=zoho_campaigns&amp;utm_medium=email&amp;utm_campaign=nurturing_mq_{hw}&amp;utm_content={code}-{content}"
 
 def head(title, preview):
     return f"""<mjml lang="id"><mj-head>
@@ -69,15 +72,16 @@ def stop(name, status, left, right, ok):
 def timeline(title, stops):
     tds = "".join(stop(n, s, i>0, i<2, ok) for i,(n,s,ok) in enumerate(stops))
     return panel(title, f'<table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation"><tr>{tds}</tr></table>')
-def stats(pairs):
+def stats(pairs, title="PEMASANGAN"):
     tds = "".join(f'<td width="50%" valign="top" style="padding:0 8px;"><div style="font-family:{F};font-size:26px;font-weight:700;color:{BLUE};line-height:1.2;">{b}</div><div style="font-family:{F};font-size:13px;line-height:1.45;color:#3C4043;padding-top:4px;">{s}</div></td>' for b,s in pairs)
-    return panel("PEMASANGAN", f'<table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation"><tr>{tds}</tr></table>')
-def case(name, blocks, link):
+    return panel(title, f'<table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation"><tr>{tds}</tr></table>')
+def case(name, blocks, link, link_text="Baca cerita lengkapnya"):
     out = ""
     for kind, v in blocks:
         if kind == "p": out += f'<div style="{TXT}padding-bottom:16px;">{v}</div>'
         elif kind == "label": out += f'<div style="{LBL}padding-bottom:8px;">{v}</div>'
         elif kind == "quote": out += f'<div style="{TXT}font-style:italic;color:{BLUE};border-left:3px solid {BLUE};padding:2px 0 2px 14px;margin-bottom:16px;">{v}</div>'
+        elif kind == "big": out += f'<div style="padding:0 0 16px 0;"><div style="font-family:{F};font-size:40px;font-weight:700;color:{BLUE};line-height:1.1;">{v[0]}</div><div style="font-family:{F};font-size:14px;line-height:1.5;color:#3C4043;padding-top:2px;">{v[1]}</div></div>'
         elif kind == "hr": out += '<div style="border-top:1px solid #E0E3E7;margin:4px 0 16px 0;font-size:0;line-height:0;">&nbsp;</div>'
         elif kind == "list":
             rows = "".join(f'<tr><td width="30" valign="top" style="padding:0 0 10px 0;">{circ("&#10003;",22)}</td><td valign="top" style="{TXT}padding:1px 0 10px 0;">{item(t)}</td></tr>' for t in v)
@@ -85,7 +89,7 @@ def case(name, blocks, link):
     return f"""<mj-text padding="0 40px 24px 40px"><table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;"><tr><td style="background:#F8F9FA;border-radius:10px;padding:22px 22px 20px 22px;">
 <div style="{LBL}">STUDI KASUS</div>
 <div style="font-family:{F};font-size:18px;font-weight:700;color:#202124;padding:4px 0 18px 0;">{name}</div>
-{out}<a href="{link}" style="font-family:{F};font-size:14px;font-weight:500;color:{BLUE};text-decoration:underline;">Baca cerita lengkapnya &rarr;</a>
+{out}<a href="{link}" style="font-family:{F};font-size:14px;font-weight:500;color:{BLUE};text-decoration:underline;">{link_text} &rarr;</a>
 </td></tr></table></mj-text>"""
 
 def email(title, preview, body, cta_text, label, href):
@@ -102,6 +106,30 @@ def email(title, preview, body, cta_text, label, href):
 </mj-column></mj-section>
 <mj-section padding="24px 0 0 0"><mj-column><mj-text padding="0" line-height="1">%%CTA_END%%</mj-text>{SIGN}<mj-text padding="0" line-height="1">%%SIGN_END%%</mj-text></mj-column></mj-section>
 </mj-wrapper>""" + END
+
+# ---- Komponen tambahan (Dashcam, Fuel, General) ----
+TBL = 'width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation"'
+def rows(title, items, tag_w=118):
+    """Panel baris: label biru di kiri, teks di kanan. items: [(label, teks)]."""
+    tr = "".join(f'<tr><td width="{tag_w}" valign="top" style="padding:0 10px 16px 8px;"><div style="{LBL}color:{BLUE};padding-top:3px;">{a}</div></td><td valign="top" style="font-family:{F};font-size:14px;line-height:1.55;color:#202124;padding:0 8px 16px 0;">{b}</td></tr>' for a, b in items)
+    return panel(title, f'<table {TBL}>{tr}</table>')
+def hint(t): return f'<br /><span style="font-size:12px;color:#5F6368;">{t}</span>'
+def compare(title, left, right):
+    """Dua kolom. left/right: (label, [teks], gaya) dengan gaya 'known' (centang abu), 'gap' (tanya merah), 'need' (centang biru)."""
+    mark = {"known": ("&#10003;", "#5F6368", "#E8EAED", "#5F6368"), "gap": ("?", RED, "#F6D3D1", RED), "need": ("&#10003;", BLUE, "#D2E3FC", BLUE)}
+    def col(lab, items, kind):
+        m, mc, bc, lc = mark[kind]
+        its = "".join(f'<tr><td width="20" valign="top" style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:{mc};padding:0 0 10px 0;">{m}</td><td valign="top" style="font-family:{F};font-size:13px;line-height:1.45;color:#3C4043;padding:0 0 10px 0;">{t}</td></tr>' for t in items)
+        return f'<td width="50%" valign="top" style="padding:0 5px;"><table {TBL} style="border-collapse:separate;"><tr><td style="background:#FFFFFF;border:1px solid {bc};border-radius:8px;padding:14px 12px 6px 12px;"><div style="{LBL}color:{lc};padding-bottom:10px;">{lab}</div><table {TBL}>{its}</table></td></tr></table></td>'
+    return panel(title, f'<table {TBL}><tr>{col(*left)}{col(*right)}</tr></table>')
+def notif(head, sub, label="CONTOH NOTIFIKASI &middot; PLATFORM McEASY"):
+    return f"""<mj-text padding="0 40px 24px 40px"><table {TBL} style="border-collapse:separate;"><tr><td style="background:#FFFFFF;border:1px solid #E8EAED;border-left:4px solid {RED};border-radius:8px;padding:14px 16px;">
+<div style="{LBL}">{label}</div><div style="font-family:{F};font-size:15px;font-weight:700;color:#202124;padding:6px 0 2px 0;">{head}</div><div style="font-family:{F};font-size:13px;line-height:1.5;color:#5F6368;">{sub}</div></td></tr></table></mj-text>"""
+def checklist(title, items):
+    """Daftar dengan kotak centang kosong untuk diisi pembaca. items: teks atau (label, teks)."""
+    box = '<div style="width:16px;height:16px;border:2px solid #9AA0A6;border-radius:4px;background:#FFFFFF;"></div>'
+    tr = "".join(f'<tr><td width="32" valign="top" style="padding:2px 0 14px 8px;">{box}</td><td valign="top" style="font-family:{F};font-size:14px;line-height:1.55;color:#202124;padding:0 8px 14px 0;">{item(t)}</td></tr>' for t in items)
+    return panel(title, f'<table {TBL}>{tr}</table>')
 
 INSTALL_H1 = stats([("2-3 jam", "Waktu pemasangan per unit"), ("H+1", "Jadwal pemasangan tersedia untuk Jabodetabek dan Surabaya")])
 CTA = {
@@ -222,15 +250,24 @@ E.append(("general","General",3,"Studi kasus CV Anugrah Mandiri",
  "Jika kondisi armada Bapak/Ibu serupa, isi asesmen singkat agar tim kami dapat menyiapkan rekomendasi yang sesuai.",
  "Jika Bapak/Ibu ingin membahas biaya untuk armada sendiri, tim kami dapat menyiapkan penawaran harga."))
 
+# GPS: (industri_key, label, minggu, topik, preview, body, cta1, cta2). Hardware lain dari konten_dsc_ful_gen.py.
+ALL = [("GPS", ind, lab, w, topic, pv, [], body, ca, cp) for ind, lab, w, topic, pv, body, ca, cp in E]
+exec(open(os.path.join(HERE, "konten_dsc_ful_gen.py"), encoding="utf-8").read())
+ALL += X
+
+LINK = re.compile(r'href="(https://www\.mceasy\.com/(?!asesmen)[^"?]+)"')
 manifest = []
-for ind, lab, w, topic, pv, body, ca, cp in E:
-    code = code_of(ind, w)
+for hw, ind, lab, w, topic, pv, subjects, body, ca, cp in ALL:
+    code = code_of(ind, w, hw)
+    b = LINK.sub(lambda m: f'href="{utm(m.group(1), code, "studi-kasus")}"', body)
     for n, txt, label, url in [(1, ca, "Isi Asesmen Armada", AS), (2, cp, "Minta Penawaran Harga", QT)]:
-        b = re.sub(r'href="(https://www\.mceasy\.com/(?:blog/)?studi-kasus/[^"?]+)"', lambda m: f'href="{utm(m.group(1), code, "studi-kasus")}"', body)
         name = f"{code}-cta{n}"
         with open(os.path.join(OUT, f"{name}.mjml"), "w") as f:
-            f.write(email(f"Email {lab} - GPS - Seri {SERIES[w]}", pv, b, txt, label, utm(url, code, f"cta{n}")))
-        manifest.append(dict(code=code, cta=n, file=f"{name}.html", industri=lab, ind=IND_CODE[ind], series=SERIES[w], hw="GPS", topic=topic, preview=pv))
+            f.write(email(f"Email {lab} - {HW_LABEL[hw]} - Seri {SERIES[w]}", pv, b, txt, label, utm(url, code, f"cta{n}")))
+        manifest.append(dict(code=code, cta=n, file=f"{name}.html", industri=lab, ind=IND_CODE[ind], series=SERIES[w], hw=hw, topic=topic, preview=pv, subjects=subjects))
+codes = [m["code"] for m in manifest]
+dup = {c for c in codes if codes.count(c) != 2}
+assert not dup, f"kode ganda/kurang: {dup}"
 with open(os.path.join(HERE, "manifest.json"), "w") as f:
     json.dump(manifest, f, ensure_ascii=False, indent=1)
 print(len(manifest), "template ditulis ke", OUT)

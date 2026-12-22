@@ -282,7 +282,7 @@
   ];
   function codeOf(a, s, h, i) { return a + "-" + s + "-" + h + "-" + i; }
   // Kode yang sudah punya template email di email.html (lihat email-src/).
-  var EMAIL_HW = { MQ: ["GPS"] };
+  var EMAIL_HW = { MQ: ["GPS", "DSC", "FUL", "GEN"] };
   function hasEmail(a, h) { return (EMAIL_HW[a] || []).indexOf(h) >= 0; }
   var emailStatus = {};     // "MQ-D-GPS-LOG-cta1" -> draft | siap | aktif
   var ST_LABEL = { draft: "Draft", siap: "Siap", aktif: "Aktif" }, ST_RANK = { draft: 0, siap: 1, aktif: 2 };
